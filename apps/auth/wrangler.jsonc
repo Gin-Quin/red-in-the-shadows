@@ -14,6 +14,10 @@
       "migrations_dir": "migrations",
     },
   ],
+  // Médias des scénarios, privés : lus à travers le Worker après contrôle.
+  "r2_buckets": [
+    { "binding": "ASSETS", "bucket_name": "red-in-the-shadows-assets" },
+  ],
   "vars": {
     "BETTER_AUTH_URL": "http://localhost:3000",
     "PULSIFY_CLOUD_URL": "",

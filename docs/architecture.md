@@ -20,15 +20,15 @@ Pour les futurs assets de campagne et de scénario : le backend vérifiera les d
 
 ## Découpage
 
-| Élément          | Responsabilité                                         | État du socle                                   |
-| ---------------- | ------------------------------------------------------ | ----------------------------------------------- |
-| `apps/web`       | Interface Voby, livre des règles, API de façade        | Livre, fiche vierge, connexion, accueil         |
-| `apps/auth`      | Comptes, sessions D1, jetons Pulsify                   | Configuré pour développement local              |
-| `packages/game`  | Types métier ; futur moteur de règles pur              | Types structurels initiaux                      |
-| `packages/sync`  | Connecteur Cloud et scope par compte                   | Fabrique prête, pas de document de jeu connecté |
-| `content`        | Livre des règles, source de vérité du système          | 14 chapitres, valeurs à valider par le créateur |
-| `docs/templates` | Modèles de conception des campagnes et scénarios       | Documentation uniquement                        |
-| R2               | Fichiers des assets propres aux campagnes et scénarios | Prévu, non configuré                            |
+| Élément          | Responsabilité                                          | État du socle                                                |
+| ---------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
+| `apps/web`       | Interface Voby, livre des règles, API de façade         | Livre, fiche vierge, connexion, accueil, scénarios           |
+| `apps/auth`      | Comptes, sessions D1, jetons Pulsify, API des scénarios | Configuré pour développement local                           |
+| `packages/game`  | Types métier ; futur moteur de règles pur               | Types structurels initiaux                                   |
+| `packages/sync`  | Connecteur Cloud et scope par compte                    | Fabrique prête, pas de document de jeu connecté              |
+| `content`        | Livre des règles, source de vérité du système           | 14 chapitres, valeurs à valider par le créateur              |
+| `docs/templates` | Modèles de conception des campagnes et scénarios        | Documentation uniquement                                     |
+| R2               | Fichiers des assets propres aux campagnes et scénarios  | Médias des scénarios, binding `ASSETS`, catalogue D1 `asset` |
 
 Le backend collaboratif est Pulsify Cloud. D1 sert aux comptes, sessions et, à terme, aux affiliations de campagne et au catalogue d’assets faisant autorité. Les campagnes et scénarios seront éditables depuis l’application ; leurs contenus collaboratifs, états de scène et personnages seront des documents Pulsify. Les fichiers des assets seront stockés dans R2. Les tables d’affiliation et de catalogue n’existent pas encore.
 
@@ -42,14 +42,17 @@ Les CLI `cf` et Wrangler ne supportent pas complètement le runtime Bun. La gén
 
 ## Interface et livre des règles
 
-| Route                    | Accès  | Contenu                                                         |
-| ------------------------ | ------ | --------------------------------------------------------------- |
-| `/`                      | Tous   | Sans session : connexion et inscription. Avec session : accueil |
-| `/regles/:slug`          | Public | Un chapitre du livre des règles                                 |
-| `/fiche`                 | Public | Fiche de personnage vierge, en modale sur la page affichée      |
-| `/api/rulebook`          | Public | Tous les chapitres, en HTML, dans un seul JSON compressé        |
-| `/regles/images`         | Public | Illustrations de `content/rulebook/images/`                     |
-| `/api/catalogs/bestiary` | Public | Fichier Codec du bestiaire, décodé par le navigateur            |
+| Route                                  | Accès  | Contenu                                                         |
+| -------------------------------------- | ------ | --------------------------------------------------------------- |
+| `/`                                    | Tous   | Sans session : connexion et inscription. Avec session : accueil |
+| `/regles/:slug`                        | Public | Un chapitre du livre des règles, en modale sur la page affichée |
+| `/fiche`                               | Public | Fiche de personnage vierge, en modale sur la page affichée      |
+| `/scenarios/:id`                       | Compte | Édition d’un scénario du compte                                 |
+| `/api/scenarios[/:id]`                 | Compte | Liste, création ; lecture, écriture (Codec) et suppression      |
+| `/api/scenarios/:id/assets[/:assetId]` | Compte | Envoi et lecture des médias du scénario (R2)                    |
+| `/api/rulebook`                        | Public | Tous les chapitres, en HTML, dans un seul JSON compressé        |
+| `/regles/images`                       | Public | Illustrations de `content/rulebook/images/`                     |
+| `/api/catalogs/bestiary`               | Public | Fichier Codec du bestiaire, décodé par le navigateur            |
 
 Le livre combine les chapitres généraux Markdown et les catalogues TypeScript de `content/catalogs/`. Équipements, sorts/invocations, techniques, bestiaire, cyberware, hacking, métatypes et véhicules sont rendus depuis les objets. Leurs huit fichiers Markdown sont des vues générées, pas des sources de données. Le catalogue `core` rassemble les registres et constantes partagés. Voir [les catalogues](../content/catalogs/README.md).
 
@@ -57,7 +60,11 @@ Le livre combine les chapitres généraux Markdown et les catalogues TypeScript 
 
 `packages/game/src/shared/` définit identité/révision, références, attributs/compétences/états, valeurs et formules, coûts/tests, ciblage, durées, capacités/effets, profils d’attaque et profils de personnages. Les schémas de catégorie réutilisent ces modules. L’enveloppe binaire commune vérifie la famille avant le décodage du contenu versionné. Une validation stricte précède l’encodage : aucun entier tronqué ni champ inconnu supprimé silencieusement. La mise en page du livre reste hors des fichiers binaires. Ces schémas décrivent les données du futur moteur ; ils n’implémentent pas encore le combat ni les campagnes.
 
-Le livre et la fiche vierge ne contiennent aucune donnée de partie : ils restent publics. Tout le reste exige une session. L’accueil connecté affiche « Campagnes en cours » et « Mes scénarios » ; ces listes sont vides tant que les tables D1 et l’API correspondantes n’existent pas, et le bouton « Nouveau scénario » est inactif.
+Le livre et la fiche vierge ne contiennent aucune donnée de partie : ils restent publics. Tout le reste exige une session. L’en-tête connecté propose deux onglets : « Mes campagnes » (`/`), vide tant que les campagnes n’existent pas, et « Mes scénarios » (`/scenarios`).
+
+Un scénario est une collection ordonnée de scènes que le MJ lancera à volonté ; les joueurs ne verront que la scène lancée. Une scène est libre (narration et tests), de combat (carte tactique 3D en cases), cinématique ou de carte (grande image d’un lieu et ses points d’intérêt). Le scénario est un objet JS simple, sérialisé avec Codec par `packages/game/src/scenario.ts` : union `schemaVersion`, puis scènes taguées par `kind`. « Nouveau scénario » le crée côté Worker, puis ouvre `/scenarios/:id`. L’éditeur ([features/scenarios](../apps/web/src/features/scenarios/ScenarioEditor.tsx)) enregistre automatiquement le scénario entier peu après chaque modification ; en cas d’échec, il propose de réessayer et avertit avant de quitter la page. Le Worker (`apps/auth/src/scenarios.ts`) décode et valide le Codec avant d’écrire le BLOB dans D1, avec `title` copié pour la liste, et filtre chaque requête sur le propriétaire : un autre compte reçoit 404. Le dernier enregistrement gagne si deux onglets éditent le même scénario. La version 4 du schéma regroupe les informations générales de chaque scène : couverture paysage facultative, titre, notes du MJ et musique de fond facultative. La version 5 remplace cette musique par une **playlist** ordonnée de pistes, sans doublon, jouées à la suite et en boucle ; l’ancienne musique devient la première piste au chargement. La liste des scènes affiche la couverture en miniature. Les versions 1 à 4 sont migrées à la lecture, en conservant la bannière du scénario, les plans et la musique existants. Une cinématique contient ensuite une liste ordonnée de **plans**. Un plan est une image, avec un mouvement de caméra facultatif (cadrage de début et de fin : zoom de 100 à 400 %, position horizontale et verticale de 0 à 100 %, durée), ou une vidéo, marquée sonore ou non. Le MJ montre un plan en cliquant dessus ; la playlist boucle pendant toute la scène, se coupe pendant une vidéo sonore et reprend à sa fin ou au plan suivant. Le bouton « Prévisualiser » de chaque scène ([ScenePreview](../apps/web/src/features/scenarios/ScenePreview.tsx)) la lance en plein écran, avec un interrupteur de point de vue : MJ (scène, titre, notes, musique, plans) ou joueurs (seulement ce qui leur est montré : plan en cours, sinon couverture ou titre). Cet aperçu reste local : la diffusion aux joueurs attend la table de jeu. Une tuile de média vide ouvre le sélecteur de fichiers au clic ; une tuile occupée (bannière du scénario, couverture d’une scène) propose de retirer son média dans une petite modale (`components/confirm.tsx`), qui laisse le fichier dans les médias du scénario. Toutes les tuiles acceptent un fichier ou un média du scénario glissé dessus. Le contenu des scènes de combat et de carte et les scènes à code personnalisé restent à concevoir.
+
+Chaque scénario a son catalogue de médias (table D1 `asset`, fichiers dans R2 sous `scenarios/<id>/assets/`), affiché dans la colonne des scènes : un média envoyé depuis une scène y entre et peut resservir dans d’autres plans. `/api/scenarios/:id/assets` liste et reçoit les médias (types image, vidéo et audio d’une liste fermée, sans SVG ; 100 Mo au plus) ; `/api/scenarios/:id/assets/:assetId` les lit, avec `Range` pour les vidéos, et les supprime du catalogue et de R2. Le Worker vérifie le propriétaire du scénario avant tout accès, refuse un scénario qui référence un média hors catalogue et la suppression d’un média encore utilisé. Voir [le stockage des assets](assets.md).
 
 La fiche de personnage (`features/characters`) est au format paysage (environ 2:1) : attributs et état à gauche, emplacements portés autour d’une silhouette, par partie du corps, statistiques et compétences à droite, sac à dos sur une ligne à hauteur des bottes, capacités en bas. Tous les emplacements ont la même taille et ne montrent que l’icône de leur type. La vie et la fatigue s’affichent en points, calculés d’après les attributs saisis. Les icônes viennent de deux images (`sheet-slots.webp`, `sheet-stats.webp`) utilisées comme masques, teintées en CSS.
 

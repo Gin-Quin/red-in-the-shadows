@@ -9,14 +9,16 @@
 - [x] Fabrique de connecteur Pulsify et émission de jetons depuis une session.
 - [x] Structure des règles et catalogues, modèles documentaires de campagne.
 - [x] Livre des règles public dans l’application (`/regles`).
-- [x] Accueil connecté : « Campagnes en cours » et « Mes scénarios », vides tant que leurs tables n’existent pas.
+- [x] Onglets connectés « Mes campagnes » (`/`, vide tant que leurs tables n’existent pas) et « Mes scénarios » (`/scenarios`).
 - [x] Décision de stockage R2 pour les assets par campagne et scénario.
 - [ ] Configurer le projet Pulsify hébergé et les ressources de production.
 
 ## 1 — Une première table à plusieurs
 
 - [ ] Créer une campagne et son affiliation MJ côté serveur.
-- [ ] Créer et éditer les scénarios depuis l’application.
+- [x] Créer et éditer les scénarios depuis l’application : scènes typées, titre et notes du MJ.
+- [x] Éditer une scène cinématique : plans (images avec caméra, vidéos) et musique de fond, envoyés dans R2.
+- [ ] Éditer le contenu des scènes de combat (carte tactique) et de carte (image et points d’intérêt).
 - [ ] Mettre en place R2, le catalogue D1 et les permissions des assets.
 - [ ] Créer/importer les assets depuis l’application, les rattacher à une campagne ou un scénario et les référencer dans Pulsify.
 - [ ] Inviter les amis et attribuer les rôles ; créer les grants Pulsify.
@@ -50,7 +52,7 @@ Critère : un joueur peut consulter sa fiche et exécuter une action définie ; 
 
 ## 4 — Mise en scène cinématique
 
-- [ ] Définir le format d’une séquence et ses médias.
+- [x] Définir le format d’une séquence et ses médias.
 - [ ] Déclencher, faire progresser, interrompre et reprendre depuis l’interface MJ.
 - [ ] Reprendre l’étape correcte pour un joueur qui rejoint en retard.
 - [ ] Revenir à la scène tactique sans perdre son état.

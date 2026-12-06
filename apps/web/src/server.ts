@@ -20,21 +20,30 @@ async function proxyAuth(request: Request) {
   // pour les contrôles CSRF de Better Auth.
   const headers = new Headers(request.headers);
   headers.delete("host");
+  // Attente des en-têtes : sous l’idleTimeout de Bun.serve (10 s), sinon la
+  // connexion est coupée avant que le 503 ne parte. Un envoi de média
+  // transmet son corps avant toute réponse : il garde la connexion active.
+  const upload =
+    request.method === "POST" && /\/assets$/.test(incoming.pathname);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), upload ? 600_000 : 8_000);
   try {
     const response = await fetch(target, {
       method: request.method,
       headers,
       body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
       redirect: "manual",
-      // Sous l’idleTimeout de Bun.serve (10 s) : sinon la connexion est
-      // coupée avant que le 503 ne parte.
-      signal: AbortSignal.timeout(8_000),
+      signal: controller.signal,
     });
+    // Le corps (vidéo…) peut ensuite défiler aussi longtemps que nécessaire.
+    clearTimeout(timer);
     // fetch décompresse le corps. Ne pas annoncer une deuxième compression
     // au navigateur en lui transmettant les en-têtes du Worker tels quels.
     const responseHeaders = new Headers(response.headers);
-    responseHeaders.delete("Content-Encoding");
-    responseHeaders.delete("Content-Length");
+    if (responseHeaders.has("Content-Encoding")) {
+      responseHeaders.delete("Content-Encoding");
+      responseHeaders.delete("Content-Length");
+    }
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
@@ -86,6 +95,8 @@ const server = Bun.serve({
     "/regles": index,
     "/regles/*": index,
     "/fiche": index,
+    "/scenarios": index,
+    "/scenarios/*": index,
     "/regles/images/:file": rulebookImage,
     "/api/glossary": () =>
       new Response(packedGlossary ?? packGlossary(), {
@@ -116,6 +127,8 @@ const server = Bun.serve({
     "/api/auth/*": proxyAuth,
     "/api/pulsify-token": proxyAuth,
     "/api/config": proxyAuth,
+    "/api/scenarios": proxyAuth,
+    "/api/scenarios/*": proxyAuth,
   },
   fetch: () => new Response("Page introuvable", { status: 404 }),
 });

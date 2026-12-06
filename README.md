@@ -19,9 +19,10 @@ L’application comprend aujourd’hui :
 - le **livre des règles**, public, sur `/regles` : huit chapitres générés depuis les catalogues Codec, les chapitres généraux restant en [Markdown](content/README.md) ;
 - la **fiche de personnage** vierge, publique, en modale sur `/fiche` ;
 - la **connexion** et l’inscription par pseudo unique et mot de passe, sans email (Better Auth + D1) ;
-- l’**accueil connecté** : « Campagnes en cours » et « Mes scénarios ». Les deux listes sont vides et le bouton « Nouveau scénario » est inactif : les tables D1 et l’API des scénarios et des campagnes n’existent pas encore.
+- les onglets connectés **Mes campagnes** (`/`, encore vide) et **Mes scénarios** (`/scenarios`) ;
+- l’**édition de scénario** sur `/scenarios/:id` : bannière très large (aussi affichée dans la liste des scénarios), liste ordonnée de scènes (libre, combat, cinématique, carte) avec couverture paysage, titre, notes du MJ et playlist de musiques de fond, enregistrée automatiquement en Codec dans D1. Une scène cinématique reçoit des images (effet de caméra facultatif : zoom et déplacement) et des vidéos, envoyées dans R2. Chaque scène se prévisualise en plein écran, vue du MJ ou des joueurs.
 
-La création de scénario, les campagnes, la table de jeu, les scènes et les règles automatisées sont à développer.
+Le contenu des scènes de combat et de carte, la diffusion d’une cinématique aux joueurs, les campagnes, la table de jeu et les règles automatisées sont à développer.
 
 Pulsify Cloud doit être configuré avec l’URL et le secret de signature de ton projet dans `apps/auth/.dev.vars`. Le secret local généré par `bun setup` n’est pas un accès à ton projet hébergé. Voir [le guide de développement](docs/development.md).
 

@@ -7,6 +7,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "composite": true,
+    // Le format des scénarios vient de packages/game, partagé avec l’interface.
+    "rootDir": "../..",
     "declaration": true,
     "emitDeclarationOnly": true,
     "strict": true,
@@ -14,6 +16,11 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["src/**/*.ts", "worker-configuration.d.ts"],
+  "include": [
+    "src/**/*.ts",
+    "worker-configuration.d.ts",
+    "../../packages/game/src/scenario.ts",
+    "../../packages/game/src/shared/validation.ts"
+  ],
   "exclude": ["src/**/*.test.ts"]
 }

@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { signCloudToken } from "pulsify-cloud";
 import { authOptions } from "./options";
+import { scenarioApi } from "./scenarios";
 
 export default {
   async fetch(request, env) {
@@ -24,6 +25,15 @@ export default {
       trustedOrigins: [env.BETTER_AUTH_URL],
     });
     if (path.startsWith("/api/auth/")) return auth.handler(request);
+    if (path === "/api/scenarios" || path.startsWith("/api/scenarios/")) {
+      const session = await auth.api.getSession({ headers: request.headers });
+      if (!session)
+        return Response.json(
+          { error: "Authentification requise." },
+          { status: 401, headers: noStore },
+        );
+      return scenarioApi(request, env.AUTH_DB, env.ASSETS, session.user.id);
+    }
     if (path === "/api/pulsify-token" && request.method === "GET") {
       const session = await auth.api.getSession({ headers: request.headers });
       if (!session)

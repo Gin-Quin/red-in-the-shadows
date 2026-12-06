@@ -1,14 +1,22 @@
 import { $ } from "@gin-quin/voby";
 
 /**
- * La fiche de personnage s’ouvre en modale, par-dessus la page affichée :
- * `path` et `hash` restent ceux de cette page tant que la fiche est ouverte.
+ * Le livre des règles (`/regles/…`) et la fiche de personnage (`/fiche`)
+ * s’ouvrent en modales, par-dessus la page affichée : `path` reste celui de
+ * cette page tant qu’elles sont ouvertes. La fiche peut s’ouvrir sur le livre.
  */
 const SHEET = "/fiche";
+const isRulebook = (pathname: string) => /^\/regles(\/|$)/.test(pathname);
 export const sheetOpen = $(location.pathname === SHEET);
 
-/** Chemin et ancre de la page affichée. */
-export const path = $(sheetOpen() ? "/" : location.pathname);
+/** Chemin de la page affichée sous les modales. */
+export const path = $(
+  sheetOpen() || isRulebook(location.pathname) ? "/" : location.pathname,
+);
+/** Chemin et ancre du livre ouvert ; `undefined` quand il est fermé. */
+export const rulebookPath = $(
+  isRulebook(location.pathname) ? location.pathname : undefined,
+);
 export const hash = $(location.hash);
 
 function sync() {
@@ -26,8 +34,13 @@ function sync() {
       .ready.catch(() => {});
   else sheetOpen(open);
   if (open) return;
-  path(location.pathname);
-  hash(location.hash);
+  if (isRulebook(location.pathname)) {
+    rulebookPath(location.pathname);
+    hash(location.hash);
+  } else {
+    rulebookPath(undefined);
+    path(location.pathname);
+  }
 }
 addEventListener("popstate", sync);
 
@@ -36,8 +49,14 @@ export function navigate(to: string) {
   sync();
 }
 
-/** Ferme la fiche : retour à la page restée dessous. */
-export const closeSheet = () => navigate(path() + hash());
+/** Ferme la fiche : retour au livre ou à la page restés dessous. */
+export const closeSheet = () => {
+  const rulebook = rulebookPath();
+  navigate(rulebook ? rulebook + hash() : path());
+};
+
+/** Ferme le livre : retour à la page restée dessous. */
+export const closeRulebook = () => navigate(path());
 
 // Les liens internes changent de page sans recharger l’application.
 document.addEventListener("click", (event) => {

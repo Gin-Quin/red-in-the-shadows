@@ -6,38 +6,47 @@ import "@fontsource/chakra-petch/700.css";
 import { If, render, useMemo } from "@gin-quin/voby";
 import { Header } from "./components/Header";
 import { SheetModal } from "./features/characters/CharacterSheet";
-import { Home } from "./features/home/Home";
+import { Campaigns, Scenarios } from "./features/home/Home";
 import { Landing } from "./features/home/Landing";
-import { Rulebook } from "./features/rulebook/Rulebook";
+import { RulebookModal } from "./features/rulebook/Rulebook";
+import { ScenarioEditor } from "./features/scenarios/ScenarioEditor";
 import { refreshSession, user } from "./lib/auth";
-import { path, sheetOpen } from "./lib/router";
+import { path, rulebookPath, sheetOpen } from "./lib/router";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("Élément #app introuvable.");
 
 // Le livre des règles et la fiche vierge sont publics ; le reste exige un compte.
-// La fiche (`/fiche`) s’ouvre en modale par-dessus la page affichée.
+// Le livre (`/regles/…`) et la fiche (`/fiche`) s’ouvrent en modales
+// par-dessus la page affichée.
 function App() {
   const screen = useMemo(() => {
-    if (path().startsWith("/regles")) return "rulebook";
     const current = user();
-    return current === undefined ? "loading" : current ? "home" : "landing";
+    if (current === undefined) return "loading";
+    if (!current) return "landing";
+    if (path().startsWith("/scenarios/")) return "scenario";
+    return path() === "/scenarios" ? "scenarios" : "campaigns";
   });
   return (
     <>
       <Header />
       {() => {
         switch (screen()) {
-          case "rulebook":
-            return <Rulebook />;
-          case "home":
-            return <Home />;
+          case "campaigns":
+            return <Campaigns />;
+          case "scenarios":
+            return <Scenarios />;
+          case "scenario":
+            return <ScenarioEditor id={path().slice("/scenarios/".length)} />;
           case "landing":
             return <Landing />;
           default:
             return <main class="loading">Connexion…</main>;
         }
       }}
+      <If when={rulebookPath}>
+        <RulebookModal />
+      </If>
       <If when={sheetOpen}>
         <SheetModal />
       </If>

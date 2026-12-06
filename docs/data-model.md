@@ -1,23 +1,23 @@
 # Modèle de données et permissions
 
-Ce document décrit les responsabilités de stockage. Les tables Better Auth et les catalogues Codec sont présents ; les tables de scénarios/campagnes, leurs permissions et l’état live de jeu restent à développer.
+Ce document décrit les responsabilités de stockage. Les tables Better Auth, les catalogues Codec et les tables `scenario` et `asset` (médias des scénarios) sont présents ; les campagnes, leurs permissions et l’état live de jeu restent à développer.
 
 ## Objets
 
-| Objet             | Contenu envisagé                                                                        | Stockage prévu                                                        |
-| ----------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Compte et session | Identifiant stable, pseudo unique, sessions                                             | D1 / Better Auth                                                      |
-| Campagne          | Identité, propriétaire MJ, métadonnées                                                  | D1 pour l’autorité, documents Pulsify pour le jeu                     |
-| Scénario          | Identité, rattachement, scènes et contenu éditable dans l’application                   | D1 pour les relations et permissions, Pulsify pour le contenu         |
-| Asset             | Identifiant, nom, type, taille, version, propriétaire et rattachement campagne/scénario | Catalogue dans D1 ; fichier dans R2 ; références dans Pulsify         |
-| Affiliation       | Identifiant utilisateur, campagne, rôle                                                 | D1, vérification backend                                              |
-| Présence          | Joueurs connectés, sélection, pointeur éventuel                                         | Présence Pulsify, éphémère                                            |
-| Table             | Scène active, état de la séance                                                         | Pulsify, écrit par le MJ/backend                                      |
-| Scène tactique    | Carte, tiles, tokens, état public                                                       | Pulsify, découpage selon permissions                                  |
-| Scène cinématique | Séquence, étape, lecture partagée                                                       | Pulsify                                                               |
-| Personnage        | Propriétaire, identité, valeurs de règles à définir                                     | Pulsify, parties publiques/privées séparées                           |
-| Notes MJ          | Préparation, informations non révélées                                                  | Document MJ distinct                                                  |
-| Catalogue         | Identifiants et définitions instanciables ; distinct de leurs instances de jeu          | Neuf catalogues TS + Codec, fichiers R2 prévus ; mise en page séparée |
+| Objet             | Contenu envisagé                                                                          | Stockage prévu                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Compte et session | Identifiant stable, pseudo unique, sessions                                               | D1 / Better Auth                                                      |
+| Campagne          | Identité, propriétaire MJ, métadonnées                                                    | D1 pour l’autorité, documents Pulsify pour le jeu                     |
+| Scénario          | Propriétaire, titre, bannière (média image), scènes ordonnées (type, titre, notes du MJ)  | D1 : objet JS sérialisé en Codec, lisible par son seul propriétaire   |
+| Asset             | Identifiant, nom, type, taille ; rattaché à un scénario (campagne : à venir)              | Catalogue D1 `asset` ; fichier dans R2 ; références dans les scènes   |
+| Affiliation       | Identifiant utilisateur, campagne, rôle                                                   | D1, vérification backend                                              |
+| Présence          | Joueurs connectés, sélection, pointeur éventuel                                           | Présence Pulsify, éphémère                                            |
+| Table             | Scène active, état de la séance                                                           | Pulsify, écrit par le MJ/backend                                      |
+| Scène tactique    | Carte, tiles, tokens, état public                                                         | Pulsify, découpage selon permissions                                  |
+| Scène cinématique | Plans (image + caméra, vidéo), musique : dans le scénario ; plan montré, lecture partagée | Préparation : D1 + R2 ; en partie : Pulsify                           |
+| Personnage        | Propriétaire, identité, valeurs de règles à définir                                       | Pulsify, parties publiques/privées séparées                           |
+| Notes MJ          | Préparation, informations non révélées                                                    | Document MJ distinct                                                  |
+| Catalogue         | Identifiants et définitions instanciables ; distinct de leurs instances de jeu            | Neuf catalogues TS + Codec, fichiers R2 prévus ; mise en page séparée |
 
 ## Autorisations visées
 

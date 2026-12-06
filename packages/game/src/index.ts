@@ -3,7 +3,6 @@ export type UserId = string;
 export type CampaignId = string;
 export type CharacterId = string;
 export type CampaignRole = "game-master" | "player";
-export type SceneMode = "tactical" | "cinematic";
 
 export interface CampaignMembership {
   campaignId: CampaignId;
@@ -23,10 +22,4 @@ export interface CharacterIdentity {
 export interface GridPosition {
   column: number;
   row: number;
-}
-
-export interface SceneReference {
-  id: string;
-  mode: SceneMode;
-  title: string;
 }

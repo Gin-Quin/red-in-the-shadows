@@ -15,3 +15,4 @@ output/catalogs/
 coverage/
 *.log
 apps/auth/worker-configuration.d.ts
+*.tsbuildinfo

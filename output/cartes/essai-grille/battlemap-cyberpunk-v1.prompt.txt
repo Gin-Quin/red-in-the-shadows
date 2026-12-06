@@ -1,0 +1,24 @@
+Mode: built-in image_gen
+
+Use case: style-transfer
+Asset type: finished tactical RPG battle map, landscape 3:2, matching Image 1.
+Input images: Image 1 (guide.png) is the edit target and ABSOLUTE geometry authority. Image 2 (style.png) is ONLY a painted material, color, rain and neon style reference; ignore all of its layout, UI, characters, icons and text.
+Primary request: Repaint Image 1 in the detailed gritty painted visual style of Image 2: rainy cyberpunk alley at night, wet reflective asphalt, red and cyan neon, painted texture. This is a material/lighting repaint of the existing blockout, not a redesigned scene.
+STRICT INVARIANTS: preserve exactly Image 1 camera, orthographic three-quarter top-down projection with no perspective convergence, framing, ground outline, object count, every object position, footprint, height and screen-space silhouette. Keep its axis-aligned edges; do NOT turn the scene into a diagonal isometric view. Keep 1536:1024 aspect ratio. Remove all grid lines.
+Geometry map in Image 1's 1536x1024 reference coordinates (all measurements define projected shapes, do not move or reinterpret them):
+- playable area extends x=95 to1440 and ends at y=954, preserving stepped top silhouette.
+- dark grey ground becomes wet reflective asphalt.
+- top-left light-brown raised dock: top face x95..544,y134..386; front vertical edge x95..544,y386..450. Repaint concrete loading dock one level high, exact same shape.
+- long top grey building: top plane x544..1440,y70..154; tall front wall x544..1440,y154..282. Brick/concrete wall with small red/cyan abstract neon signs without readable lettering, fixed to the wall; do not extend silhouette.
+- orange crate on dock: top face x208..320,y154..238; front face x208..320,y238..302. Weathered wooden or metal crate, same dimensions.
+- orange crate on street: top face x656..768,y470..554; front face x656..768,y554..618. Weathered wooden or metal crate, same dimensions.
+- blue low shipping container: top face x992..1216,y386..470; front face x992..1216,y470..534. Corrugated blue metal, exact same low height and broad footprint.
+- tall white concrete pillar: top face x432..544,y510..594; front face x432..544,y594..786. Exact same narrow width and tall height, stained concrete.
+- flat teal toxic puddle: x880..1104,y702..870. Glowing cyan/teal toxic liquid flush with asphalt, same rectangular footprint, slight surface ripples and luminous material; no raised basin.
+- yellow striped metal security barrier: top face x1216..1328,y638..806; front face x1216..1328,y806..870. Same long narrow orientation, same height and silhouette, worn yellow/black industrial safety stripes.
+Background: black exterior region stays near-black with shadows or very faint distant buildings, preserving the ground outline and dark margins.
+Lighting: rain-slick reflective surfaces, red and cyan neon reflections, gritty atmospheric night, finely detailed painted textures. Use details as surface decoration within the existing forms; no added freestanding props or changed geometry.
+Avoid: grid lines of any kind, characters, creatures, vehicles, UI, overlays, tokens, readable text, logos, watermark, extra objects, new obstacles, camera rotation, camera tilt changes, perspective convergence, cropping or reframing.
+CORRECTION PASS: Image 3 is the first rendering and is a reference for the desired finished painting ONLY. Its internal object positions drifted LEFT relative to the original guide. Fix that drift using Image 1 as the absolute layout. The dock right edge and building left edge MUST be x544 (35.4167% image width), not x516. Pillar left edge MUST be x432 (28.125%), not x405. Central crate left edge x656 (42.7083%), not x631. Container left edge x992 (64.5833%), not x958. Toxic puddle left edge x880 (57.2917%), not x849. Barrier left edge x1216 (79.1667%), not x1192. In all cases use the exact full face rectangles specified above, not merely these left edges. Every object's y coordinates must also stay exactly as in the original guide. This is a fixed 1536x1024 painted geometry template. Do not recenter the objects or redistribute negative space.
+Keep Image 3's successful painted wet asphalt, neon reflections, rain, brickwork and crate detailing, but correct their geometry to Image 1. Remove the large square tile seams on the dock: make it continuous stained cast concrete with irregular wear, without a square grid. The toxic puddle must look like surface liquid flush with asphalt, without a frame. All other constraints from the main prompt remain mandatory.
+

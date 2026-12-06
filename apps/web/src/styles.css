@@ -22,6 +22,9 @@
 }
 html {
   scroll-behavior: smooth;
+  /* Réserve la place de la barre de défilement : pas de décalage entre pages
+     courtes et longues, ni à l’ouverture d’une modale qui bloque le défilement. */
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
@@ -249,7 +252,12 @@ h4,
   border-color: var(--cyan);
 }
 .nav-user {
-  color: var(--muted);
+  margin-left: 1rem;
+  color: var(--red);
+  font: italic 800 1.1rem/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 12px rgb(255 45 79 / 0.6);
 }
 
 /* Accueil sans session */
@@ -300,14 +308,21 @@ label {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-input {
+input,
+textarea {
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--red-dim);
   background: rgb(0 0 0 / 0.5);
   color: var(--text);
   font: inherit;
 }
-input:focus {
+textarea {
+  resize: vertical;
+  text-transform: none;
+  letter-spacing: normal;
+}
+input:focus,
+textarea:focus {
   border-color: var(--cyan);
   outline: none;
   box-shadow: 0 0 12px rgb(55 230 240 / 0.35);
@@ -332,25 +347,93 @@ input:focus {
   margin: 0;
   font-size: 1.6rem;
 }
+.scenarios {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.scenarios a {
+  display: grid;
+  padding: 0;
+  border: 1px solid rgb(255 45 79 / 0.25);
+  background: rgb(0 0 0 / 0.35);
+  color: var(--text);
+  font: italic 800 1.1rem/1.2 var(--display);
+  text-transform: uppercase;
+}
+.scenarios a:hover {
+  border-color: var(--red);
+  text-shadow: none;
+}
+.scenarios a > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+}
+.scenarios img {
+  width: 100%;
+  aspect-ratio: 4;
+  object-fit: cover;
+}
+.scenarios small {
+  color: var(--muted);
+  font: 0.85rem var(--body);
+  text-transform: none;
+}
 .section-title h2::before,
 .page h2::before {
   content: "/// ";
   color: var(--red);
 }
 
-/* Livre des règles */
+/* Livre des règles, en modale : sommaire et chapitre défilent chacun seul. */
+.rulebook-modal {
+  width: min(100rem, 100vw - 2rem);
+  height: calc(100dvh - 2rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--red-dim);
+  box-shadow:
+    0 0 5rem rgb(255 45 79 / 0.22),
+    0 1.5rem 4rem #000;
+}
+.rulebook-modal::backdrop {
+  background: rgb(4 2 6 / 0.72);
+  backdrop-filter: blur(6px);
+}
+html:has(.rulebook-modal[open]) {
+  overflow: hidden;
+}
+.rulebook-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1.25rem;
+  z-index: 1;
+}
 .rulebook {
   display: grid;
   grid-template-columns: 17rem minmax(0, 1fr);
-  align-items: start;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+.chapter-scroll {
+  overflow-y: auto;
 }
 .toc {
-  position: sticky;
-  top: 57px;
-  height: calc(100dvh - 57px);
   overflow-y: auto;
   padding: 1.5rem 1rem 3rem 1.5rem;
   border-right: 1px solid var(--red-dim);
+}
+.toc > .eyebrow {
+  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
 }
 .toc-chapter > a {
   display: flex;
@@ -433,7 +516,7 @@ input:focus {
   color: var(--cyan);
 }
 .page [id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 1.5rem;
 }
 .page strong {
   color: #fff;
@@ -493,14 +576,18 @@ input:focus {
   object-position: center 32%;
   border: 1px solid var(--red-dim);
 }
-/* Portraits des métatypes : à droite de leur description. */
+/* Portraits des métatypes : à droite de leur description, un par métatype. */
 .page p:has(img[src*="metatype-"]) {
   float: right;
-  width: min(15rem, 40%);
+  width: min(16rem, 42%);
   margin: 0 0 1rem 1.5rem;
 }
 .page img[src*="metatype-"] {
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 2;
+  object-position: center;
+}
+.page :is(h2, h3) {
+  clear: both;
 }
 
 /* Cartes : équipement, implants, techniques, sorts, scripts */
@@ -629,9 +716,14 @@ input:focus {
   .landing {
     grid-template-columns: minmax(0, 1fr);
   }
+  .rulebook {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .rulebook-modal {
+    width: 100vw;
+    height: 100dvh;
+  }
   .toc {
-    position: static;
-    height: auto;
     max-height: 16rem;
     border-right: 0;
     border-bottom: 1px solid var(--red-dim);

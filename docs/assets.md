@@ -6,7 +6,17 @@ Les campagnes et scénarios seront créés depuis l’application. Leurs cartes,
 
 R2 est le stockage objet retenu pour ces fichiers. Le dépôt contient le code, la documentation et les règles de référence. Les fichiers techniques propres à l’interface restent dans le build Bun ; ils sont distincts des assets des parties.
 
-**État du socle : décision documentée uniquement.** Aucun bucket, binding R2, endpoint d’upload, catalogue d’assets ou écran de gestion n’est encore créé.
+**État actuel : médias des scénarios uniquement.** Le Worker a un binding R2 `ASSETS` vers le bucket `red-in-the-shadows-assets` (simulé localement par `wrangler dev` ; à créer sur le compte Cloudflare avant déploiement). Chaque scénario y a son espace, le préfixe `scenarios/<scenarioId>/assets/`, et son **catalogue de médias** dans la table D1 `asset` (nom, type, taille). Un vrai bucket par scénario exigerait de créer des buckets depuis le Worker avec un jeton de compte, et un Worker ne peut pas binder un bucket créé à la volée.
+
+- `GET /api/scenarios/:id/assets` : catalogue du scénario.
+- `POST /api/scenarios/:id/assets` : corps = fichier brut, `Content-Type` dans une liste fermée (JPEG, PNG, WebP, GIF, AVIF, MP4, WebM, MP3, Ogg, WAV, AAC, FLAC), nom dans `X-File-Name` (encodé URI), 100 Mo au plus (limite d’une requête Worker Free/Pro). Le corps passe par un `FixedLengthStream` : un envoi interrompu ne crée pas d’objet.
+- `GET /api/scenarios/:id/assets/:assetId` : lecture avec `Range`, `nosniff` et `Content-Security-Policy: sandbox`, cache privé immuable.
+- `DELETE /api/scenarios/:id/assets/:assetId` : supprime l’entrée du catalogue **et** l’objet R2. Refusé (409) tant qu’une scène enregistrée l’utilise : l’éditeur retire d’abord le média des scènes, enregistre, puis supprime.
+- Un média est immuable : le remplacer en crée un nouveau, la version est donc l’identifiant.
+- L’enregistrement d’un scénario est refusé si une scène ou la bannière utilise un média absent de son catalogue ou du mauvais type (image, vidéo, son). L’identifiant de la bannière est recopié dans la colonne `scenario.banner` pour la liste des scénarios.
+- Supprimer un scénario supprime son catalogue (cascade D1) et ses objets R2.
+
+Les médias des campagnes, les URL signées et l’accès des joueurs restent à faire.
 
 ## Répartition des données
 
@@ -17,7 +27,7 @@ R2 est le stockage objet retenu pour ces fichiers. Le dépôt contient le code, 
 | Références aux assets dans les cartes, tokens et scènes ; contenu éditable des campagnes/scénarios               | Documents Pulsify                   |
 | Documentation du système et modèles de conception                                                                | Git                                 |
 
-Les tables du catalogue D1 et les schémas Pulsify correspondants restent à définir. Aucun binaire ni URL signée temporaire ne doit être enregistré dans le CRDT ; une scène référence un identifiant d’asset et sa version.
+Le catalogue des médias de campagne et les schémas Pulsify correspondants restent à définir. Aucun binaire ni URL signée temporaire ne doit être enregistré dans le CRDT ; une scène référence un identifiant d’asset et sa version.
 
 ## Rattachement des fichiers
 

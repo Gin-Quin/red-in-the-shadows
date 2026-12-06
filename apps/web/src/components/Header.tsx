@@ -1,7 +1,10 @@
 import { If } from "@gin-quin/voby";
 import logo from "../assets/icons/hooded-128.png";
 import { signOut, user } from "../lib/auth";
-import { path } from "../lib/router";
+import { path, rulebookPath } from "../lib/router";
+
+const tab = (current: () => boolean) => () =>
+  current() ? "nav-link current" : "nav-link";
 
 export function Header() {
   return (
@@ -13,12 +16,18 @@ export function Header() {
         </span>
       </a>
       <nav>
-        <a
-          class={() =>
-            path().startsWith("/regles") ? "nav-link current" : "nav-link"
-          }
-          href="/regles/introduction"
-        >
+        <If when={user}>
+          <a class={tab(() => path() === "/")} href="/">
+            Mes campagnes
+          </a>
+          <a
+            class={tab(() => path().startsWith("/scenarios"))}
+            href="/scenarios"
+          >
+            Mes scénarios
+          </a>
+        </If>
+        <a class={tab(() => !!rulebookPath())} href="/regles/introduction">
           Livre des règles
         </a>
         <If

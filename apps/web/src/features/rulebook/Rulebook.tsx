@@ -4,7 +4,7 @@ import {
   type BestiaryCatalog,
 } from "../../../../../packages/game/src/catalogs/bestiary";
 import type { CardIndex, Chapter } from "../../rulebook";
-import { hash, navigate, path } from "../../lib/router";
+import { closeRulebook, hash, navigate, rulebookPath } from "../../lib/router";
 import { CharacterSheet } from "../characters/CharacterSheet";
 import { NpcSheet, type ResolveCard } from "../characters/NpcSheet";
 import { attachKeywords, loadKeywordIndex } from "../keywords/popovers";
@@ -51,10 +51,10 @@ const resolve: ResolveCard = (id) => {
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
-/** Livre des règles : sommaire à gauche, chapitre à droite. Public. */
+/** Livre des règles : sommaire à gauche, chapitre à droite, chacun défilant seul. Public. */
 export function Rulebook() {
   void load();
-  const slug = useMemo(() => path().split("/")[2] || "introduction");
+  const slug = useMemo(() => rulebookPath()?.split("/")[2] || "introduction");
   const index = useMemo(
     () => book()?.findIndex((chapter) => chapter.slug === slug()) ?? -1,
   );
@@ -134,7 +134,7 @@ export function Rulebook() {
     }
     const target = hash() && document.getElementById(hash().slice(1));
     if (target) target.scrollIntoView();
-    else scrollTo(0, 0);
+    else page?.closest(".chapter-scroll")?.scrollTo(0, 0);
   });
 
   const neighbour = (offset: number, label: string) => () => {
@@ -181,31 +181,58 @@ export function Rulebook() {
         }
       </nav>
 
-      <main class="chapter">
-        {() => {
-          const current = chapter();
-          if (failed())
-            return <p class="error">Le livre des règles est indisponible.</p>;
-          if (!book()) return <p class="loading">Ouverture du livre…</p>;
-          if (!current) return <p class="error">Ce chapitre n’existe pas.</p>;
-          return (
-            <header
-              class="cover"
-              style={{
-                backgroundImage: `url("${current.coverUrl}")`,
-              }}
-            >
-              <p class="eyebrow">Chapitre {number(index())}</p>
-              <h1>{current.title}</h1>
-            </header>
-          );
-        }}
-        <article class="page" ref={article} />
-        <footer class="chapter-nav">
-          {neighbour(-1, "Chapitre précédent")}
-          {neighbour(1, "Chapitre suivant")}
-        </footer>
-      </main>
+      <div class="chapter-scroll">
+        <main class="chapter">
+          {() => {
+            const current = chapter();
+            if (failed())
+              return <p class="error">Le livre des règles est indisponible.</p>;
+            if (!book()) return <p class="loading">Ouverture du livre…</p>;
+            if (!current) return <p class="error">Ce chapitre n’existe pas.</p>;
+            return (
+              <header
+                class="cover"
+                style={{
+                  backgroundImage: `url("${current.coverUrl}")`,
+                }}
+              >
+                <p class="eyebrow">Chapitre {number(index())}</p>
+                <h1>{current.title}</h1>
+              </header>
+            );
+          }}
+          <article class="page" ref={article} />
+          <footer class="chapter-nav">
+            {neighbour(-1, "Chapitre précédent")}
+            {neighbour(1, "Chapitre suivant")}
+          </footer>
+        </main>
+      </div>
     </div>
+  );
+}
+
+/** Le livre en modale, par-dessus la page affichée (voir lib/router). */
+export function RulebookModal() {
+  return (
+    <dialog
+      class="rulebook-modal"
+      aria-label="Livre des règles"
+      ref={(dialog) => dialog.showModal()}
+      onClose={closeRulebook}
+      onClick={(event) =>
+        event.target === event.currentTarget && closeRulebook()
+      }
+    >
+      <button
+        class="button ghost rulebook-close"
+        type="button"
+        aria-label="Fermer le livre des règles"
+        onClick={closeRulebook}
+      >
+        ✕
+      </button>
+      <Rulebook />
+    </dialog>
   );
 }

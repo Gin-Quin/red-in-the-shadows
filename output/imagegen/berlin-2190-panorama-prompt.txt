@@ -1,0 +1,21 @@
+Mode: built-in image_gen
+Reference: apps/web/src/assets/sheet-figure.webp (style only)
+
+Initial generation prompt:
+Use case: stylized-concept
+Asset type: panoramic role-playing game city banner, designed for a centered 4:1 crop.
+Input images: Image 1 is ONLY a style reference. Do not copy its character, figure, circular sun, portrait framing, or content. Replace subject, framing and geometry completely with the city requested below.
+Primary request: A sweeping panoramic view of Berlin in the year 2190 at night, seen from a rooftop. The recognizable Fernsehturm TV tower silhouette is retrofitted with cybernetic scaffolding and red warning lights. Below it the Brandenburg Gate is half-swallowed by stacked megastructures, holographic advertisements represented only by abstract luminous imagery, and tangled cables. A remnant of the old Berlin Wall covered with glowing abstract graffiti is visible in the foreground. Flying vehicles trace light trails through the rain. Low clouds are lit red from beneath.
+Style/medium: Dark cyberpunk illustration matching the reference's fine ink outlines, cross-hatching, painted volumes, deep black and burgundy shadows, saturated red key light and sparse turquoise accents. Rain and neon.
+Composition/framing: Very wide landscape canvas, rooftop viewpoint. CRITICAL: all important elements, including the entire recognizable TV tower with its antenna tip, the Brandenburg Gate, foreground Wall fragment and flying vehicles, must fit inside the central horizontal band between 30% and 70% of image height. This band must form a coherent panoramic city scene after a centered 4:1 banner crop. Upper 30% may be plain dark storm sky, lower 30% dark unimportant street/rooftop shadows. Make the landmarks small enough to fit fully within this crop-safe band. No border or artificial letterboxing.
+Lighting/mood: Moody, ominous, an inviting entrance into the city for players.
+Constraints: No text, no letters, no readable or pseudo-written signs, no logos, no watermark, no frame, no people in close-up. Graffiti and holographic advertisements use non-letter abstract visual shapes only. Preserve only the visual style of the input, never its content.
+
+Final composition correction prompt:
+Use case: style-transfer
+Asset type: Berlin 2190 panoramic game banner.
+Input image: the generated Berlin city panorama is the edit target. Preserve its architecture identities, ink and cross-hatching style, black/burgundy/red/turquoise palette, rain, clouds, futuristic scaffolding, abstract holograms, flying vehicles and atmosphere.
+Change ONLY composition and scale: pull the camera far back and recompose this panorama into a VERY NARROW horizontal crop-safe band occupying only the MIDDLE 40% of the total image height. The ENTIRE Fernsehturm, from its red antenna tip down to its base, MUST fit between y=30% and y=65%. Do not let its antenna reach into the upper third. Scale the tower down considerably. The ENTIRE Brandenburg Gate and a clearly visible section of the glowing-graffiti Wall must also fit between y=35% and y=70%. Keep the flying vehicles inside this band. All landmark silhouettes must remain recognizable at the smaller scale.
+The top 30% of the image is mostly empty dark storm sky. The bottom 30% is mostly nearly black unimportant rooftop/street shadows. These areas are expendable and will be cut away. The visual story must survive removal of both top and bottom 30%. This is the single most important correction. Do NOT fill the height with tall architecture as in the input.
+Maintain a very wide landscape composition. No typography, letters, readable or pseudo-written signs, logos, watermark, frame, borders, or close-up people. Holographic adverts and glowing graffiti are abstract non-letter shapes.
+
