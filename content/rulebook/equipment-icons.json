@@ -1,0 +1,138 @@
+[
+  {
+    "file": "equipment-melee.webp",
+    "columns": 4,
+    "rows": 4,
+    "ids": [
+      "combat-knife",
+      "katana",
+      "thermal-blade",
+      "monofilament-katana",
+      "stun-baton",
+      "telescopic-baton",
+      "combat-staff",
+      "piston-hammer",
+      "weighted-chain",
+      "filament-whip",
+      "shock-whip",
+      "brass-knuckles",
+      "shock-gloves"
+    ]
+  },
+  {
+    "file": "equipment-armor-shields.webp",
+    "columns": 4,
+    "rows": 4,
+    "ids": [
+      "reinforced-jacket",
+      "stealth-suit",
+      "fireproof-suit",
+      "courier-leathers",
+      "ballistic-vest",
+      "armored-coat",
+      "chameleon-suit",
+      "shielded-vest",
+      "tactical-armor",
+      "phantom-armor",
+      "light-shield",
+      "riot-shield",
+      "ballistic-shield"
+    ]
+  },
+  {
+    "file": "equipment-rings.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "grounding-ring",
+      "pulse-ring",
+      "ember-signet",
+      "focus-ring",
+      "smartlink-ring",
+      "sting-ring",
+      "oath-rings",
+      "phase-ring",
+      "mirror-signet"
+    ]
+  },
+  {
+    "file": "equipment-necklaces.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "translator-choker",
+      "throat-mic",
+      "ward-pendant",
+      "adrenal-collar",
+      "voice-modulator",
+      "binding-amulet",
+      "dead-voices-torc",
+      "null-collar",
+      "borrowed-face-collar"
+    ]
+  },
+  {
+    "file": "equipment-headgear.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "filter-mask",
+      "low-light-visor",
+      "flare-goggles",
+      "thermal-visor",
+      "tactical-hud",
+      "serenity-circlet",
+      "command-helm",
+      "familiar-eye-mask",
+      "ghost-jack-helm"
+    ]
+  },
+  {
+    "file": "equipment-belts.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "quick-draw-rig",
+      "medic-pouch",
+      "smuggler-belt",
+      "grapple-belt",
+      "stabilizer-harness",
+      "fetish-belt",
+      "kinetic-belt",
+      "recall-belt",
+      "shadow-pocket-sash"
+    ]
+  },
+  {
+    "file": "equipment-boots.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "silent-soles",
+      "grip-boots",
+      "shock-absorbers",
+      "assisted-boots",
+      "mag-boots",
+      "fox-anklets",
+      "skywalk-boots",
+      "blink-greaves",
+      "tremor-boots"
+    ]
+  },
+  {
+    "file": "equipment-consumables.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "med-patch",
+      "stim-tab",
+      "spirit-candle",
+      "fury-inhaler",
+      "flash-charge",
+      "warding-chalk",
+      "lazarus-serum",
+      "oblivion-dust",
+      "blackout-charge"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+# Copier dans .dev.vars ; bun setup génère ces secrets localement.
+BETTER_AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+# Doit correspondre au secret de signature du projet Pulsify Cloud.
+PULSIFY_TOKEN_SECRET=replace-with-your-pulsify-project-signing-secret
+# URL du projet, et non l’URL du site vitrine.
+PULSIFY_CLOUD_URL=https://api.pulsify.cloud/your-project

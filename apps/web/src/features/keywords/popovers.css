@@ -1,0 +1,94 @@
+[data-keyword] {
+  cursor: help;
+  text-decoration: underline dotted
+    color-mix(in srgb, currentColor 65%, transparent) 1px;
+  text-underline-offset: 0.18em;
+}
+[data-keyword]:is(:hover, :focus-visible, [aria-details]) {
+  text-decoration-color: var(--cyan);
+}
+.sheet [data-keyword] {
+  text-decoration: none;
+}
+[data-keyword]:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 2px;
+}
+.keyword-panel {
+  position: fixed;
+  inset: auto;
+  visibility: hidden;
+  z-index: 20;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  width: min(21rem, calc(100vw - 16px));
+  max-height: min(65dvh, var(--available-height, 100dvh));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--red-dim);
+  border-top: 2px solid var(--red);
+  background: #150d13;
+  color: var(--text);
+  box-shadow: 0 0.45rem 1.4rem #0009;
+  font: 0.8125rem/1.45 var(--body);
+}
+.keyword-panel[data-pinned] {
+  border-top-color: var(--cyan);
+}
+.keyword-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--red-dim);
+}
+.keyword-heading {
+  font: italic 800 1.125rem/1.1 var(--display);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.keyword-panel p {
+  margin: 0.45rem 0;
+}
+.keyword-panel [data-keyword] {
+  color: var(--cyan);
+}
+.keyword-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: calc(0.7rem - 1px);
+  line-height: 1.15;
+  white-space: pre-line;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: start;
+  opacity: 1;
+}
+.keyword-hint:enabled {
+  cursor: pointer;
+}
+.keyword-hint::before {
+  content: "";
+  width: 0.75rem;
+  height: 1rem;
+  flex: none;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  background: conic-gradient(
+    from 270deg at 50% 44%,
+    currentColor 90deg,
+    transparent 90deg
+  );
+}
+
+.keyword-panel:not([data-pinned]) {
+  pointer-events: none;
+}

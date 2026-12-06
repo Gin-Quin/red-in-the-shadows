@@ -1,0 +1,159 @@
+[
+  {
+    "file": "techniques-melee.webp",
+    "columns": 4,
+    "rows": 4,
+    "ids": [
+      "low-blow",
+      "shoulder-charge",
+      "deep-cut",
+      "lash-pull",
+      "grapple",
+      "riposte",
+      "precise-strike",
+      "feint",
+      "disarming-strike",
+      "sweeping-blow",
+      "flurry",
+      "blade-dance",
+      "crushing-blow"
+    ]
+  },
+  {
+    "file": "techniques-ranged.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "point-blank-shot",
+      "pinning-bolt",
+      "controlled-burst",
+      "suppressive-fire",
+      "called-shot",
+      "snap-shot",
+      "piercing-shot",
+      "deadly-shot",
+      "fan-fire",
+      "bullet-storm"
+    ]
+  },
+  {
+    "file": "techniques-stealth.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": ["dive", "spot-target", "silent-takedown", "danger-sense", "vanish"]
+  },
+  {
+    "file": "techniques-dual.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "off-hand-strike",
+      "opening-strike",
+      "crossfire",
+      "twin-strike",
+      "twin-barrage",
+      "relentless-assault"
+    ]
+  },
+  {
+    "file": "techniques-single.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "duelist-stance",
+      "free-hand-shove",
+      "heavy-swing",
+      "lunge",
+      "braced-shot",
+      "weapon-mastery"
+    ]
+  },
+  {
+    "file": "techniques-shield.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "shield-bash",
+      "high-guard",
+      "interpose",
+      "shielded-advance",
+      "double-parry",
+      "shield-charge"
+    ]
+  },
+  {
+    "chapter": "magie",
+    "file": "magic-techniques.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "extended-reach",
+      "soothing-touch",
+      "shaped-spell",
+      "mind-grip",
+      "lingering-spell",
+      "vital-link",
+      "mastered-flow"
+    ]
+  },
+  {
+    "chapter": "magie",
+    "file": "magic-adepts.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "living-weapon",
+      "quick-blood",
+      "deflecting-palm",
+      "awakened-weapon",
+      "breaking-fists",
+      "rooted-stance",
+      "fluid-stride",
+      "surging-strike",
+      "iron-breath",
+      "storm-reflexes",
+      "soul-strike"
+    ]
+  },
+  {
+    "chapter": "magie",
+    "file": "magic-adept-actions.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["snake-molt", "afterimage-step", "thunder-heel"]
+  },
+  {
+    "file": "techniques-passive-1.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "martial-arts",
+      "opportunist",
+      "keen-edge",
+      "staggering-blows",
+      "constant-guard",
+      "steady-aim",
+      "patient-hunter",
+      "in-the-crosshairs",
+      "keen-senses",
+      "ambusher"
+    ]
+  },
+  {
+    "file": "techniques-passive-2.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "kip-up",
+      "climber",
+      "sturdy",
+      "deep-breath",
+      "hard-boiled",
+      "iron-will",
+      "unbreakable",
+      "ambidexterity",
+      "footwork",
+      "sustained-guard"
+    ]
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "file": "bestiary-01-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["civilian", "fixer", "street-doc", "corp-executive"],
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "file": "bestiary-02-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["ganger", "street-bruiser", "scavenger", "gang-boss"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-03-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["bounty-hunter", "enforcer", "rent-a-cop", "patrol-officer"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-04-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["corp-guard", "riot-trooper", "corp-sniper", "tactical-operator"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-05-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": [
+      "cyber-bodyguard",
+      "street-hacker",
+      "security-decker",
+      "street-mage"
+    ],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-06-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["street-shaman", "corp-battlemage", "assassin", "hive-cultist"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-07-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": [
+      "surveillance-drone",
+      "combat-drone",
+      "sentry-turret",
+      "security-mech"
+    ],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-08-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["sewer-rats", "crow-murder", "guard-dog", "ghoul"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-09-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["ember-hound", "sewer-wyrm", "gargoyle", "blood-drinker"],
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "file": "bestiary-10-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["wandering-shade", "insect-warrior", "hive-queen", "unbound-demon"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-11-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["cinder-wisp", "furnace-elemental", "ember-tyrant", "draft-sprite"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-12-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": [
+      "gale-elemental",
+      "storm-sovereign",
+      "gutter-trickle",
+      "undertow-elemental"
+    ],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-13-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": [
+      "flood-matriarch",
+      "scrap-filings",
+      "rebar-elemental",
+      "girder-colossus"
+    ],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-14-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["rubble-heap", "slab-walker", "overpass-titan", "debt-collector"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-15-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["spite-shade", "shadow-leech", "pact-brute", "whisperer"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-16-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["soot-hound", "oath-eater", "flayer", "dread-herald"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-17-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["rat-spirit", "crow-spirit", "swarm-spirit", "wolf-spirit"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-18-final.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["owl-spirit", "mantis-spirit", "bear-spirit", "spider-spirit"],
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "file": "bestiary-19-final.webp",
+    "columns": 1,
+    "rows": 1,
+    "ids": ["hive-spirit"],
+    "width": 1086,
+    "height": 1448
+  }
+]

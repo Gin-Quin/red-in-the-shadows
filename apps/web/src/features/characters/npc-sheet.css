@@ -1,0 +1,376 @@
+/* Fiche de PNJ : micro-fiche dense, texte et attaques à gauche du portrait.
+   Le panneau à coins coupés vient de styles.css. */
+.npc-sheet {
+  --die-base: #efe6e8;
+  --die-effects: #ffb547;
+  --die-power: #a970ff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(7rem, 26%, 14rem);
+  gap: 0 1.1rem;
+  align-items: start;
+  margin: 1rem 0;
+  padding: 1rem 1.1rem 1.1rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.npc-body {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.npc-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+.page .npc-name {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--cyan);
+}
+.npc-tier {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid currentColor;
+  color: var(--muted);
+  font: italic 800 0.7rem/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-tier="2"] .npc-tier {
+  color: var(--cyan);
+}
+[data-tier="3"] .npc-tier {
+  color: var(--red);
+  text-shadow: 0 0 10px rgb(255 45 79 / 0.8);
+}
+.npc-tags {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font: italic 800 0.74rem/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.npc-description {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Attributs et profil : tuiles icône + valeur + libellé. */
+.npc-attributes,
+.npc-profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.npc-attributes li,
+.npc-profile li {
+  display: grid;
+  grid-template: "icon value" auto "label label" auto / auto 1fr;
+  align-items: center;
+  gap: 0.1rem 0.35rem;
+  padding: 0.3rem 0.4rem 0.25rem;
+  border: 1px solid rgb(255 45 79 / 0.3);
+  background: rgb(0 0 0 / 0.35);
+}
+.npc-profile li {
+  border-color: rgb(55 230 240 / 0.25);
+}
+.npc-attributes b,
+.npc-profile b {
+  grid-area: value;
+  font: italic 800 1.15rem/1 var(--display);
+  text-align: right;
+}
+.npc-attributes small,
+.npc-profile li > small {
+  grid-area: label;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.npc-attribute-icon {
+  grid-area: icon;
+  width: 1.35rem;
+  height: 1.35rem;
+  background: var(--attribute-icons) calc(var(--index) * 100% / 6) 0 / 700% 100%;
+  mix-blend-mode: screen;
+}
+/* Icônes blanches sur fond transparent, teintées par la couleur du texte. */
+.npc-glyph {
+  --count: 16;
+  grid-area: icon;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--cyan);
+  background: currentColor;
+  mask: var(--slot-icons) calc(var(--index) * 100% / (var(--count) - 1)) 0 /
+    calc(var(--count) * 100%) 100% no-repeat;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.npc-glyph--stat {
+  --count: 5;
+  mask-image: var(--stat-icons);
+}
+.npc-glyph[data-tone="red"] {
+  color: var(--red);
+}
+.npc-glyph[data-tone="violet"] {
+  color: var(--die-power);
+}
+
+/* Compétences, capacités, équipement : libellé au-dessus, les tuiles prennent
+   la largeur. */
+.npc-lines {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+.npc-lines div {
+  display: grid;
+  gap: 0.25rem;
+}
+.npc-lines dt,
+.npc-special b,
+.npc-attacks thead th {
+  color: var(--cyan);
+  font: italic 800 0.7rem/1.2 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.npc-lines dd {
+  margin: 0;
+}
+/* Compétences : icône de l’attribut lié, nom, rang, puis spécialisations en
+   languettes cyan accolées. */
+.npc-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+/* Nom et rang posés sur la même ligne de base ; icônes centrées. Faute de
+   place, les languettes passent à la ligne dans la pastille. */
+.npc-skill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: 0.35rem;
+  padding-left: 0.4rem;
+  border: 1px solid rgb(255 45 79 / 0.3);
+  background: rgb(0 0 0 / 0.35);
+  line-height: 1.75rem;
+}
+.npc-skill .npc-attribute-icon {
+  align-self: center;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.npc-skill-or {
+  margin-inline: -0.2rem;
+  opacity: 0.6;
+}
+.npc-skill b {
+  font: italic 800 1.25rem/1 var(--display);
+}
+.npc-item b {
+  font: italic 800 1.05rem/1 var(--display);
+}
+.npc-skill > b:last-child {
+  margin-right: 0.5rem;
+}
+/* Languettes en parallélogramme : deux spécialisations voisines sont séparées
+   par un fin biseau, la dernière finit droite contre le bord de la pastille. */
+.npc-spec {
+  --slant: 0.45rem;
+  display: inline-flex;
+  flex-grow: 1;
+  align-self: stretch;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0 0.8rem;
+  background: rgb(55 230 240 / 0.14);
+  color: var(--cyan);
+  font-size: 0.8rem;
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+}
+.npc-spec:first-of-type {
+  margin-left: 0.15rem;
+}
+/* Recouvre l’écart de la pastille et le biseau, moins un filet de 0.15rem. */
+.npc-spec + .npc-spec {
+  margin-left: -0.65rem;
+}
+.npc-spec:last-child {
+  padding-right: 0.5rem;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+.npc-spec b {
+  font-size: 1.05rem;
+}
+
+/* Capacités et équipement : tuiles icône + nom, la tuile entière ouvre la
+   carte. */
+.npc-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.3rem;
+}
+.npc-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+  border: 1px solid rgb(55 230 240 / 0.25);
+  background: rgb(0 0 0 / 0.35);
+  line-height: 1.2;
+}
+.npc-item:hover {
+  border-color: var(--cyan);
+}
+.npc-item--ability {
+  border-color: rgb(169 112 255 / 0.4);
+}
+.npc-item--ability:hover {
+  border-color: var(--die-power);
+}
+.npc-item .card-art {
+  grid-row: auto;
+  width: 2.4rem;
+}
+.npc-item a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.npc-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* Attaques : tableau compact. */
+.page .npc-attacks {
+  margin: 0.1rem 0 0;
+  font-size: 0.86rem;
+}
+.page .npc-attacks th,
+.page .npc-attacks td {
+  padding: 0.3rem 0.45rem;
+  vertical-align: middle;
+}
+.page .npc-attacks thead th {
+  padding-block: 0.2rem;
+  border-bottom: 1px solid rgb(55 230 240 / 0.4);
+  background: none;
+}
+.page .npc-attacks tbody th {
+  border-bottom: 1px solid rgb(255 45 79 / 0.22);
+  background: none;
+  color: var(--text);
+  font:
+    600 0.86rem/1.3 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* L’en-tête de ligne suit le survol des autres cellules (styles.css). */
+.page .npc-attacks tbody tr:hover th {
+  background: rgb(255 45 79 / 0.06);
+}
+.npc-dice {
+  white-space: nowrap;
+}
+.npc-dice small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.npc-range {
+  white-space: nowrap;
+}
+
+.npc-special {
+  margin: 0;
+}
+
+/* Dés : cube en perspective, trois faces de la même couleur. */
+.dice {
+  --die: var(--die-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-right: 0.4rem;
+  font: italic 800 1rem/1 var(--display);
+  color: var(--die);
+  vertical-align: middle;
+}
+.dice:last-child {
+  margin-right: 0;
+}
+.dice svg {
+  width: 0.7em;
+  height: 0.78em;
+  overflow: visible;
+}
+.dice--effects {
+  --die: var(--die-effects);
+}
+.dice--power {
+  --die: var(--die-power);
+}
+.die-top {
+  fill: var(--die);
+}
+.die-left {
+  fill: color-mix(in srgb, var(--die) 68%, black);
+}
+.die-right {
+  fill: color-mix(in srgb, var(--die) 45%, black);
+}
+.die-pip {
+  fill: rgb(0 0 0 / 0.55);
+}
+
+.npc-portrait {
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgb(55 230 240 / 0.25);
+  background: #0b0e13 no-repeat;
+  clip-path: inset(1px);
+}
+
+@media (max-width: 40rem) {
+  .npc-sheet {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+  }
+  .page .npc-attacks thead {
+    display: none;
+  }
+  .page .npc-attacks tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+  }
+  .page .npc-attacks td:last-child {
+    grid-column: 1 / -1;
+  }
+}

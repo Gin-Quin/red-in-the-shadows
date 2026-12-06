@@ -1,0 +1,46 @@
+{
+  "name": "red-in-the-shadows",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "setup": "bun scripts/setup.ts",
+    "dev": "bun scripts/dev.ts",
+    "dev:web": "bun --hot apps/web/src/server.ts",
+    "dev:auth": "bun x --no-install wrangler dev --config apps/auth/wrangler.jsonc",
+    "build": "bun scripts/build.ts",
+    "start": "bun scripts/start.ts",
+    "catalog:build": "bun scripts/build-catalogs.ts",
+    "catalog:build:equipment": "bun scripts/build-equipment-catalog.ts",
+    "catalog:build:spells": "bun scripts/build-spells-catalog.ts",
+    "catalog:build:techniques": "bun scripts/build-techniques-catalog.ts",
+    "catalog:build:bestiary": "bun scripts/build-bestiary-catalog.ts",
+    "catalog:build:cyberware": "bun scripts/build-cyberware-catalog.ts",
+    "catalog:build:hacking": "bun scripts/build-hacking-catalog.ts",
+    "catalog:build:metatypes": "bun scripts/build-metatypes-catalog.ts",
+    "catalog:build:vehicles": "bun scripts/build-vehicles-catalog.ts",
+    "catalog:build:core": "bun scripts/build-core-catalog.ts",
+    "catalog:publish": "bun scripts/publish-equipment-catalog.ts",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "auth:types": "bun x --no-install wrangler types --strict-vars=false --config apps/auth/wrangler.jsonc apps/auth/worker-configuration.d.ts",
+    "db:generate": "bun scripts/generate-auth-schema.ts",
+    "db:migrate:local": "bun x --no-install wrangler d1 migrations apply AUTH_DB --local --config apps/auth/wrangler.jsonc",
+    "auth:build": "bun x --no-install wrangler deploy --dry-run --config apps/auth/wrangler.jsonc --outdir ../../dist/auth"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "@types/node": "22.20.7",
+    "better-auth": "1.7.29",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "packageManager": "bun@1.4.4"
+}

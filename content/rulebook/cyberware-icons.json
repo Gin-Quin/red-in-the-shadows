@@ -1,0 +1,73 @@
+[
+  {
+    "file": "cyberware-modules.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "data-jack",
+      "subdermal-antenna",
+      "neural-interface",
+      "integrated-deck",
+      "longwave-core",
+      "mirror-core"
+    ]
+  },
+  {
+    "file": "cyberware-head.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "logic-coprocessor",
+      "split-mind",
+      "reflex-trigger",
+      "wired-reflexes",
+      "synaptic-tuning",
+      "borrowed-time-node"
+    ]
+  },
+  {
+    "file": "cyberware-eyes.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": [
+      "zoom-optics",
+      "recorder-eye",
+      "broad-spectrum-eyes",
+      "deep-scan-eyes"
+    ]
+  },
+  {
+    "file": "cyberware-torso.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "toxin-filter",
+      "clot-pump",
+      "auxiliary-heart",
+      "stasis-core",
+      "chroma-skin",
+      "dermal-weave",
+      "pheromone-glands",
+      "null-skin"
+    ]
+  },
+  {
+    "file": "cyberware-arms.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "retractable-blade",
+      "grip-servo",
+      "forearm-gun",
+      "reinforced-arms",
+      "cable-arm",
+      "ram-fist"
+    ]
+  },
+  {
+    "file": "cyberware-legs.webp",
+    "columns": 3,
+    "rows": 1,
+    "ids": ["spring-heels", "sprint-pistons", "blur-legs"]
+  }
+]

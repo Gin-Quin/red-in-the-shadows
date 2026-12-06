@@ -1,0 +1,212 @@
+[
+  {
+    "chapter": "magie",
+    "file": "spells-destruction.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "force-bolt",
+      "spark",
+      "frost-shard",
+      "fireball",
+      "lightning-bolt",
+      "shockwave",
+      "chain-lightning",
+      "inferno"
+    ],
+    "subjects": [
+      "Trait de force (force-bolt): Attaque, 1 DDP ; ⚡ +1 dégât. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Étincelle (spark): Attaque, 1 DDP ; ⚡ En feu 1. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Éclat de givre (frost-shard): Attaque, 1 DDP ; ⚡ Ralenti. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Boule de feu (fireball): Sort puissant ; zone 3×3 ; attaque, 3 DDP ; ⚡ +1 dégât ; ⚡ En feu 1. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Foudre (lightning-bolt): Attaque, 3 DDP ; Perforant 2 ; ⚡ +1 dégât ; ⚡⚡ Court-circuité. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Onde de choc (shockwave): Zone : toutes les cases adjacentes ; attaque, 2 DDP ; ⚡ repoussé de 1 case ; ⚡⚡ À terre. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Éclair en chaîne (chain-lightning): Sort puissant ; attaque, 4 DDP ; ⚡ +3 dégâts ; ⚡ Court-circuité ; ⚡⚡ rebond : mêmes réussites et éclairs sur une nouvelle cible à 3 cases de la précédente, qui applique sa propre armure. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Brasier (inferno): Sort puissant ; zone 5×5 ; attaque, 4 DDP ; ⚡ +2 dégâts ; ⚡ En feu 1. Depict its core action as a clear symbolic icon; do not print the name or any rule text."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 8 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Trait de force (force-bolt): Attaque, 1 DDP ; ⚡ +1 dégât. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n2. Étincelle (spark): Attaque, 1 DDP ; ⚡ En feu 1. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n3. Éclat de givre (frost-shard): Attaque, 1 DDP ; ⚡ Ralenti. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n4. Boule de feu (fireball): Sort puissant ; zone 3×3 ; attaque, 3 DDP ; ⚡ +1 dégât ; ⚡ En feu 1. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n5. Foudre (lightning-bolt): Attaque, 3 DDP ; Perforant 2 ; ⚡ +1 dégât ; ⚡⚡ Court-circuité. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n6. Onde de choc (shockwave): Zone : toutes les cases adjacentes ; attaque, 2 DDP ; ⚡ repoussé de 1 case ; ⚡⚡ À terre. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n7. Éclair en chaîne (chain-lightning): Sort puissant ; attaque, 4 DDP ; ⚡ +3 dégâts ; ⚡ Court-circuité ; ⚡⚡ rebond : mêmes réussites et éclairs sur une nouvelle cible à 3 cases de la précédente, qui applique sa propre armure. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n8. Brasier (inferno): Sort puissant ; zone 5×5 ; attaque, 4 DDP ; ⚡ +2 dégâts ; ⚡ En feu 1. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\nLeave the final 1 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "spells-illusion.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "dazzle",
+      "phantom-noise",
+      "telltale-aura",
+      "invisibility",
+      "mirror-images",
+      "phantom-pain",
+      "terror",
+      "mass-veil"
+    ],
+    "subjects": [
+      "Éblouissement (dazzle): 2 réussites : Aveuglé. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Bruit fantôme (phantom-noise): Un son illusoire retentit sur une case à portée ; le reconnaître comme faux demande un test de Perception dont la difficulté est le nombre de réussites. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Aura révélatrice (telltale-aura): 2 réussites : Marqué. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Invisibilité (invisibility): La cible est Cachée jusqu’à la fin de son prochain tour ou jusqu’à ce qu’elle attaque. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Images miroir (mirror-images): Pendant 3 tours ou jusqu’à ce qu’une attaque vous inflige des dégâts : −1 précision pour les attaques qui vous visent. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Douleur fantôme (phantom-pain): 2 réussites : Sonné ; 4 réussites : Sonné et À terre. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Terreur (terror): 2 réussites : chaque ennemi de la zone est Effrayé pendant 2 tours. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Voile collectif (mass-veil): Chaque allié de la zone est Caché jusqu’à la fin de son prochain tour ou jusqu’à ce qu’il attaque. Depict its core action as a clear symbolic icon; do not print the name or any rule text."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 8 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Éblouissement (dazzle): 2 réussites : Aveuglé. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n2. Bruit fantôme (phantom-noise): Un son illusoire retentit sur une case à portée ; le reconnaître comme faux demande un test de Perception dont la difficulté est le nombre de réussites. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n3. Aura révélatrice (telltale-aura): 2 réussites : Marqué. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n4. Invisibilité (invisibility): La cible est Cachée jusqu’à la fin de son prochain tour ou jusqu’à ce qu’elle attaque. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n5. Images miroir (mirror-images): Pendant 3 tours ou jusqu’à ce qu’une attaque vous inflige des dégâts : −1 précision pour les attaques qui vous visent. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n6. Douleur fantôme (phantom-pain): 2 réussites : Sonné ; 4 réussites : Sonné et À terre. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n7. Terreur (terror): 2 réussites : chaque ennemi de la zone est Effrayé pendant 2 tours. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n8. Voile collectif (mass-veil): Chaque allié de la zone est Caché jusqu’à la fin de son prochain tour ou jusqu’à ce qu’il attaque. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\nLeave the final 1 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "spells-restoration.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "minor-heal",
+      "purify",
+      "second-wind",
+      "heal",
+      "regeneration",
+      "distant-heal",
+      "healing-wave"
+    ],
+    "subjects": [
+      "Soins mineurs (minor-heal): Rend 1 PV par réussite ; retire 1 niveau de Saignement. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Purification (purify): 2 réussites : retire Empoisonné ou Aveuglé. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Second souffle (second-wind): Une autre cible que le lanceur récupère 1 fatigue par réussite (maximum 3). Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Soins (heal): Rend 2 PV par réussite ; peut réveiller un personnage inconscient. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Régénération (regeneration): Pendant 3 tours, la cible récupère 2 PV au début de son tour. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Soins à distance (distant-heal): Rend 1 PV par réussite ; retire 1 niveau de Saignement et d’En feu. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Vague de soins (healing-wave): Rend 1 PV par réussite à chaque allié de la zone ; retire tous leurs niveaux de Saignement. Depict its core action as a clear symbolic icon; do not print the name or any rule text."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 7 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Soins mineurs (minor-heal): Rend 1 PV par réussite ; retire 1 niveau de Saignement. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n2. Purification (purify): 2 réussites : retire Empoisonné ou Aveuglé. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n3. Second souffle (second-wind): Une autre cible que le lanceur récupère 1 fatigue par réussite (maximum 3). Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n4. Soins (heal): Rend 2 PV par réussite ; peut réveiller un personnage inconscient. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n5. Régénération (regeneration): Pendant 3 tours, la cible récupère 2 PV au début de son tour. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n6. Soins à distance (distant-heal): Rend 1 PV par réussite ; retire 1 niveau de Saignement et d’En feu. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n7. Vague de soins (healing-wave): Rend 1 PV par réussite à chaque allié de la zone ; retire tous leurs niveaux de Saignement. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\nLeave the final 2 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "spells-alteration.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "light-step",
+      "night-eyes",
+      "wall-walk",
+      "iron-skin",
+      "haste",
+      "gravity-well",
+      "stone-prison"
+    ],
+    "subjects": [
+      "Pas léger (light-step): +2 déplacement ce tour ; ignore le terrain difficile. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Yeux de nuit (night-eyes): La cible gagne la vision nocturne jusqu’à la fin de la scène. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Adhérence (wall-walk): Pendant 3 tours, se déplace sur les murs et les plafonds. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Peau de fer (iron-skin): Pendant 3 tours, la cible ne peut être ni mise À terre, ni repoussée, ni Entravée. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Célérité (haste): La cible gagne 1 point d’action à son prochain tour. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Pesanteur (gravity-well): Zone 3×3 ; attaque sans dégâts ; 2 réussites : Ralenti pendant 2 tours. Depict its core action as a clear symbolic icon; do not print the name or any rule text.",
+      "Prison de pierre (stone-prison): Attaque sans dégâts ; 3 réussites : Entravé et Sonné pendant 2 tours. Depict its core action as a clear symbolic icon; do not print the name or any rule text."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 7 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Pas léger (light-step): +2 déplacement ce tour ; ignore le terrain difficile. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n2. Yeux de nuit (night-eyes): La cible gagne la vision nocturne jusqu’à la fin de la scène. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n3. Adhérence (wall-walk): Pendant 3 tours, se déplace sur les murs et les plafonds. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n4. Peau de fer (iron-skin): Pendant 3 tours, la cible ne peut être ni mise À terre, ni repoussée, ni Entravée. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n5. Célérité (haste): La cible gagne 1 point d’action à son prochain tour. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n6. Pesanteur (gravity-well): Zone 3×3 ; attaque sans dégâts ; 2 réussites : Ralenti pendant 2 tours. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\n7. Prison de pierre (stone-prison): Attaque sans dégâts ; 3 réussites : Entravé et Sonné pendant 2 tours. Depict its core action as a clear symbolic icon; do not print the name or any rule text.\nLeave the final 2 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "spells-elementals.webp",
+    "columns": 4,
+    "rows": 4,
+    "kind": "icon",
+    "ids": [
+      "cinder-wisp",
+      "furnace-elemental",
+      "ember-tyrant",
+      "draft-sprite",
+      "gale-elemental",
+      "storm-sovereign",
+      "gutter-trickle",
+      "undertow-elemental",
+      "flood-matriarch",
+      "scrap-filings",
+      "rebar-elemental",
+      "girder-colossus",
+      "rubble-heap",
+      "slab-walker",
+      "overpass-titan"
+    ],
+    "subjects": [
+      "Escarbille: Braise volante née d’un feu de poubelle. Elle virevolte autour de sa cible et la brûle au contact. Simplify into a bold recognizable summoned-creature emblem.",
+      "Fournaise errante: Silhouette de flammes sorties d’une chaudière éventrée. Elle crache le feu à distance. Simplify into a bold recognizable summoned-creature emblem.",
+      "Tyran des cendres: Colonne de feu et de cendres haute comme un immeuble bas. Il noie un carrefour sous les flammes. Simplify into a bold recognizable summoned-creature emblem.",
+      "Courant d’air: Tourbillon de papiers gras et de poussière qui siffle dans les ruelles. Simplify into a bold recognizable summoned-creature emblem.",
+      "Bourrasque: Vent hurlant canalisé entre les tours, qui renverse les passants et arrache les enseignes. Simplify into a bold recognizable summoned-creature emblem.",
+      "Souverain des tempêtes: Nuage d’orage chargé d’électricité, qui frappe de la foudre et grille les circuits. Simplify into a bold recognizable summoned-creature emblem.",
+      "Ruissellement: Eau de caniveau animée, qui s’enroule autour des chevilles et éteint les flammes. Simplify into a bold recognizable summoned-creature emblem.",
+      "Lame de fond: Masse d’eau trouble remontée des collecteurs, qui projette des vagues lourdes. Simplify into a bold recognizable summoned-creature emblem.",
+      "Matriarche des crues: Crue vivante qui envahit une rue entière, emporte et immobilise ceux qu’elle frappe. Simplify into a bold recognizable summoned-creature emblem.",
+      "Limaille: Nuée de copeaux métalliques et de clous rouillés qui lacère tout ce qu’elle touche. Simplify into a bold recognizable summoned-creature emblem.",
+      "Carcasse d’armatures: Squelette de fers à béton tordus, qui frappe de loin avec ses tiges hérissées. Simplify into a bold recognizable summoned-creature emblem.",
+      "Colosse de poutrelles: Assemblage de poutrelles d’acier arrachées à un chantier, qui balaie la rue d’un seul bras. Simplify into a bold recognizable summoned-creature emblem.",
+      "Tas de gravats: Amas de gravats qui se traîne lentement et sert de rempart à ceux qui le suivent. Simplify into a bold recognizable summoned-creature emblem.",
+      "Dalle marcheuse: Dalle de béton dressée sur des moignons de piliers, impossible à renverser. Simplify into a bold recognizable summoned-creature emblem.",
+      "Titan de l’échangeur: Pile de pont arrachée à l’échangeur, qui écrase et projette tout ce qui se trouve devant elle. Simplify into a bold recognizable summoned-creature emblem."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 4 columns × 4 rows. Canvas aspect ratio 4:4. Exactly 15 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Escarbille: Braise volante née d’un feu de poubelle. Elle virevolte autour de sa cible et la brûle au contact. Simplify into a bold recognizable summoned-creature emblem.\n2. Fournaise errante: Silhouette de flammes sorties d’une chaudière éventrée. Elle crache le feu à distance. Simplify into a bold recognizable summoned-creature emblem.\n3. Tyran des cendres: Colonne de feu et de cendres haute comme un immeuble bas. Il noie un carrefour sous les flammes. Simplify into a bold recognizable summoned-creature emblem.\n4. Courant d’air: Tourbillon de papiers gras et de poussière qui siffle dans les ruelles. Simplify into a bold recognizable summoned-creature emblem.\n5. Bourrasque: Vent hurlant canalisé entre les tours, qui renverse les passants et arrache les enseignes. Simplify into a bold recognizable summoned-creature emblem.\n6. Souverain des tempêtes: Nuage d’orage chargé d’électricité, qui frappe de la foudre et grille les circuits. Simplify into a bold recognizable summoned-creature emblem.\n7. Ruissellement: Eau de caniveau animée, qui s’enroule autour des chevilles et éteint les flammes. Simplify into a bold recognizable summoned-creature emblem.\n8. Lame de fond: Masse d’eau trouble remontée des collecteurs, qui projette des vagues lourdes. Simplify into a bold recognizable summoned-creature emblem.\n9. Matriarche des crues: Crue vivante qui envahit une rue entière, emporte et immobilise ceux qu’elle frappe. Simplify into a bold recognizable summoned-creature emblem.\n10. Limaille: Nuée de copeaux métalliques et de clous rouillés qui lacère tout ce qu’elle touche. Simplify into a bold recognizable summoned-creature emblem.\n11. Carcasse d’armatures: Squelette de fers à béton tordus, qui frappe de loin avec ses tiges hérissées. Simplify into a bold recognizable summoned-creature emblem.\n12. Colosse de poutrelles: Assemblage de poutrelles d’acier arrachées à un chantier, qui balaie la rue d’un seul bras. Simplify into a bold recognizable summoned-creature emblem.\n13. Tas de gravats: Amas de gravats qui se traîne lentement et sert de rempart à ceux qui le suivent. Simplify into a bold recognizable summoned-creature emblem.\n14. Dalle marcheuse: Dalle de béton dressée sur des moignons de piliers, impossible à renverser. Simplify into a bold recognizable summoned-creature emblem.\n15. Titan de l’échangeur: Pile de pont arrachée à l’échangeur, qui écrase et projette tout ce qui se trouve devant elle. Simplify into a bold recognizable summoned-creature emblem.\nLeave the final 1 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "spells-demons.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "debt-collector",
+      "spite-shade",
+      "shadow-leech",
+      "pact-brute",
+      "whisperer",
+      "soot-hound",
+      "oath-eater",
+      "flayer",
+      "dread-herald"
+    ],
+    "subjects": [
+      "Créancier: Petit démon en costume râpé, qui vient toujours réclamer son dû. Simplify into a bold recognizable summoned-creature emblem.",
+      "Rancune: Ombre mauvaise qui frappe de loin et sème la peur. Simplify into a bold recognizable summoned-creature emblem.",
+      "Sangsue d’ombre: Ombre visqueuse qui se colle à sa proie et se nourrit de son sang. Simplify into a bold recognizable summoned-creature emblem.",
+      "Brute du pacte: Masse de muscles cornue, liée par un pacte qu’elle respecte mal : elle frappe ce qui est le plus près. Simplify into a bold recognizable summoned-creature emblem.",
+      "Chuchoteur: Démon sans visage qui murmure à distance des paroles qui blessent et terrifient. Simplify into a bold recognizable summoned-creature emblem.",
+      "Limier de suie: Chien de fumée noire lancé sur une seule proie, qu’il ne lâche plus. Simplify into a bold recognizable summoned-creature emblem.",
+      "Mange-serment: Démon massif qui se nourrit des promesses de son invocateur et perce les armures. Simplify into a bold recognizable summoned-creature emblem.",
+      "Écorcheur: Démon aux bras terminés en crochets, rapide et cruel, attiré par le sang. Simplify into a bold recognizable summoned-creature emblem.",
+      "Héraut de l’effroi: Démon drapé d’ombre dont l’arrivée glace tous ceux qui l’entourent. Simplify into a bold recognizable summoned-creature emblem."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 9 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Créancier: Petit démon en costume râpé, qui vient toujours réclamer son dû. Simplify into a bold recognizable summoned-creature emblem.\n2. Rancune: Ombre mauvaise qui frappe de loin et sème la peur. Simplify into a bold recognizable summoned-creature emblem.\n3. Sangsue d’ombre: Ombre visqueuse qui se colle à sa proie et se nourrit de son sang. Simplify into a bold recognizable summoned-creature emblem.\n4. Brute du pacte: Masse de muscles cornue, liée par un pacte qu’elle respecte mal : elle frappe ce qui est le plus près. Simplify into a bold recognizable summoned-creature emblem.\n5. Chuchoteur: Démon sans visage qui murmure à distance des paroles qui blessent et terrifient. Simplify into a bold recognizable summoned-creature emblem.\n6. Limier de suie: Chien de fumée noire lancé sur une seule proie, qu’il ne lâche plus. Simplify into a bold recognizable summoned-creature emblem.\n7. Mange-serment: Démon massif qui se nourrit des promesses de son invocateur et perce les armures. Simplify into a bold recognizable summoned-creature emblem.\n8. Écorcheur: Démon aux bras terminés en crochets, rapide et cruel, attiré par le sang. Simplify into a bold recognizable summoned-creature emblem.\n9. Héraut de l’effroi: Démon drapé d’ombre dont l’arrivée glace tous ceux qui l’entourent. Simplify into a bold recognizable summoned-creature emblem."
+  },
+  {
+    "chapter": "magie",
+    "file": "spells-spirits.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "rat-spirit",
+      "crow-spirit",
+      "swarm-spirit",
+      "wolf-spirit",
+      "owl-spirit",
+      "mantis-spirit",
+      "bear-spirit",
+      "spider-spirit",
+      "hive-spirit"
+    ],
+    "subjects": [
+      "Esprit rat des ruelles: Rat spectral, rapide et vicieux, dont la morsure empoisonne. Simplify into a bold recognizable summoned-creature emblem.",
+      "Esprit corneille: Corneille d’ombre qui fond sur sa cible et la désigne aux autres. Simplify into a bold recognizable summoned-creature emblem.",
+      "Essaim grouillant: Nuage d’insectes spectraux qui pique tout ce qui l’entoure, sans distinction. Simplify into a bold recognizable summoned-creature emblem.",
+      "Esprit loup des friches: Loup gris des terrains vagues, qui chasse en meute avec les alliés de son invocateur. Simplify into a bold recognizable summoned-creature emblem.",
+      "Esprit chouette des toits: Chouette silencieuse des toits, qui voit ce qui se cache et frappe aux yeux. Simplify into a bold recognizable summoned-creature emblem.",
+      "Mante des néons: Mante géante aux reflets de néon, attirée par les blessés. Simplify into a bold recognizable summoned-creature emblem.",
+      "Grand ours de rouille: Ours immense au pelage de rouille, qui protège les siens de son corps. Simplify into a bold recognizable summoned-creature emblem.",
+      "Tisseuse des câbles: Araignée tissée de câbles électriques, qui chasse depuis les murs et les plafonds. Simplify into a bold recognizable summoned-creature emblem.",
+      "Ruche mère: Ruche spectrale lente et enflée, qui crache des dards et porte un essaim en elle. Simplify into a bold recognizable summoned-creature emblem."
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 9 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. Esprit rat des ruelles: Rat spectral, rapide et vicieux, dont la morsure empoisonne. Simplify into a bold recognizable summoned-creature emblem.\n2. Esprit corneille: Corneille d’ombre qui fond sur sa cible et la désigne aux autres. Simplify into a bold recognizable summoned-creature emblem.\n3. Essaim grouillant: Nuage d’insectes spectraux qui pique tout ce qui l’entoure, sans distinction. Simplify into a bold recognizable summoned-creature emblem.\n4. Esprit loup des friches: Loup gris des terrains vagues, qui chasse en meute avec les alliés de son invocateur. Simplify into a bold recognizable summoned-creature emblem.\n5. Esprit chouette des toits: Chouette silencieuse des toits, qui voit ce qui se cache et frappe aux yeux. Simplify into a bold recognizable summoned-creature emblem.\n6. Mante des néons: Mante géante aux reflets de néon, attirée par les blessés. Simplify into a bold recognizable summoned-creature emblem.\n7. Grand ours de rouille: Ours immense au pelage de rouille, qui protège les siens de son corps. Simplify into a bold recognizable summoned-creature emblem.\n8. Tisseuse des câbles: Araignée tissée de câbles électriques, qui chasse depuis les murs et les plafonds. Simplify into a bold recognizable summoned-creature emblem.\n9. Ruche mère: Ruche spectrale lente et enflée, qui crache des dards et porte un essaim en elle. Simplify into a bold recognizable summoned-creature emblem."
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "file": "spells-destruction.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "force-bolt",
+      "spark",
+      "frost-shard",
+      "fireball",
+      "lightning-bolt",
+      "shockwave",
+      "chain-lightning",
+      "inferno"
+    ]
+  },
+  {
+    "file": "spells-illusion.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "dazzle",
+      "phantom-noise",
+      "telltale-aura",
+      "invisibility",
+      "mirror-images",
+      "phantom-pain",
+      "terror",
+      "mass-veil"
+    ]
+  },
+  {
+    "file": "spells-restoration.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "minor-heal",
+      "purify",
+      "second-wind",
+      "heal",
+      "regeneration",
+      "distant-heal",
+      "healing-wave"
+    ]
+  },
+  {
+    "file": "spells-alteration.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "light-step",
+      "night-eyes",
+      "wall-walk",
+      "iron-skin",
+      "haste",
+      "gravity-well",
+      "stone-prison"
+    ]
+  },
+  {
+    "file": "spells-elementals.webp",
+    "columns": 4,
+    "rows": 4,
+    "ids": [
+      "cinder-wisp",
+      "furnace-elemental",
+      "ember-tyrant",
+      "draft-sprite",
+      "gale-elemental",
+      "storm-sovereign",
+      "gutter-trickle",
+      "undertow-elemental",
+      "flood-matriarch",
+      "scrap-filings",
+      "rebar-elemental",
+      "girder-colossus",
+      "rubble-heap",
+      "slab-walker",
+      "overpass-titan"
+    ]
+  },
+  {
+    "file": "spells-demons.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "debt-collector",
+      "spite-shade",
+      "shadow-leech",
+      "pact-brute",
+      "whisperer",
+      "soot-hound",
+      "oath-eater",
+      "flayer",
+      "dread-herald"
+    ]
+  },
+  {
+    "file": "spells-spirits.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "rat-spirit",
+      "crow-spirit",
+      "swarm-spirit",
+      "wolf-spirit",
+      "owl-spirit",
+      "mantis-spirit",
+      "bear-spirit",
+      "spider-spirit",
+      "hive-spirit"
+    ]
+  }
+]

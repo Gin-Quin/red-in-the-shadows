@@ -1,0 +1,49 @@
+[
+  {
+    "file": "hacking-backdoor.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "node-ping",
+      "quiet-knock",
+      "door-jam",
+      "implant-scan",
+      "side-channel",
+      "borrowed-eyes",
+      "false-credentials",
+      "service-tunnel"
+    ]
+  },
+  {
+    "file": "hacking-attack.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "static-jolt",
+      "exorcism",
+      "servo-lock",
+      "feedback-surge",
+      "induced-short",
+      "implant-lockout",
+      "puppet-strings",
+      "cascade-burn",
+      "iron-chorus"
+    ]
+  },
+  {
+    "file": "hacking-defense-tools.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "hardened-shell",
+      "ground-loop",
+      "clean-exit",
+      "trigger-lock",
+      "shared-firewall",
+      "backlash-trace",
+      "dead-zone",
+      "tap-clamp",
+      "signal-sniffer"
+    ]
+  }
+]

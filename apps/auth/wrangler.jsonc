@@ -1,0 +1,23 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "red-in-the-shadows-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "dev": { "port": 8787 },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "red-in-the-shadows-auth",
+      // Identifiant réservé au développement local, à remplacer avant déploiement.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "PULSIFY_CLOUD_URL": "",
+  },
+  "secrets": { "required": ["BETTER_AUTH_SECRET", "PULSIFY_TOKEN_SECRET"] },
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+}

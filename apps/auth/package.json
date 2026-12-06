@@ -1,0 +1,10 @@
+{
+  "name": "@red/auth",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "better-auth": "1.7.29",
+    "pulsify-cloud": "19.0.0",
+    "pulsify-core": "19.0.0"
+  }
+}

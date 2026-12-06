@@ -1,0 +1,28 @@
+[
+  {
+    "file": "vehicles-ground.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "street-bike",
+      "racing-bike",
+      "sedan",
+      "sports-car",
+      "van",
+      "armored-limo"
+    ]
+  },
+  {
+    "file": "vehicles-combat-air.webp",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "armored-truck",
+      "troop-carrier",
+      "battle-tank",
+      "light-helicopter",
+      "gunship",
+      "private-jet"
+    ]
+  }
+]

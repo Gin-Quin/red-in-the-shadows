@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" fill="none" stroke="#37e6f0" stroke-width="3" stroke-opacity="0.8">
+  <!-- Traits reliant chaque rangée d’emplacements à une partie de sheet-figure.webp (mêmes coordonnées, 1024 × 1536).
+       Centres des rangées : y = 169, 481, 794, 1106. Zone visible sur la fiche : x de 235 à 789.
+       Dernière rangée : les consommables vont à la ceinture ; le trait des jambes (y = 1215) prolonge
+       celui que character-sheet.css trace sous le consommable de droite. -->
+  <path d="M0 169H400L478 152M1024 169H640L558 127" />
+  <path d="M0 481H360L470 392M1024 481H690" />
+  <path d="M0 794H255L275 768M1024 794H757L737 768" />
+  <path d="M0 1106H262L430 765M1024 1106H762L594 765M1024 1215H705L662 1258" />
+  <g fill="#37e6f0" stroke="none">
+    <circle cx="478" cy="152" r="8" /><circle cx="558" cy="127" r="8" />
+    <circle cx="470" cy="392" r="8" /><circle cx="690" cy="481" r="8" />
+    <circle cx="275" cy="768" r="8" /><circle cx="737" cy="768" r="8" />
+    <circle cx="430" cy="765" r="8" /><circle cx="594" cy="765" r="8" />
+    <circle cx="662" cy="1258" r="8" />
+  </g>
+</svg>

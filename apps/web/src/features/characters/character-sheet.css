@@ -1,0 +1,971 @@
+/* Fiche de personnage au format paysage (environ 2:1). Unité : 1cqw = 1 % de la largeur de la fiche.
+   Les sélecteurs « .sheet … » priment sur la prose du livre, où la fiche est aussi affichée. */
+.sheet {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  /* Violet : le palier « inconscient » de la vie. */
+  --violet: #a970ff;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgb(255 45 79 / 0.2), transparent 45%),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgb(55 230 240 / 0.1),
+      transparent 45%
+    ),
+    #07050a;
+  border: 1px solid var(--red-dim);
+}
+/* Colonnes : attributs et état, corps, statistiques, compétences.
+   Rangées : titre, corps, sac à dos (à hauteur des bottes, sous les statistiques), capacités. */
+.sheet-inner {
+  /* Taille unique de tous les emplacements. */
+  --slot: 4cqw;
+  box-sizing: border-box;
+  padding: 1cqw;
+  display: grid;
+  grid-template-columns: 22cqw minmax(0, 1fr) 9cqw 34cqw;
+  grid-template-rows: auto 28.9cqw 5.3cqw auto;
+  gap: 0.8cqw;
+  font-size: 0.95cqw;
+  line-height: 1.2;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(255 255 255 / 0.016) 0 1px,
+    transparent 1px 0.35cqw
+  );
+}
+.sheet small {
+  display: block;
+  font-size: 0.72cqw;
+  color: var(--muted);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.sheet b {
+  font-weight: 700;
+}
+
+/* Titre et identité, sur le bandeau */
+.sheet-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  position: relative;
+  min-height: 5.6cqw;
+  margin: -1cqw -1cqw 0;
+  padding: 0.8cqw 1.4cqw 0.8cqw 2cqw;
+  background:
+    linear-gradient(
+      90deg,
+      #07050a 24%,
+      rgb(7 5 10 / 0.15) 55%,
+      rgb(7 5 10 / 0.55)
+    ),
+    linear-gradient(transparent 60%, #07050a),
+    var(--banner) right 38% / 72% auto no-repeat;
+  border-bottom: 1px solid var(--red-dim);
+}
+.sheet-title {
+  display: grid;
+  justify-items: start;
+  gap: 0.4cqw;
+  margin-right: auto;
+}
+.sheet .sheet-title strong {
+  font: italic 800 2.5cqw/0.95 var(--display);
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 0 0 1.4cqw rgb(255 45 79 / 0.8);
+}
+.sheet-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgb(255 45 79 / 0.18) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  animation: sheet-sweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sheet-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-head::after {
+    animation: none;
+  }
+}
+.sheet-title strong b {
+  color: var(--red);
+}
+.sheet-title span {
+  padding: 0.25cqw 1.4cqw;
+  font: italic 800 0.85cqw/1.2 var(--display);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  background: var(--red-dim);
+  clip-path: polygon(0.7cqw 0, 100% 0, calc(100% - 0.7cqw) 100%, 0 100%);
+}
+
+/* Champs */
+.sheet .field {
+  --cut: 0.7cqw;
+  --fill: rgb(7 5 10 / 0.72);
+  min-height: 3cqw;
+  padding: 0.4cqw 0.9cqw;
+  backdrop-filter: blur(0.4cqw);
+}
+.sheet .field > small {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sheet-identity {
+  display: grid;
+  grid-template-columns: 15cqw 9cqw 10cqw 5cqw 7cqw;
+  gap: 0.6cqw;
+}
+/* Croix de fermeture de la modale : deux diagonales. */
+.sheet-close {
+  --line: calc(50% - 0.06cqw), var(--text) 0 calc(50% + 0.06cqw), transparent 0;
+  flex: none;
+  width: 3cqw;
+  height: 3cqw;
+  padding: 0;
+  border: 1px solid var(--red);
+  background:
+    linear-gradient(45deg, transparent var(--line)) center / 46% 46% no-repeat,
+    linear-gradient(-45deg, transparent var(--line)) center / 46% 46% no-repeat,
+    linear-gradient(
+      -45deg,
+      var(--red) calc(0.7cqw * 0.7071 + 0.1cqw),
+      transparent 0
+    ),
+    rgb(7 5 10 / 0.72);
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.7cqw),
+    calc(100% - 0.7cqw) 100%,
+    0 100%
+  );
+  transition: background-color 0.15s;
+}
+.sheet-close:hover {
+  background-color: var(--red);
+}
+
+/* Panneaux et tuiles à coins coupés : un triangle plein redessine la
+   bordure sur chaque coupe. `--edge` : couleur du contour. */
+.sheet-panel,
+.sheet .field,
+.stat,
+.vital {
+  --cut: 1.1cqw;
+  --edge: var(--red);
+  --fill: rgb(20 9 14 / 0.86);
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
+  background:
+    linear-gradient(
+      135deg,
+      var(--edge) calc(var(--cut) * 0.7071 + 0.12cqw),
+      transparent 0
+    ),
+    linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--edge) 45%, transparent)
+        calc(var(--cut) * 0.7071 + 0.12cqw),
+      transparent 0
+    ),
+    var(--fill);
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+.sheet-panel {
+  padding: 0.8cqw;
+  box-shadow: inset 0 0 2cqw rgb(255 45 79 / 0.14);
+}
+.sheet .sheet-panel h3 {
+  margin: 0 0 0.5cqw 0.9cqw;
+  text-shadow: 0 0 0.8cqw rgb(255 45 79 / 0.7);
+  font: italic 800 1.3cqw/1.2 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.sheet .sheet-panel h3::after {
+  content: " ///";
+  color: var(--red);
+}
+.sheet .deck h3::after,
+.sheet .skills h3::after {
+  color: var(--cyan);
+}
+
+.sheet .box {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: none;
+  width: 2.3cqw;
+  height: 1.8cqw;
+  border: 1px solid var(--red);
+  background: rgb(0 0 0 / 0.45);
+  color: var(--muted);
+  transform: skewX(-12deg);
+}
+/* Icônes teintées : l’image sert de masque à la couleur du texte, le halo
+   vient du filtre. Une image = une rangée de `--count` cases. */
+.sheet .glyph {
+  --count: 16;
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 0.3cqw currentColor);
+}
+.sheet .glyph::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: currentColor;
+  mask: var(--slot-icons) calc(var(--index) * 100% / (var(--count) - 1)) 0 /
+    calc(var(--count) * 100%) 100% no-repeat;
+}
+.stat .glyph {
+  --count: 5;
+}
+.stat .glyph::before {
+  mask-image: var(--stat-icons);
+}
+
+/* Points, remplis à mesure que le rang monte. `--dot` : couleur d’un point rempli. */
+.dots {
+  display: flex;
+  gap: 0.28cqw;
+}
+.sheet .dot {
+  flex: none;
+  box-sizing: border-box;
+  width: 0.85cqw;
+  height: 0.85cqw;
+  padding: 0;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  background: rgb(55 230 240 / 0.08);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.sheet .dot:hover {
+  transform: scale(1.25);
+}
+.sheet .dot.on {
+  border-color: var(--dot, var(--red));
+  background: var(--dot, var(--red));
+  box-shadow: 0 0 0.6cqw var(--dot, var(--red));
+}
+.sheet .dot:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 0.15cqw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet .dot {
+    transition: none;
+  }
+}
+
+/* Attributs et état, à gauche de la silhouette, sur toute la hauteur */
+.sheet-side {
+  grid-area: 2 / 1 / span 3;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.8cqw;
+}
+/* Un attribut par ligne : icône, nom et points, rôle dessous. */
+.attribute {
+  display: grid;
+  grid-template:
+    "icon name dots" auto
+    "icon hint hint" auto / auto minmax(0, 1fr) auto;
+  gap: 0.15cqw 0.6cqw;
+  align-items: center;
+  padding: 0.3cqw 0;
+  border-top: 1px solid rgb(255 45 79 / 0.22);
+}
+/* Icônes : une seule image de 7 cases, une par attribut, sur fond noir. */
+.sheet .icon {
+  flex: none;
+  width: var(--icon-size, 2.2cqw);
+  height: var(--icon-size, 2.2cqw);
+  background: var(--icons) calc(var(--index) * 100% / 6) 0 / 700% 100%;
+  mix-blend-mode: screen;
+}
+.attribute .icon,
+.attribute .glyph {
+  grid-area: icon;
+}
+/* Métal : lié aux implants, en cyan. */
+.attribute .glyph {
+  width: 2.2cqw;
+  color: var(--cyan);
+}
+.attribute b {
+  grid-area: name;
+  font: italic 800 1.1cqw/1.1 var(--display);
+  text-transform: uppercase;
+}
+.attribute small {
+  grid-area: hint;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attribute .dots {
+  grid-area: dots;
+}
+
+/* État : deux tuiles sans titre, pour la vie et la fatigue.
+   Leur taille ne dépend pas du nombre de points. */
+.vital {
+  --cut: 0.8cqw;
+  --edge: var(--dot, var(--red));
+  --fill:
+    linear-gradient(
+      200deg,
+      color-mix(in srgb, var(--edge) 14%, transparent),
+      transparent 65%
+    ),
+    rgb(0 0 0 / 0.4);
+  padding: 0.7cqw 0.9cqw;
+  transition: border-color 0.3s;
+}
+.gauge {
+  --dot: var(--red);
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 0.6cqw 0.5cqw;
+  color: var(--dot);
+}
+/* La tuile de vie prend la couleur de l’inconscience, puis s’éteint. */
+.gauge[data-tier="3"] {
+  --edge: var(--violet);
+}
+.gauge[data-tier="4"] {
+  --edge: var(--muted);
+}
+.gauge + .gauge {
+  --dot: var(--cyan);
+}
+.gauge .glyph {
+  width: 1.8cqw;
+  transition: color 0.3s;
+}
+/* Le cœur bat tant que le personnage est conscient. */
+.gauge[data-tier] .glyph {
+  animation: sheet-pulse 1.6s ease-in-out infinite;
+}
+.gauge[data-tier="3"] .glyph {
+  color: var(--violet);
+  animation: none;
+}
+.gauge[data-tier="4"] .glyph {
+  color: var(--muted);
+  animation: none;
+  filter: none;
+}
+@keyframes sheet-pulse {
+  15% {
+    transform: scale(1.18);
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+.gauge > b,
+.stat b,
+.group > b {
+  font: italic 800 1.05cqw/1.1 var(--display);
+  text-transform: uppercase;
+  color: var(--text);
+}
+.sheet .gauge > small {
+  font-size: 0.62cqw;
+  white-space: nowrap;
+}
+.gauge output {
+  font: italic 800 1.25cqw/1 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.pool {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  display: grid;
+  align-content: space-evenly;
+  gap: 0.6cqw;
+}
+/* Une ligne de points garde sa hauteur : quand ils sont nombreux, les
+   points rétrécissent au lieu de passer à la ligne. */
+.pool .dots {
+  align-items: center;
+  gap: 0.3cqw;
+  min-width: 0;
+  height: 0.95cqw;
+}
+/* Point perdu : il ne reste que son contour. */
+.sheet .pool .dot {
+  flex: 0 1 0.95cqw;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+  border-color: color-mix(in srgb, var(--dot) 40%, transparent);
+  background: none;
+}
+.sheet .pool .dot.on {
+  border-color: var(--dot);
+  background: var(--dot);
+}
+/* Paliers de vie : celui en cours s’allume, ceux déjà perdus s’éteignent. */
+.tier {
+  display: grid;
+  grid-template-columns: 4.7cqw 2.2cqw minmax(0, 1fr);
+  align-items: center;
+}
+.tier:last-child {
+  --dot: var(--violet);
+}
+.tier b {
+  font: italic 800 0.8cqw/1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+.sheet .tier small {
+  font-size: 0.62cqw;
+}
+.tier.current b {
+  color: var(--text);
+  text-shadow: 0 0 0.6cqw var(--dot);
+}
+.tier.spent b,
+.tier.spent small {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gauge .glyph,
+  .tier b {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Corps : les emplacements portés entourent la silhouette, de la tête à la taille.
+   Le sac à dos passe devant la cinquième rangée, à hauteur des bottes. */
+.body {
+  grid-area: 2 / 2 / span 2;
+  --figure-w: 12.6cqw;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--figure-w) minmax(0, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.6cqw 0.5cqw;
+}
+/* Les traits reprennent les coordonnées de l’image : même taille, même position.
+   ponytail: l’alignement suppose une zone plus étroite que l’image (2/3) et 5 rangées égales ;
+   sheet-connectors.svg est réglé à la main sur ces rangées. */
+.figure {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  background:
+    var(--connectors) center / cover no-repeat,
+    var(--figure) center / cover no-repeat;
+  mix-blend-mode: screen;
+}
+.part {
+  display: flex;
+  align-items: flex-end;
+  align-self: center;
+  gap: 0.45cqw;
+}
+.part.left {
+  grid-column: 1;
+  justify-content: flex-end;
+}
+.part.right {
+  grid-column: 3;
+}
+.group > b {
+  display: block;
+  margin-bottom: 0.3cqw;
+  font-size: 0.8cqw;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.group > b::before {
+  content: "/ ";
+  color: var(--red);
+}
+/* Groupe sans titre (suite de la rangée) : garde la hauteur du titre. */
+.group > b:empty::before {
+  content: "\a0";
+}
+/* Jambes, dernier emplacement de la dernière rangée : son trait passe sous le
+   consommable voisin, puis continue dans sheet-connectors.svg jusqu’aux bottes. */
+.part:last-child .group:last-child {
+  position: relative;
+}
+.part:last-child .group:last-child::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 50%;
+  width: calc(var(--slot) * 1.5 + 0.95cqw);
+  height: 0.45cqw;
+  --line: max(1px, 0.07cqw);
+  border: solid rgb(55 230 240 / 0.8);
+  border-width: 0 var(--line) var(--line) 0;
+}
+/* Sac à dos : une ligne sous le corps et les statistiques, devant le bas de la
+   silhouette. `position` : sans lui, la silhouette (`mix-blend-mode`) se peint par-dessus. */
+.backpack {
+  grid-area: 3 / 2 / auto / span 2;
+  position: relative;
+  align-self: end;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+}
+.backpack > small {
+  text-align: right;
+}
+.backpack .slots {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+/* Opaque : les bottes ne transparaissent pas sous les icônes. */
+.backpack .slot {
+  background-color: #0a0609;
+}
+
+/* Emplacements : tous identiques, une icône par type. `--tint` : rouge
+   pour l’équipement, cyan pour un implant. */
+.slots {
+  display: flex;
+  gap: 0.45cqw;
+}
+.slot {
+  box-sizing: border-box;
+  flex: none;
+  height: var(--slot);
+  --tint: var(--red);
+  --cut: 0.6cqw;
+  display: grid;
+  place-items: center;
+  width: var(--slot);
+  color: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--tint) 50%, transparent);
+  background:
+    linear-gradient(
+      -45deg,
+      var(--tint) calc(var(--cut) * 0.7071 + 0.1cqw),
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 50% 30%,
+      color-mix(in srgb, var(--tint) 22%, transparent),
+      transparent 75%
+    ),
+    rgb(0 0 0 / 0.45);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.slot.implant {
+  --tint: var(--cyan);
+}
+.slot.ability {
+  --tint: var(--red-soft);
+}
+/* Équipement ou implant, au choix : deux demi-tuiles séparées par la diagonale,
+   l’implant en cyan en haut à gauche, l’équipement en rouge en bas à droite.
+   `--gap` : retrait de chaque moitié le long des bords ; la découpe coupe aussi l’icône. */
+.slot.either {
+  --tint: color-mix(in srgb, var(--cyan), var(--red));
+  --gap: 0.3cqw;
+  --half: calc(var(--gap) * 0.7071);
+  --implant: color-mix(in srgb, var(--cyan) 50%, transparent);
+  --gear: color-mix(in srgb, var(--red) 50%, transparent);
+  border-color: var(--implant) var(--gear) var(--gear) var(--implant);
+  background:
+    linear-gradient(
+      -45deg,
+      var(--red) calc(var(--cut) * 0.7071 + 0.1cqw),
+      transparent 0
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - var(--half) - 1px),
+      var(--implant) 0 calc(50% - var(--half)),
+      transparent 0 calc(50% + var(--half)),
+      var(--gear) 0 calc(50% + var(--half) + 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--cyan) 20%, transparent) 50%,
+      color-mix(in srgb, var(--red) 20%, transparent) 0
+    ),
+    rgb(0 0 0 / 0.45);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--gap)) 0,
+    0 calc(100% - var(--gap)),
+    0 0,
+    100% var(--gap),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--gap) 100%,
+    100% var(--gap)
+  );
+}
+.slot.either .glyph::before {
+  background: linear-gradient(135deg, var(--cyan) 50%, var(--red) 0);
+}
+/* Icône estompée : l’emplacement est vide. */
+.slot .glyph {
+  width: 74%;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.slot:hover {
+  transform: translateY(-0.15cqw);
+  box-shadow: inset 0 0 1.2cqw color-mix(in srgb, var(--tint) 55%, transparent);
+}
+.slot:hover .glyph {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot,
+  .slot .glyph {
+    transition: none;
+  }
+}
+/* Statistiques dérivées, à droite de la silhouette, au-dessus du sac à dos :
+   une tuile chacune, son emblème en fond. */
+.sheet-stats {
+  grid-area: 2 / 3;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.35cqw;
+}
+.stat {
+  --cut: 0.8cqw;
+  --edge: currentColor;
+  --fill:
+    linear-gradient(
+      200deg,
+      color-mix(in srgb, currentColor 16%, transparent),
+      transparent 65%
+    ),
+    rgb(0 0 0 / 0.4);
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: start;
+  gap: 0.15cqw;
+  padding: 0.6cqw 0.7cqw 0.55cqw;
+  color: var(--red);
+}
+/* Pare-feu : statistique de hacking, en cyan comme les implants. */
+.stat:last-child {
+  color: var(--cyan);
+}
+.stat .glyph {
+  position: absolute;
+  top: 0.2cqw;
+  right: -0.2cqw;
+  height: 4.6cqw;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.stat:hover .glyph,
+.stat:focus-visible .glyph {
+  opacity: 0.9;
+}
+.sheet .stat:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat .glyph {
+    transition: none;
+  }
+}
+.stat > :not(.glyph) {
+  position: relative;
+}
+.stat .box {
+  margin-left: 0.5cqw;
+  width: 2.9cqw;
+  height: 2.2cqw;
+  border-color: currentColor;
+  background: rgb(0 0 0 / 0.6);
+}
+.stat b {
+  font-size: 0.9cqw;
+  text-shadow: 0 0 0.4cqw #000;
+}
+.sheet .stat small {
+  font-size: 0.62cqw;
+  white-space: nowrap;
+  text-shadow: 0 0 0.3cqw #000;
+}
+
+/* Compétences : celles à spécialisations à gauche, les autres à droite,
+   dans l’ordre du livre. Une compétence s’allume dès qu’elle a un rang. */
+.skills {
+  grid-area: 2 / 4 / span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.2cqw;
+  grid-template-rows: auto repeat(5, 1fr);
+  grid-auto-flow: dense;
+  gap: 0.45cqw;
+}
+.sheet .skills h3 {
+  grid-column: 1 / -1;
+  margin-bottom: 0.1cqw;
+}
+.skill {
+  --cut: 0.6cqw;
+  grid-column: 2;
+  display: grid;
+  grid-template:
+    "name specs" auto
+    "usage specs" auto
+    "rank specs" auto / 8.2cqw minmax(0, 1fr);
+  gap: 0.3cqw 0.7cqw;
+  align-content: center;
+  padding: 0.35cqw 0 0.35cqw 0.6cqw;
+  border: 1px solid rgb(55 230 240 / 0.16);
+  border-left: 0.25cqw solid var(--red-dim);
+  background:
+    linear-gradient(
+      -45deg,
+      rgb(55 230 240 / 0.35) calc(var(--cut) * 0.7071 + 0.1cqw),
+      transparent 0
+    ),
+    linear-gradient(100deg, rgb(55 230 240 / 0.06), transparent 50%),
+    rgb(0 0 0 / 0.3);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.skill.wide {
+  grid-column: 1;
+}
+.skill:hover {
+  border-color: rgb(55 230 240 / 0.4);
+}
+.skill.on {
+  border-left-color: var(--red);
+  box-shadow: inset 0 0 1.6cqw rgb(255 45 79 / 0.18);
+}
+/* Icônes d’attribut puis nom, sur une seule ligne. */
+.skill-name {
+  grid-area: name;
+  --icon-size: 1.4cqw;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.15cqw;
+  min-width: 0;
+  min-height: var(--icon-size);
+}
+.skill-name b {
+  margin-left: 0.2cqw;
+  font: italic 800 1.05cqw/1 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sheet .skill > small {
+  grid-area: usage;
+  align-self: start;
+  font-size: 0.6cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skill .rank {
+  grid-area: rank;
+}
+/* Spécialisations : panneau rouge à droite, une par ligne, chacune avec ses points. */
+.specializations {
+  grid-area: specs;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 0.32cqw;
+  padding: 0.3cqw 0.8cqw;
+  margin: -0.35cqw 0;
+  border-left: 1px solid var(--red-dim);
+  background: linear-gradient(
+    90deg,
+    rgb(255 45 79 / 0.14),
+    rgb(255 45 79 / 0.04)
+  );
+}
+.spec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4cqw;
+  min-width: 0;
+  font-size: 0.6cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--red-soft);
+}
+.spec span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spec .dots {
+  gap: 0.16cqw;
+}
+.sheet .spec .dot {
+  width: 0.55cqw;
+  height: 0.55cqw;
+}
+/* Points au-delà du rang de la compétence. */
+.sheet .dot.locked {
+  opacity: 0.25;
+  cursor: default;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill {
+    transition: none;
+  }
+}
+
+/* Capacités, sous le corps : une ligne, autant d’emplacements qu’elle en contient. */
+.deck {
+  grid-area: 4 / 2 / auto / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5cqw 1cqw;
+}
+.sheet .deck h3 {
+  margin-bottom: 0;
+}
+.sheet .deck small {
+  text-align: right;
+}
+.deck .slots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(16, var(--slot));
+  justify-content: space-between;
+  gap: 0.45cqw;
+}
+
+/* Modale : la fiche à 80 % de l’écran, au ratio de son contenu (hauteur : 51,3 % de la largeur).
+   ponytail: sous 60rem de large, la fiche garde cette largeur et défile
+   dans la modale ; une mise en page mobile reste à faire si besoin. */
+.sheet-modal {
+  width: fit-content;
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: auto;
+  box-shadow:
+    0 0 5rem rgb(255 45 79 / 0.22),
+    0 1.5rem 4rem #000;
+}
+.sheet-modal .sheet {
+  width: max(60rem, min(80vw, 80vh / 0.513));
+}
+.sheet-modal::backdrop {
+  background: rgb(4 2 6 / 0.72);
+  backdrop-filter: blur(6px);
+}
+/* Transition de vue (lib/router) : la fiche de la page grandit jusqu’à la
+   modale et y revient à la fermeture. Un seul élément porte le nom à la fois :
+   la fiche de la page le cède, et s’efface, tant que la modale est ouverte. */
+.sheet {
+  view-transition-name: character-sheet;
+}
+html:has(.sheet-modal) .page .sheet {
+  view-transition-name: none;
+  visibility: hidden;
+}
+/* Dans la page, la fiche est un aperçu : un clic l’ouvre en grand. */
+.page .sheet,
+.page .sheet * {
+  cursor: zoom-in;
+}
+.page .sheet [data-keyword],
+.page .sheet [data-keyword] * {
+  cursor: help;
+}
+::view-transition-group(character-sheet) {
+  animation-duration: 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+/* La page restée dessous ne défile pas. */
+html:has(.sheet-modal[open]) {
+  overflow: hidden;
+}

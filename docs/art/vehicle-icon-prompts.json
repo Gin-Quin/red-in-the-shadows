@@ -1,0 +1,56 @@
+[
+  {
+    "chapter": "vehicules",
+    "file": "vehicles-ground.webp",
+    "columns": 3,
+    "rows": 2,
+    "kind": "icon",
+    "ids": [
+      "street-bike",
+      "racing-bike",
+      "sedan",
+      "sports-car",
+      "van",
+      "armored-limo"
+    ],
+    "subjects": [
+      "rugged urban street motorcycle with an exposed frame and a single round headlight",
+      "sleek low sport motorcycle with a full aerodynamic fairing and a thin red light strip",
+      "ordinary slightly worn four-door city sedan with a plain boxy near-future shape",
+      "low wide two-seat sports car with a wedge profile and a red light blade across the rear",
+      "boxy windowless panel van with a sliding side door and a small roof antenna",
+      "long black armored limousine with thick plated doors, narrow tinted windows and reinforced wheels"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional near-future vehicle inventory icons. Each vehicle is isolated, empty and parked, seen in a three-quarter side view, whole vehicle visible. No driver, no passengers, no characters, no scenery, no road, no smoke, no firing. No real-world brands, flags or insignia.\nLayout: 3 columns by 2 rows, each cell exactly SQUARE. Overall aspect ratio 3:2. Center each vehicle with 14% margins. Exactly 6 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. rugged urban street motorcycle with an exposed frame and a single round headlight\n2. sleek low sport motorcycle with a full aerodynamic fairing and a thin red light strip\n3. ordinary slightly worn four-door city sedan with a plain boxy near-future shape\n4. low wide two-seat sports car with a wedge profile and a red light blade across the rear\n5. boxy windowless panel van with a sliding side door and a small roof antenna\n6. long black armored limousine with thick plated doors, narrow tinted windows and reinforced wheels"
+  },
+  {
+    "chapter": "vehicules",
+    "file": "vehicles-combat-air.webp",
+    "columns": 3,
+    "rows": 2,
+    "kind": "icon",
+    "ids": [
+      "armored-truck",
+      "troop-carrier",
+      "battle-tank",
+      "light-helicopter",
+      "gunship",
+      "private-jet"
+    ],
+    "subjects": [
+      "boxy armored security intervention truck with slit windows, a heavy front bumper and a roof light bar",
+      "eight-wheeled armored personnel carrier with sloped plating and a small roof turret",
+      "heavy tracked battle tank with an angular turret and a long main barrel",
+      "small civilian light helicopter with a bubble canopy, landing skids and a thin tail boom",
+      "armored military helicopter with a narrow tandem cockpit, short stub wings and a chin turret",
+      "sleek small private business jet with swept wings, twin rear engines and landing gear down"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional near-future vehicle inventory icons. Each vehicle is isolated, empty and parked, seen in a three-quarter side view, whole vehicle visible. No driver, no passengers, no characters, no scenery, no road, no smoke, no firing. No real-world brands, flags or insignia.\nLayout: 3 columns by 2 rows, each cell exactly SQUARE. Overall aspect ratio 3:2. Center each vehicle with 14% margins. Exactly 6 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. boxy armored security intervention truck with slit windows, a heavy front bumper and a roof light bar\n2. eight-wheeled armored personnel carrier with sloped plating and a small roof turret\n3. heavy tracked battle tank with an angular turret and a long main barrel\n4. small civilian light helicopter with a bubble canopy, landing skids and a thin tail boom\n5. armored military helicopter with a narrow tandem cockpit, short stub wings and a chin turret\n6. sleek small private business jet with swept wings, twin rear engines and landing gear down"
+  },
+  {
+    "chapter": "vehicules",
+    "file": "vehicules.webp",
+    "kind": "cover",
+    "prompt": "Create a new chapter cover illustration in the exact visual style of image 1: dark detailed cyberpunk digital painting, rain-wet reflective surfaces, dominant crimson red neon light with cyan and magenta accents, deep black shadows. New subject: a rain-soaked multi-storey parking deck at night in a near-future megacity. In the foreground, parked side by side and seen in three-quarter view: a street motorcycle and a low black armored sedan. Behind them an eight-wheeled armored carrier, and above, a small helicopter landing on a rooftop pad against neon towers. Empty vehicles, no visible faces, distant silhouettes only. Wide landscape composition, aspect ratio 3:2, the lower third darker and calmer. No text, no letters, no numbers, no logos, no watermark."
+  }
+]

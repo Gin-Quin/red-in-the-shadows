@@ -1,0 +1,136 @@
+[
+  {
+    "chapter": "cyberware",
+    "file": "cyberware-modules.webp",
+    "columns": 3,
+    "rows": 2,
+    "kind": "icon",
+    "ids": [
+      "data-jack",
+      "subdermal-antenna",
+      "neural-interface",
+      "integrated-deck",
+      "longwave-core",
+      "mirror-core"
+    ],
+    "subjects": [
+      "small chrome data socket at the side of a neutral head silhouette, short plugged-in data cable",
+      "slender antenna-shaped implant under a smooth translucent temple outline, two red radio wave arcs",
+      "small luminous neural hub linked to an abstract brain by three fine red lines",
+      "embedded miniature computer deck flush within an abstract forearm panel, blank unlettered keys",
+      "central futuristic signal core with wide concentric crimson transmission rings",
+      "two facing reflective chip cores joined by a doubled mirrored red signal"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional cybernetic implant inventory icons, isolated objects or clean abstract body-part vignettes; no full faces or characters. Smooth intact surfaces, no surgery, injury, gore, anatomical cutaways, blueprints, instructions or dimensions. Bold silhouettes and simple symbolic accents.\nLayout: 3 columns by 2 rows, each cell exactly SQUARE. Overall aspect ratio 3:2. Center each implant with 14% margins. Exactly 6 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. small chrome data socket at the side of a neutral head silhouette, short plugged-in data cable\n2. slender antenna-shaped implant under a smooth translucent temple outline, two red radio wave arcs\n3. small luminous neural hub linked to an abstract brain by three fine red lines\n4. embedded miniature computer deck flush within an abstract forearm panel, blank unlettered keys\n5. central futuristic signal core with wide concentric crimson transmission rings\n6. two facing reflective chip cores joined by a doubled mirrored red signal"
+  },
+  {
+    "chapter": "cyberware",
+    "file": "cyberware-head.webp",
+    "columns": 3,
+    "rows": 2,
+    "kind": "icon",
+    "ids": [
+      "logic-coprocessor",
+      "split-mind",
+      "reflex-trigger",
+      "wired-reflexes",
+      "synaptic-tuning",
+      "borrowed-time-node"
+    ],
+    "subjects": [
+      "abstract silver brain with a small angular logic processor integrated into one hemisphere",
+      "two separate brain hemispheres each holding one red point of awareness, connected by fine circuitry",
+      "small neural switch snapping on with one sharp red spark",
+      "clean abstract spinal column with paired red neural wires and a returning impulse arc",
+      "two branching neurons precisely connecting at a bright silver-red synapse",
+      "futuristic neural node beside a small abstract hourglass, red forward impulse, no clock numbers"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional cybernetic implant inventory icons, isolated objects or clean abstract body-part vignettes; no full faces or characters. Smooth intact surfaces, no surgery, injury, gore, anatomical cutaways, blueprints, instructions or dimensions. Bold silhouettes and simple symbolic accents.\nLayout: 3 columns by 2 rows, each cell exactly SQUARE. Overall aspect ratio 3:2. Center each implant with 14% margins. Exactly 6 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. abstract silver brain with a small angular logic processor integrated into one hemisphere\n2. two separate brain hemispheres each holding one red point of awareness, connected by fine circuitry\n3. small neural switch snapping on with one sharp red spark\n4. clean abstract spinal column with paired red neural wires and a returning impulse arc\n5. two branching neurons precisely connecting at a bright silver-red synapse\n6. futuristic neural node beside a small abstract hourglass, red forward impulse, no clock numbers"
+  },
+  {
+    "chapter": "cyberware",
+    "file": "cyberware-eyes.webp",
+    "columns": 2,
+    "rows": 2,
+    "kind": "icon",
+    "ids": [
+      "zoom-optics",
+      "recorder-eye",
+      "broad-spectrum-eyes",
+      "deep-scan-eyes"
+    ],
+    "subjects": [
+      "single chrome cybernetic eye with concentric telescopic lens rings",
+      "round cybernetic eye with a tiny red recording dot and small outgoing signal arc",
+      "pair of sleek cybernetic eyes, one cool cyan lens and one warm red thermal lens",
+      "single eye sending three red scan lines through a small abstract wall slab"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional cybernetic implant inventory icons, isolated objects or clean abstract body-part vignettes; no full faces or characters. Smooth intact surfaces, no surgery, injury, gore, anatomical cutaways, blueprints, instructions or dimensions. Bold silhouettes and simple symbolic accents.\nLayout: 2 columns by 2 rows, each cell exactly SQUARE. Overall aspect ratio 2:2. Center each implant with 14% margins. Exactly 4 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. single chrome cybernetic eye with concentric telescopic lens rings\n2. round cybernetic eye with a tiny red recording dot and small outgoing signal arc\n3. pair of sleek cybernetic eyes, one cool cyan lens and one warm red thermal lens\n4. single eye sending three red scan lines through a small abstract wall slab"
+  },
+  {
+    "chapter": "cyberware",
+    "file": "cyberware-torso.webp",
+    "columns": 3,
+    "rows": 3,
+    "kind": "icon",
+    "ids": [
+      "toxin-filter",
+      "clot-pump",
+      "auxiliary-heart",
+      "stasis-core",
+      "chroma-skin",
+      "dermal-weave",
+      "pheromone-glands",
+      "null-skin"
+    ],
+    "subjects": [
+      "sealed artificial organ filter capsule catching small dark droplets in its metallic membrane",
+      "compact silver medical pump closing a stylized droplet-shaped gap, no blood or exposed tissue",
+      "small mechanical backup heart with red pulse line and twin chambers",
+      "crystalline internal survival core inside a protective enclosing shell, cool pale light",
+      "smooth intact abstract forearm skin panel changing through several colored geometric patches",
+      "curved patch of densely woven silver subdermal mesh following a shoulder outline",
+      "paired small collarbone implant nodes releasing soft pale pink scent curls",
+      "subtle body outline fading from the red scanning beam of a small camera silhouette"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional cybernetic implant inventory icons, isolated objects or clean abstract body-part vignettes; no full faces or characters. Smooth intact surfaces, no surgery, injury, gore, anatomical cutaways, blueprints, instructions or dimensions. Bold silhouettes and simple symbolic accents.\nLayout: 3 columns by 3 rows, each cell exactly SQUARE. Overall aspect ratio 3:3. Center each implant with 14% margins. Exactly 8 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. sealed artificial organ filter capsule catching small dark droplets in its metallic membrane\n2. compact silver medical pump closing a stylized droplet-shaped gap, no blood or exposed tissue\n3. small mechanical backup heart with red pulse line and twin chambers\n4. crystalline internal survival core inside a protective enclosing shell, cool pale light\n5. smooth intact abstract forearm skin panel changing through several colored geometric patches\n6. curved patch of densely woven silver subdermal mesh following a shoulder outline\n7. paired small collarbone implant nodes releasing soft pale pink scent curls\n8. subtle body outline fading from the red scanning beam of a small camera silhouette\nThe last 1 cells are empty charcoal."
+  },
+  {
+    "chapter": "cyberware",
+    "file": "cyberware-arms.webp",
+    "columns": 3,
+    "rows": 2,
+    "kind": "icon",
+    "ids": [
+      "retractable-blade",
+      "grip-servo",
+      "forearm-gun",
+      "reinforced-arms",
+      "cable-arm",
+      "ram-fist"
+    ],
+    "subjects": [
+      "futuristic chrome forearm prosthetic with a single slim blade smoothly extended from its casing",
+      "mechanical prosthetic hand gripping a plain cylindrical handle firmly, red finger joint highlights",
+      "fictional cyberpunk prosthetic forearm with compact integrated pistol barrel, isolated painted game inventory emblem",
+      "pair of powerful plated cybernetic arms with broad reinforced biceps, no exposed anatomy",
+      "cybernetic arm with its detached mechanical hand connected back to the wrist by a coiled red cable",
+      "oversized heavy chrome prosthetic fist with a thick red-highlighted impact piston"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional cybernetic implant inventory icons, isolated objects or clean abstract body-part vignettes; no full faces or characters. Smooth intact surfaces, no surgery, injury, gore, anatomical cutaways, blueprints, instructions or dimensions. Bold silhouettes and simple symbolic accents.\nLayout: 3 columns by 2 rows, each cell exactly SQUARE. Overall aspect ratio 3:2. Center each implant with 14% margins. Exactly 6 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. futuristic chrome forearm prosthetic with a single slim blade smoothly extended from its casing\n2. mechanical prosthetic hand gripping a plain cylindrical handle firmly, red finger joint highlights\n3. fictional cyberpunk prosthetic forearm with compact integrated pistol barrel, isolated painted game inventory emblem\n4. pair of powerful plated cybernetic arms with broad reinforced biceps, no exposed anatomy\n5. cybernetic arm with its detached mechanical hand connected back to the wrist by a coiled red cable\n6. oversized heavy chrome prosthetic fist with a thick red-highlighted impact piston"
+  },
+  {
+    "chapter": "cyberware",
+    "file": "cyberware-legs.webp",
+    "columns": 3,
+    "rows": 1,
+    "kind": "icon",
+    "ids": ["spring-heels", "sprint-pistons", "blur-legs"],
+    "subjects": [
+      "mechanical lower leg and heel with one compact visible coil spring",
+      "paired cybernetic lower legs with slim powered piston struts and forward red motion lines",
+      "two sleek cybernetic legs with offset afterimages and a strong red motion ribbon"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no logos or watermark.\nAsset-specific direction: fictional cybernetic implant inventory icons, isolated objects or clean abstract body-part vignettes; no full faces or characters. Smooth intact surfaces, no surgery, injury, gore, anatomical cutaways, blueprints, instructions or dimensions. Bold silhouettes and simple symbolic accents.\nLayout: 3 columns by 1 rows, each cell exactly SQUARE. Overall aspect ratio 3:1. Center each implant with 14% margins. Exactly 3 icons in reading order LEFT TO RIGHT, TOP TO BOTTOM:\n1. mechanical lower leg and heel with one compact visible coil spring\n2. paired cybernetic lower legs with slim powered piston struts and forward red motion lines\n3. two sleek cybernetic legs with offset afterimages and a strong red motion ribbon"
+  }
+]

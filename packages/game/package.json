@@ -1,0 +1,20 @@
+{
+  "name": "@red/game",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./equipment": "./src/catalogs/equipment.ts",
+    "./shared": "./src/shared/index.ts",
+    "./core": "./src/catalogs/core.ts",
+    "./spells": "./src/catalogs/spells.ts",
+    "./techniques": "./src/catalogs/techniques.ts",
+    "./bestiary": "./src/catalogs/bestiary.ts",
+    "./cyberware": "./src/catalogs/cyberware.ts",
+    "./hacking": "./src/catalogs/hacking.ts",
+    "./metatypes": "./src/catalogs/metatypes.ts"
+  },
+  "dependencies": {
+    "@gin-quin/codec": "3.0.0"
+  }
+}

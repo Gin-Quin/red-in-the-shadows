@@ -1,0 +1,33 @@
+Generation mode: built-in image_gen
+
+INITIAL GENERATION PROMPT
+
+Use case: stylized-concept.
+Asset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.
+Style: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.
+Critical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space on all four sides, including all sparks, energy and trails. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no runes, no logos or watermark.
+Sheet: 4 columns × 3 rows. Canvas aspect ratio 4:3, ideally 1536 × 1152 pixels with 384 × 384 pixel square cells. Exactly 11 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:
+ROW 1:
+1. A bare clenched fist wreathed in crimson arcane energy and small sparks; the body as a living weapon. Depict it as a clear symbolic icon; do not print any name or rule text.
+2. A stylized heart crossed by a sharp fast pulse line with speed streaks; quickened blood and reflexes. Depict it as a clear symbolic icon; do not print any name or rule text.
+3. An open bare palm turning aside an incoming blade along a curved arc of energy; deflecting palm parry. Depict it as a clear symbolic icon; do not print any name or rule text.
+4. A single katana whose edge carries a glowing vein of magical energy from guard to tip; awakened weapon. Depict it as a clear symbolic icon; do not print any name or rule text.
+ROW 2:
+5. A bare fist shattering an armor plate into angular shards; breaking fists. Depict it as a clear symbolic icon; do not print any name or rule text.
+6. Two legs in a low wide martial stance with root-like lines of energy anchoring the feet into the ground; rooted stance. Depict it as a clear symbolic icon; do not print any name or rule text.
+7. A running figure silhouette leaving a long smooth ribbon-like motion trail; fluid stride. Depict it as a clear symbolic icon; do not print any name or rule text.
+8. A melee weapon mid-swing with a bright crackling surge of energy bursting from the point of impact; charged strike. Depict it as a clear symbolic icon; do not print any name or rule text.
+ROW 3:
+9. A torso silhouette exhaling a breath that hardens into a metallic aura absorbing a blow; iron breath. Depict it as a clear symbolic icon; do not print any name or rule text.
+10. An alert eye flanked by two jagged lightning bolts and twin afterimages of a dodging figure; storm reflexes. Depict it as a clear symbolic icon; do not print any name or rule text.
+11. A glowing fist passing straight through an armor plate, leaving it intact, to strike a bright core behind it; soul strike ignoring armor. Depict it as a clear symbolic icon; do not print any name or rule text.
+12. EMPTY uniform charcoal #0b0e13.
+Leave the final 1 cell empty uniform charcoal. No extra subjects.
+
+FINAL EDIT PROMPT
+
+Use case: precise-object-edit.
+Edit target: the newly generated 4-column × 3-row eleven-icon atlas.
+Change only icon scale/placement and background uniformity: REDUCE every complete icon (including every limb, spark, trail, weapon tip and energy root) to fit inside the central 72% width and central 72% height of its own SQUARE cell. Leave at least 14% totally empty padding on EACH of all four sides of EVERY cell. Center each reduced icon in its existing cell. This empty safety padding is mandatory: currently the icons nearly touch cell boundaries. Do not crop subjects. Preserve the same canvas 4:3 aspect ratio, exact 4×3 grid, subjects, row-major ordering, ivory/silver angular painted style, crimson accents, very restrained cyan, poses and distinctive silhouettes. Keep all eleven icons, each exactly once. Keep the last bottom-right cell entirely empty. Make the entire background one completely uniform flat opaque charcoal #0b0e13 including the final empty cell. No background texture, gradients, frames, grid lines, letters, labels, numbers, runes, logos or watermark.
+Preserve intact armor in bottom row column 3: the glowing spirit fist phases through a SOLID unbroken plate and hits the bright core behind it; no hole, no cracks, no shards in that plate. Keep all other icon concepts unchanged.
+

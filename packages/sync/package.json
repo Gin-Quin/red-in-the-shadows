@@ -1,0 +1,12 @@
+{
+  "name": "@red/sync",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "pulsify-cloud": "19.0.0",
+    "pulsify-core": "19.0.0"
+  }
+}

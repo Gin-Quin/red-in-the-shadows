@@ -1,0 +1,15 @@
+{
+  "name": "@red/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@floating-ui/dom": "1.8.0",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/big-shoulders-stencil-display": "5.3.0",
+    "@fontsource/chakra-petch": "5.3.0",
+    "@gin-quin/voby": "0.59.0",
+    "@red/game": "workspace:*",
+    "@red/sync": "workspace:*",
+    "better-auth": "1.7.29"
+  }
+}

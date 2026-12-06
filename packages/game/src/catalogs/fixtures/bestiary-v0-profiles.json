@@ -1,0 +1,1042 @@
+{
+  "civilian": {
+    "attributes": "Muscle 2 · Finesse 2 · Grit 2 · Mind 2 · Will 2 · Cool 2",
+    "profile": "PV 18 · Armure 0 · Esquive 0 · Déplacement 3 · Initiative +4 · Fatigue 6",
+    "skills": "Perception 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [],
+    "special": "au premier tour de combat, se met à couvert ou fuit. Pour un docker ou un videur, passer Muscle et Grit à 3."
+  },
+  "fixer": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 2 · Mind 3 · Will 3 · Cool 5",
+    "profile": "PV 19 · Armure 2 · Esquive 1 · Déplacement 3 · Initiative +8 · Fatigue 8",
+    "skills": "Influence 4 · Perception 3 · Ranged 1 (Pistols 1)",
+    "equipment": "`armored-coat`, `light-pistol`",
+    "capabilities": "",
+    "attacks": [
+      ["Pistolet léger", "5 + 1", "10", "Dissimulable ; ⚡ +1 dégât"]
+    ],
+    "special": "vision nocturne. Toujours accompagnée de deux gardes (`corp-guard` ou `street-bruiser`) ; elle quitte les lieux dès le premier tour de combat."
+  },
+  "street-doc": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 4 · Mind 4 · Will 3 · Cool 3",
+    "profile": "PV 25 · Armure 0 · Esquive 1 · Déplacement 3 · Initiative +6 · Fatigue 10",
+    "skills": "Engineering 3 · Perception 2 · Melee 1 (Blades 1)",
+    "equipment": "`combat-knife` (scalpel), `medic-pouch`, `med-patch` × 3",
+    "capabilities": "",
+    "attacks": [
+      ["Scalpel", "5 + 1", "contact", "⚡ +1 dégât ; ⚡ Saignement 1"]
+    ],
+    "special": "vision thermique ; Empoisonné prend fin au bout de 3 tours, même sans soin. Pose et retire des implants aux conditions du [charcudoc](cyberware#installation-et-retrait)."
+  },
+  "corp-executive": {
+    "attributes": "Muscle 2 · Finesse 2 · Grit 2 · Mind 4 · Will 4 · Cool 4",
+    "profile": "PV 20 · Armure 2 · Esquive 0 · Déplacement 3 · Initiative +6 · Fatigue 10 · Charge 1 · Exposition 0",
+    "skills": "Influence 4 · Perception 2 · Ranged 1 (Pistols 1)",
+    "equipment": "`armored-coat`, `light-pistol`, `recorder-eye`",
+    "capabilities": "",
+    "attacks": [
+      ["Pistolet léger", "4 + 1", "10", "Dissimulable ; ⚡ +1 dégât"]
+    ],
+    "special": "+2 dés en Perception pour déceler un mensonge dans une voix. Ce qu’il voit est enregistré et peut être transmis en direct. Souvent protégé par un `cyber-bodyguard`."
+  },
+  "ganger": {
+    "attributes": "Muscle 3 · Finesse 3 · Grit 2 · Mind 1 · Will 2 · Cool 2",
+    "profile": "PV 18 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 6",
+    "skills": "Melee 1 (Impact 1) · Ranged 1 (Pistols 1) · Stealth 1",
+    "equipment": "`reinforced-jacket`, `scrap-smg`, `telescopic-baton`",
+    "capabilities": "",
+    "attacks": [
+      ["Pistolet mitrailleur artisanal", "5 + 1", "6", "Rafale"],
+      [
+        "Matraque télescopique",
+        "5 + 1",
+        "contact",
+        "⚡ +1 dégât ; ⚡⚡ À terre"
+      ]
+    ],
+    "special": "en blessure grave, il fuit si aucun `gang-boss` n’est en vue."
+  },
+  "street-bruiser": {
+    "attributes": "Muscle 4 · Finesse 2 · Grit 4 · Mind 1 · Will 2 · Cool 2",
+    "profile": "PV 22 · Armure 1 · Esquive 0 · Déplacement 4 · Initiative +4 · Fatigue 8",
+    "skills": "Melee 2 (Unarmed 1) · Athletics 1",
+    "equipment": "`reinforced-jacket`, `brass-knuckles`",
+    "capabilities": "`grapple` (1), `low-blow` (1)",
+    "attacks": [
+      [
+        "Poing américain",
+        "7 + 1",
+        "contact",
+        "Dissimulable ; ⚡ +1 dégât ; ⚡⚡ Sonné"
+      ]
+    ],
+    "special": "vision nocturne ; l’action Souffler lui rend aussi 1 PV."
+  },
+  "scavenger": {
+    "attributes": "Muscle 3 · Finesse 2 · Grit 4 · Mind 3 · Will 2 · Cool 3",
+    "profile": "PV 24 · Armure 1 · Esquive 0 · Déplacement 3 · Initiative +5 · Fatigue 8",
+    "skills": "Ranged 2 (Crossbows 1) · Melee 1 (Whips 1) · Engineering 2 · Perception 1",
+    "equipment": "`fireproof-suit`, `hand-crossbow`, `weighted-chain`",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Arbalète de poing",
+        "5 + 1",
+        "8",
+        "Dissimulable ; Silencieuse ; ⚡ Saignement 1"
+      ],
+      [
+        "Chaîne lestée",
+        "5 + 1",
+        "contact",
+        "Allonge ; ⚡ +1 dégât ; ⚡⚡ Entravé"
+      ]
+    ],
+    "special": "vision thermique ; Empoisonné prend fin au bout de 3 tours, même sans soin."
+  },
+  "gang-boss": {
+    "attributes": "Muscle 4 · Finesse 3 · Grit 4 · Mind 2 · Will 3 · Cool 4",
+    "profile": "PV 23 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +7 · Fatigue 10",
+    "skills": "Melee 2 (Blades 1) · Ranged 2 (Pistols 2) · Influence 2 · Perception 1",
+    "equipment": "`armored-coat`, `katana`, `heavy-pistol` (un seul set, style Deux armes)",
+    "capabilities": "`deep-cut` (1), `shoulder-charge` (1)",
+    "attacks": [
+      ["Katana", "7 + 3", "contact", "⚡ +1 dégât ; ⚡ Saignement 1"],
+      [
+        "Pistolet lourd",
+        "7 + 2",
+        "10",
+        "Perforant 1 ; ⚡ +1 dégât ; ⚡⚡ À terre"
+      ]
+    ],
+    "special": "vision nocturne ; l’action Souffler lui rend aussi 1 PV. Tant qu’il est conscient, les `ganger` en vue ne fuient pas."
+  },
+  "bounty-hunter": {
+    "attributes": "Muscle 3 · Finesse 4 · Grit 3 · Mind 3 · Will 3 · Cool 4",
+    "profile": "PV 21 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +8 · Fatigue 9 · Charge 2",
+    "skills": "Ranged 2 (Crossbows 2) · Melee 2 (Whips 1) · Perception 2 · Stealth 1",
+    "equipment": "`armored-coat`, `tactical-xbow` (set 1), `shock-whip` (set 2), `broad-spectrum-eyes`",
+    "capabilities": "`pinning-bolt` (1), `lash-pull` (1), `spot-target` (1)",
+    "attacks": [
+      [
+        "Arbalète tactique",
+        "8 + 2",
+        "15",
+        "Deux mains ; Silencieuse ; ⚡ +1 dégât ; ⚡ Perforant 1 ; ⚡⚡ Saignement 1"
+      ],
+      [
+        "Fouet électrique",
+        "7 + 2",
+        "contact",
+        "Allonge ; ⚡ +1 dégât ; ⚡ Ralenti ; ⚡⚡ Sonné"
+      ]
+    ],
+    "special": "vision nocturne et vision thermique. Il n’attaque pas une cible inconsciente : il l’emporte."
+  },
+  "enforcer": {
+    "attributes": "Muscle 6 · Finesse 3 · Grit 7 · Mind 1 · Will 3 · Cool 2",
+    "profile": "PV 32 · Armure 3 · Esquive 1 · Déplacement 3 · Initiative +5 · Fatigue 13",
+    "skills": "Melee 1 (Impact 1) · Athletics 2 · Influence 1",
+    "equipment": "`tactical-armor`, `piston-hammer`",
+    "capabilities": "`shoulder-charge` (1)",
+    "attacks": [
+      [
+        "Marteau à piston",
+        "8 + 6",
+        "contact",
+        "Deux mains ; Lourde ; Perforant 1 ; ⚡ +3 dégâts ; ⚡⚡ À terre et repoussé de 2 cases"
+      ]
+    ],
+    "special": "vision thermique ; grande taille. Son armure tactique lui retire 1 en déplacement (déjà compté)."
+  },
+  "rent-a-cop": {
+    "attributes": "Muscle 3 · Finesse 3 · Grit 3 · Mind 2 · Will 2 · Cool 3",
+    "profile": "PV 20 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +6 · Fatigue 7",
+    "skills": "Melee 1 (Impact 1) · Ranged 1 (Pistols 1) · Perception 1",
+    "equipment": "`reinforced-jacket`, `stun-baton`, `light-pistol`",
+    "capabilities": "",
+    "attacks": [
+      ["Matraque électrique", "5 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ Sonné"],
+      ["Pistolet léger", "5 + 1", "10", "Dissimulable ; ⚡ +1 dégât"]
+    ],
+    "special": "à son premier tour, il donne l’alerte par radio. En blessure grave, il se rend. Souvent accompagné d’un `guard-dog`."
+  },
+  "patrol-officer": {
+    "attributes": "Muscle 3 · Finesse 3 · Grit 3 · Mind 2 · Will 3 · Cool 3",
+    "profile": "PV 21 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +6 · Fatigue 9",
+    "skills": "Ranged 2 (Pistols 1) · Melee 1 (Impact 1) · Perception 2 · Influence 1",
+    "equipment": "`ballistic-vest`, `heavy-pistol`, `stun-baton`",
+    "capabilities": "`point-blank-shot` (1)",
+    "attacks": [
+      [
+        "Pistolet lourd",
+        "6 + 2",
+        "10",
+        "Perforant 1 ; ⚡ +1 dégât ; ⚡⚡ À terre"
+      ],
+      ["Matraque électrique", "5 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ Sonné"]
+    ],
+    "special": "patrouille toujours à deux. Le délai d’arrivée des renforts est fixé par le MJ."
+  },
+  "corp-guard": {
+    "attributes": "Muscle 3 · Finesse 4 · Grit 3 · Mind 2 · Will 3 · Cool 3",
+    "profile": "PV 21 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +8 · Fatigue 9 · Charge 1",
+    "skills": "Ranged 2 (Assault Rifles 2) · Melee 1 (Impact 1) · Perception 2",
+    "equipment": "`ballistic-vest`, `assault-rifle` (set 1), `stun-baton` (set 2), `reflex-trigger`",
+    "capabilities": "`controlled-burst` (1)",
+    "attacks": [
+      [
+        "Fusil d’assaut",
+        "8 + 1",
+        "20",
+        "Deux mains ; Rafale ; Tir automatique ; ⚡ +1 dégât"
+      ],
+      ["Matraque électrique", "6 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ Sonné"]
+    ],
+    "special": "l’Initiative inclut le +1 du déclencheur réflexe."
+  },
+  "riot-trooper": {
+    "attributes": "Muscle 4 · Finesse 3 · Grit 4 · Mind 2 · Will 3 · Cool 2",
+    "profile": "PV 23 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 10",
+    "skills": "Melee 2 (Impact 2) · Perception 1",
+    "equipment": "`ballistic-vest`, `stun-baton`, `riot-shield`, `flash-charge`",
+    "capabilities": "`shield-bash` (1), `interpose` (1), `shielded-advance` (2)",
+    "attacks": [
+      ["Matraque électrique", "8 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ Sonné"]
+    ],
+    "special": "Parade contre toute attaque ; si l’attaque parée rate, l’attaquant au contact est repoussé d’1 case."
+  },
+  "corp-sniper": {
+    "attributes": "Muscle 2 · Finesse 4 · Grit 2 · Mind 3 · Will 3 · Cool 4",
+    "profile": "PV 19 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +8 · Fatigue 8",
+    "skills": "Ranged 2 (Snipers 2) · Stealth 2 · Perception 3",
+    "equipment": "`chameleon-suit`, `marksman-rifle` (set 1), `light-pistol` (set 2)",
+    "capabilities": "`braced-shot` (2), `piercing-shot` (2), `spot-target` (1)",
+    "attacks": [
+      [
+        "Fusil de tireur d’appui",
+        "8 + 2",
+        "30",
+        "Deux mains ; Perforant 1 ; ⚡ +1 dégât ; ⚡⚡ Marqué"
+      ],
+      ["Pistolet léger", "6 + 1", "10", "Dissimulable ; ⚡ +1 dégât"]
+    ],
+    "special": "vision nocturne. Commence le combat Cachée, derrière un couvert en hauteur. Stealth : 8 dés avec sa combinaison."
+  },
+  "tactical-operator": {
+    "attributes": "Muscle 4 · Finesse 5 · Grit 4 · Mind 3 · Will 4 · Cool 4",
+    "profile": "PV 24 · Armure 3 · Esquive 1 · Déplacement 3 · Initiative +11 · Fatigue 12 · Charge 2",
+    "skills": "Ranged 3 (Assault Rifles 2) · Melee 2 (Blades 1) · Perception 2 · Stealth 1",
+    "equipment": "`tactical-armor`, `tactical-hud`, `military-rifle` (set 1), `combat-knife` (set 2), `wired-reflexes`, `flash-charge`, `med-patch`",
+    "capabilities": "`controlled-burst` (1), `suppressive-fire` (2), `snap-shot` (2)",
+    "attacks": [
+      [
+        "Fusil d’assaut militaire",
+        "10 + 3",
+        "25",
+        "Deux mains ; Perforant 1 ; Rafale ; Tir automatique ; ⚡ +1 dégât ; ⚡⚡ Marqué"
+      ],
+      [
+        "Couteau de combat",
+        "8 + 1",
+        "contact",
+        "Dissimulable ; ⚡ +1 dégât ; ⚡ Saignement 1"
+      ]
+    ],
+    "special": "une fois par tour, 1 fatigue : récupère son point de réaction (réflexes câblés). Initiative avec le casque tactique (+2) ; déplacement avec l’armure Encombrante (−1)."
+  },
+  "cyber-bodyguard": {
+    "attributes": "Muscle 5 · Finesse 4 · Grit 4 · Mind 2 · Will 3 · Cool 3",
+    "profile": "PV 23 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +7 · Fatigue 10 · Charge 5 · Exposition 1",
+    "skills": "Melee 3 (Unarmed 2) · Ranged 2 (Pistols 2) · Perception 3",
+    "equipment": "`armored-coat`, `shock-gloves`, `reinforced-arms`, `forearm-gun`",
+    "capabilities": "`flurry` (2), `danger-sense` (2)",
+    "attacks": [
+      [
+        "Gants à décharge",
+        "10 + 3",
+        "contact",
+        "Dissimulable ; ⚡ +1 dégât ; ⚡⚡ Court-circuité"
+      ],
+      [
+        "Pistolet d’avant-bras (arme intégrée)",
+        "8 + 2",
+        "8",
+        "Dissimulable ; ⚡ +1 dégât"
+      ]
+    ],
+    "special": "Dépendant (Charge 5, Essence restante 1). Court-circuité, il perd ses implants (Muscle 4, plus de pistolet d’avant-bras) et devient aussi Ralenti. Reste adjacent à la personne qu’il protège."
+  },
+  "street-hacker": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 2 · Mind 4 · Will 3 · Cool 2",
+    "profile": "PV 19 · Armure 1 · Esquive 1 · Déplacement 3 · Initiative +5 · Fatigue 8 · Charge 1",
+    "skills": "Hacking 2 (Backdoor 1, Cyber Attack 1) · Ranged 1 (Pistols 1)",
+    "equipment": "`reinforced-jacket`, `compact-smg`, `subdermal-antenna`",
+    "capabilities": "`servo-lock` (1), `door-jam` (1), `node-ping` (1)",
+    "attacks": [
+      [
+        "Décharge parasite (`static-jolt`)",
+        "7 (6 à distance)",
+        "liaison 3",
+        "1 fatigue ; cible câblée ; dégâts de fatigue ; ignore l’esquive et le couvert"
+      ],
+      ["Pistolet mitrailleur compact", "5 + 1", "8", "Dissimulable ; Rafale"]
+    ],
+    "special": "sur un réseau, Backdoor : 7 dés en local, 6 à distance."
+  },
+  "security-decker": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 3 · Mind 5 · Will 4 · Cool 3",
+    "profile": "PV 22 · Armure 2 · Esquive 1 · Déplacement 3 · Initiative +6 · Fatigue 11 · Charge 4 · Exposition 1 · Pare-feu 1",
+    "skills": "Hacking 3 (Cyber Attack 3, Cyber Defense 2, Backdoor 1)",
+    "equipment": "`shielded-vest`, `light-pistol`, `logic-coprocessor`, `neural-interface`",
+    "capabilities": "`induced-short` (2), `hardened-shell` (1), `trigger-lock` (2)",
+    "attacks": [
+      [
+        "Surtension (`feedback-surge`)",
+        "12 + 2 (11 + 2 à distance)",
+        "liaison 6",
+        "2 fatigue ; cible câblée ; ⚡ +1 dégât"
+      ],
+      [
+        "Embrasement en cascade (`cascade-burn`)",
+        "12 + 4 (11 + 4 à distance)",
+        "liaison 6",
+        "2 actions, 3 fatigue ; cyborg ; +1 précision ; ⚡ +2 dégâts ; +2 dégâts par point d’Exposition ; 5 réussites : un implant en panne"
+      ],
+      ["Pistolet léger", "3 + 1", "10", "Dissimulable ; ⚡ +1 dégât"]
+    ],
+    "special": "Dépendant (Charge 4) ; son gilet l’empêche d’être Court-circuité. Les Spectres et les Traps du réseau qu’il défend ne l’attaquent pas. Cyber Defense : 11 dés en local."
+  },
+  "street-mage": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 2 · Mind 3 · Will 4 · Cool 3 · Magic 2",
+    "profile": "PV 20 · Armure 1 · Esquive 1 · Déplacement 3 · Initiative +6 · Fatigue 10",
+    "skills": "Sorcery 3 (Destruction 2, Illusion 1) · Perception 1",
+    "equipment": "`reinforced-jacket`",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Trait de force (`force-bolt`)",
+        "7 + 1 DDP",
+        "8",
+        "0 fatigue ; ⚡ +1 dégât"
+      ],
+      ["Étincelle (`spark`)", "7 + 1 DDP", "6", "1 fatigue ; ⚡ En feu 1"],
+      [
+        "Éblouissement (`dazzle`)",
+        "6",
+        "6",
+        "1 fatigue ; 2 réussites : Aveuglé"
+      ]
+    ],
+    "special": "vision astrale. Chaque 1 sur un dé de pouvoir lui coûte 1 fatigue."
+  },
+  "street-shaman": {
+    "attributes": "Muscle 2 · Finesse 2 · Grit 3 · Mind 3 · Will 4 · Cool 4 · Magic 4",
+    "profile": "PV 22 · Armure 1 · Esquive 0 · Déplacement 3 · Initiative +6 · Fatigue 11",
+    "skills": "Summoning 3 (Spirits 2) · Sorcery 2 (Restoration 2) · Melee 1 (Impact 1)",
+    "equipment": "`reinforced-jacket`, `combat-staff`, `binding-amulet`, `fetish-belt`",
+    "capabilities": "invocations `rat-spirit` (2), `crow-spirit` (2), `wolf-spirit` (3) ; sort `minor-heal` (1, 8 dés)",
+    "attacks": [
+      [
+        "Bâton de combat",
+        "4 + 3",
+        "contact",
+        "Deux mains ; Allonge ; ⚡ +1 dégât ; ⚡⚡ À terre"
+      ],
+      [
+        "Soins à distance (`distant-heal`)",
+        "8",
+        "8",
+        "2 fatigue ; rend 1 PV par réussite ; retire 1 niveau de Saignement et d’En feu"
+      ]
+    ],
+    "special": "vision astrale. Invoque dès son premier tour ; ses invocations durent 1 tour de plus. Souffler lui rend 1 fatigue de plus."
+  },
+  "corp-battlemage": {
+    "attributes": "Muscle 2 · Finesse 4 · Grit 2 · Mind 4 · Will 5 · Cool 3 · Magic 4",
+    "profile": "PV 21 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +7 · Fatigue 12",
+    "skills": "Sorcery 3 (Destruction 2, Alteration 1) · Perception 1",
+    "equipment": "`armored-coat`, `focus-ring`, `ward-pendant`",
+    "capabilities": "`iron-skin` (2, 8 dés)",
+    "attacks": [
+      [
+        "Trait de force (`force-bolt`)",
+        "9 + 1 DDP",
+        "8",
+        "0 fatigue ; ⚡ +1 dégât"
+      ],
+      [
+        "Foudre (`lightning-bolt`)",
+        "9 + 3 DDP",
+        "12",
+        "2 fatigue ; Perforant 2 ; ⚡ +1 dégât ; ⚡⚡ Court-circuité"
+      ],
+      [
+        "Boule de feu (`fireball`)",
+        "9 + 3 DDP",
+        "10",
+        "2 fatigue ; sort puissant ; zone 3×3 ; ⚡ +1 dégât ; ⚡ En feu 1"
+      ],
+      [
+        "Éclair en chaîne (`chain-lightning`)",
+        "9 + 4 DDP",
+        "12",
+        "3 fatigue ; sort puissant ; ⚡ +3 dégâts ; ⚡ Court-circuité ; ⚡⚡ mêmes réussites sur une 2e cible à 3 cases"
+      ]
+    ],
+    "special": "vision nocturne et vision astrale. Une fois par tour, ignore la fatigue d’un 1 sur un dé de pouvoir. Une fois par combat, Réaction : −1 précision à un sort qui le vise."
+  },
+  "assassin": {
+    "attributes": "Muscle 3 · Finesse 6 · Grit 3 · Mind 3 · Will 3 · Cool 4",
+    "profile": "PV 21 · Armure 2 · Esquive 2 · Déplacement 4 · Initiative +10 · Fatigue 9",
+    "skills": "Melee 2 (Blades 2) · Ranged 1 (Crossbows 1) · Stealth 4 · Perception 2",
+    "equipment": "`phantom-armor`, `monofilament-katana`, `hand-crossbow`",
+    "capabilities": "`silent-takedown` (2), `vanish` (3), `deep-cut` (1)",
+    "attacks": [
+      [
+        "Katana monofilament",
+        "10 + 6",
+        "contact",
+        "Perforant 2 ; ⚡ +1 dégât ; ⚡ Saignement 1"
+      ],
+      [
+        "Arbalète de poing",
+        "8 + 1",
+        "8",
+        "Dissimulable ; Silencieuse ; ⚡ Saignement 1"
+      ]
+    ],
+    "special": "vision nocturne. Commence le combat Cachée. Stealth : 11 dés avec son armure. Réduit de 1 le Perforant des attaques qu’elle subit."
+  },
+  "hive-cultist": {
+    "attributes": "Muscle 4 · Finesse 3 · Grit 4 · Mind 2 · Will 1 · Cool 2",
+    "profile": "PV 21 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 6",
+    "skills": "Melee 2 (Blades 1) · Stealth 1",
+    "equipment": "`reinforced-jacket`",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Griffes chitineuses",
+        "7 + 1",
+        "contact",
+        "⚡ +1 dégât ; ⚡⚡ Empoisonné"
+      ]
+    ],
+    "special": "ignore les malus de blessure ; insensible à Effrayé. Voir aussi `hive-queen`."
+  },
+  "surveillance-drone": {
+    "attributes": "Muscle 1 · Finesse 4 · Grit 1 · Mind 2 · Will — · Cool 3",
+    "profile": "PV 6 · Armure 0 · Esquive 1 · Déplacement 6 (vol) · Initiative +7 · Exposition 2",
+    "skills": "Perception 3",
+    "equipment": "",
+    "capabilities": "`spot-target` (sans fatigue, 6 dés)",
+    "attacks": [],
+    "special": "vol ; transmet tout ce qu’il voit à son nœud de contrôle. Court-circuité, il tombe et se brise."
+  },
+  "combat-drone": {
+    "attributes": "Muscle 2 · Finesse 4 · Grit 2 · Mind 2 · Will — · Cool 3",
+    "profile": "PV 12 · Armure 1 · Esquive 1 · Déplacement 5 (vol) · Initiative +7 · Exposition 2 · Pare-feu 1",
+    "skills": "Ranged 2 (Pistols 2) · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Pistolet mitrailleur monté", "8 + 1", "10", "Rafale ; ⚡ +1 dégât"]
+    ],
+    "special": "vol."
+  },
+  "sentry-turret": {
+    "attributes": "Muscle 1 · Finesse 4 · Grit 3 · Mind 2 · Will — · Cool 3",
+    "profile": "PV 16 · Armure 2 · Esquive 0 · Déplacement 0 · Initiative +7 · Exposition 2 · Pare-feu 1",
+    "skills": "Ranged 2 (Assault Rifles 2) · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Mitrailleuse de tourelle", "8 + 2", "20", "Perforant 1 ; ⚡ +1 dégât"]
+    ],
+    "special": "immobile ; ne peut être ni mise À terre ni repoussée. N’attaque que les cibles que son nœud de contrôle ne reconnaît pas (voir `false-credentials`)."
+  },
+  "security-mech": {
+    "attributes": "Muscle 8 · Finesse 3 · Grit 8 · Mind 2 · Will — · Cool 3",
+    "profile": "PV 36 · Armure 3 · Esquive 0 · Déplacement 3 · Initiative +6 · Exposition 1 · Pare-feu 2",
+    "skills": "Ranged 3 (Assault Rifles 3) · Melee 1 · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Mitrailleuse légère",
+        "9 + 3",
+        "25",
+        "Perforant 1 ; Rafale ; Tir automatique ; ⚡ +1 dégât ; ⚡⚡ À terre"
+      ],
+      [
+        "Pince hydraulique",
+        "9 + 3",
+        "contact",
+        "Lourde ; Perforant 1 ; ⚡ +2 dégâts ; ⚡⚡ Entravé"
+      ]
+    ],
+    "special": "durci ; grande taille ; ne peut être ni mis À terre, ni repoussé, ni Entravé."
+  },
+  "sewer-rats": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 1 · Mind 1 · Will 1 · Cool 3",
+    "profile": "PV 10 · Armure 0 · Esquive 1 · Déplacement 4 · Initiative +6 · Fatigue 3",
+    "skills": "Melee 1 · Stealth 2 · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Morsures", "4 + 1", "contact", "⚡⚡ Empoisonné"]],
+    "special": "nuée : occupe une case ; ne peut être ni mise À terre, ni repoussée, ni Entravée ; une attaque de zone lui inflige +2 dégâts. Fuit en blessure grave."
+  },
+  "crow-murder": {
+    "attributes": "Muscle 1 · Finesse 4 · Grit 1 · Mind 2 · Will 2 · Cool 4 · Magic 1",
+    "profile": "PV 10 · Armure 0 · Esquive 1 · Déplacement 6 (vol) · Initiative +8 · Fatigue 5",
+    "skills": "Melee 1 · Perception 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Coups de bec", "5 + 1", "contact", "⚡⚡ Aveuglé"]],
+    "special": "vol ; nuée (comme `sewer-rats`) ; vision astrale."
+  },
+  "guard-dog": {
+    "attributes": "Muscle 3 · Finesse 4 · Grit 3 · Mind 1 · Will 2 · Cool 4",
+    "profile": "PV 14 · Armure 0 · Esquive 1 · Déplacement 6 · Initiative +8 · Fatigue 7",
+    "skills": "Melee 2 · Perception 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Morsure", "6 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ À terre"]],
+    "special": "+1 dé contre une cible adjacente à un autre chien. +2 dés en Perception pour repérer un être vivant Caché à 6 cases ou moins."
+  },
+  "ghoul": {
+    "attributes": "Muscle 4 · Finesse 3 · Grit 4 · Mind 2 · Will 3 · Cool 2 · Magic 1",
+    "profile": "PV 23 · Armure 0 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 10",
+    "skills": "Melee 2 (Unarmed 1) · Stealth 2 · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Griffes et crocs", "7 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ Empoisonné"]
+    ],
+    "special": "aveugle, elle perçoit par l’odorat et la vision astrale : insensible à Aveuglé et à l’obscurité ; aucun être vivant n’est Caché pour elle à 3 cases ou moins."
+  },
+  "ember-hound": {
+    "attributes": "Muscle 4 · Finesse 4 · Grit 4 · Mind 1 · Will 3 · Cool 3 · Magic 2",
+    "profile": "PV 20 · Armure 1 · Esquive 1 · Déplacement 6 · Initiative +7 · Fatigue 10",
+    "skills": "Melee 2 · Sorcery 2 (Destruction 2) · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Morsure brûlante", "6 + 2", "contact", "⚡ +1 dégât ; ⚡ En feu 1"],
+      [
+        "Souffle de braise",
+        "6 + 2 DDP",
+        "zone 3×3 adjacente",
+        "2 actions, 2 fatigue ; ⚡ +1 dégât ; ⚡ En feu 1"
+      ]
+    ],
+    "special": "insensible à En feu ; vision astrale."
+  },
+  "sewer-wyrm": {
+    "attributes": "Muscle 5 · Finesse 3 · Grit 6 · Mind 1 · Will 3 · Cool 3",
+    "profile": "PV 28 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +6 · Fatigue 12",
+    "skills": "Melee 2 (Unarmed 1) · Stealth 3 · Perception 2",
+    "equipment": "",
+    "capabilities": "`grapple` (1)",
+    "attacks": [
+      ["Morsure", "8 + 2", "contact", "Allonge ; ⚡ +1 dégât ; ⚡⚡ Empoisonné"]
+    ],
+    "special": "au début de son tour, la cible qu’il Entrave subit 3 dégâts, moins son armure ; il n’entrave qu’une cible à la fois. Dans l’eau, il est Caché."
+  },
+  "gargoyle": {
+    "attributes": "Muscle 5 · Finesse 3 · Grit 6 · Mind 1 · Will 4 · Cool 3 · Magic 1",
+    "profile": "PV 26 · Armure 3 · Esquive 1 · Déplacement 5 (vol) · Initiative +6 · Fatigue 14",
+    "skills": "Melee 2 · Stealth 2 · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Griffes de pierre", "7 + 2", "contact", "⚡ +1 dégât ; ⚡⚡ À terre"]
+    ],
+    "special": "vol ; vision astrale ; insensible à Saignement et à Empoisonné. Tant qu’elle ne bouge pas, elle est Cachée."
+  },
+  "blood-drinker": {
+    "attributes": "Muscle 5 · Finesse 5 · Grit 4 · Mind 4 · Will 5 · Cool 5 · Magic 3",
+    "profile": "PV 25 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +10 · Fatigue 14",
+    "skills": "Melee 2 (Unarmed 2) · Sorcery 2 (Illusion 2) · Influence 4 · Stealth 3 · Perception 2",
+    "equipment": "`armored-coat`",
+    "capabilities": "`terror` (3, 7 dés), `invisibility` (2, 7 dés)",
+    "attacks": [
+      ["Morsure", "9 + 2", "contact", "⚡ +1 dégât ; ⚡ Saignement 1"],
+      [
+        "Douleur fantôme (`phantom-pain`)",
+        "7",
+        "8",
+        "2 fatigue ; 2 réussites : Sonné ; 4 réussites : Sonné et À terre"
+      ]
+    ],
+    "special": "sa morsure lui rend la moitié des dégâts qu’elle inflige. Au début de son tour, il récupère 2 PV, sauf s’il est En feu. En plein soleil, −2 dés à toutes ses actions."
+  },
+  "wandering-shade": {
+    "attributes": "Muscle 1 · Finesse 4 · Grit 2 · Mind 2 · Will 5 · Cool 3 · Magic 3",
+    "profile": "PV 16 · Armure 0 · Esquive 1 · Déplacement 5 (vol) · Initiative +7 · Fatigue 12",
+    "skills": "Sorcery 2 (Destruction 1, Illusion 2)",
+    "equipment": "",
+    "capabilities": "`phantom-noise` (0, 7 dés)",
+    "attacks": [
+      [
+        "Toucher glacial",
+        "6 + 2 DDP",
+        "contact",
+        "Perforant 3 ; ⚡ +1 dégât ; ⚡ Ralenti"
+      ],
+      [
+        "Terreur (`terror`)",
+        "7",
+        "8 (zone 5×5)",
+        "3 fatigue ; 2 réussites : Effrayé 2 tours"
+      ]
+    ],
+    "special": "immatériel : traverse murs et portes ; les armes ordinaires ne lui infligent que la moitié des dégâts (arrondie à l’inférieur), les sorts et les invocations normalement. Insensible à Empoisonné, Saignement, À terre, Entravé et repoussé. Ne s’éloigne pas à plus de 20 cases de son lieu."
+  },
+  "insect-warrior": {
+    "attributes": "Muscle 5 · Finesse 4 · Grit 4 · Mind 1 · Will 3 · Cool 2 · Magic 2",
+    "profile": "PV 22 · Armure 2 · Esquive 1 · Déplacement 5 · Initiative +6 · Fatigue 10",
+    "skills": "Melee 2 (Blades 1) · Perception 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Pattes-faux",
+        "8 + 2",
+        "contact",
+        "Allonge ; ⚡ +1 dégât ; ⚡⚡ Saignement 1"
+      ]
+    ],
+    "special": "se déplace sur les murs et les plafonds ; ignore les malus de blessure ; insensible à Effrayé. +1 dé contre une cible adjacente à une autre créature de la ruche."
+  },
+  "hive-queen": {
+    "attributes": "Muscle 6 · Finesse 3 · Grit 7 · Mind 3 · Will 6 · Cool 4 · Magic 5",
+    "profile": "PV 40 · Armure 2 · Esquive 1 · Déplacement 3 · Initiative +7 · Fatigue 19",
+    "skills": "Melee 2 (Blades 1) · Summoning 3 (Spirits 2) · Sorcery 2 (Illusion 1)",
+    "equipment": "",
+    "capabilities": "invocations `swarm-spirit` (2), `mantis-spirit` (3)",
+    "attacks": [
+      [
+        "Dard",
+        "9 + 3",
+        "contact",
+        "Allonge ; Lourde ; ⚡ +2 dégâts ; ⚡⚡ Empoisonné"
+      ],
+      [
+        "Terreur (`terror`)",
+        "8",
+        "8 (zone 5×5)",
+        "3 fatigue ; 2 réussites : Effrayé 2 tours"
+      ]
+    ],
+    "special": "grande taille ; ignore les malus de blessure. À 0 PV, ses invocations disparaissent et chaque `hive-cultist` et `insect-warrior` présent devient Sonné."
+  },
+  "unbound-demon": {
+    "attributes": "Muscle 6 · Finesse 4 · Grit 6 · Mind 4 · Will 6 · Cool 5 · Magic 5",
+    "profile": "PV 36 · Armure 2 · Esquive 1 · Déplacement 5 · Initiative +9 · Fatigue 18",
+    "skills": "Melee 2 (Blades 1) · Sorcery 2 (Destruction 2, Illusion 2) · Influence 4 · Perception 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Griffes",
+        "9 + 3",
+        "contact",
+        "Allonge ; ⚡ +1 dégât ; ⚡ Saignement 1"
+      ],
+      [
+        "Boule de feu (`fireball`)",
+        "9 + 3 DDP",
+        "10",
+        "2 fatigue ; sort puissant ; zone 3×3 ; ⚡ +1 dégât ; ⚡ En feu 1"
+      ],
+      [
+        "Terreur (`terror`)",
+        "9",
+        "8 (zone 5×5)",
+        "3 fatigue ; 2 réussites : Effrayé 2 tours"
+      ]
+    ],
+    "special": "insensible à En feu. Un personnage qui commence son tour adjacent au démon devient Effrayé, sauf s’il réussit un test de Will moyen (2 réussites). La `warding-chalk` l’arrête comme une invocation."
+  },
+  "cinder-wisp": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 1 · Mind 1 · Will 2 · Cool 3 · Magic 1",
+    "profile": "PV 8 · Armure 0 · Esquive 1 · Déplacement 5 · Initiative +6 · Fatigue 5",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Brûlure", "4 + 1", "contact", "⚡ En feu 1"]],
+    "special": "insensible à En feu."
+  },
+  "furnace-elemental": {
+    "attributes": "Muscle 3 · Finesse 4 · Grit 3 · Mind 1 · Will 3 · Cool 3 · Magic 2",
+    "profile": "PV 14 · Armure 0 · Esquive 1 · Déplacement 5 · Initiative +7 · Fatigue 9",
+    "skills": "Ranged 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Jet de flammes", "6 + 2", "6", "⚡ +1 dégât ; ⚡ En feu 1"]],
+    "special": "insensible à En feu."
+  },
+  "ember-tyrant": {
+    "attributes": "Muscle 5 · Finesse 5 · Grit 5 · Mind 2 · Will 4 · Cool 4 · Magic 3",
+    "profile": "PV 22 · Armure 1 · Esquive 1 · Déplacement 5 · Initiative +9 · Fatigue 13",
+    "skills": "Ranged 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Torrent de cendres", "8 + 2", "8", "⚡ +1 dégât ; ⚡ En feu 1"]
+    ],
+    "special": "insensible à En feu. Une fois par invocation, pour 2 actions, son attaque couvre une zone 3×3 à portée."
+  },
+  "draft-sprite": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 1 · Mind 1 · Will 2 · Cool 4 · Magic 1",
+    "profile": "PV 8 · Armure 0 · Esquive 2 · Déplacement 6 (vol) · Initiative +7 · Fatigue 5",
+    "skills": "Ranged 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Souffle", "4 + 1", "4", "⚡ +1 dégât ; ⚡ repoussé de 1 case"]
+    ],
+    "special": "vol : ignore le terrain difficile ; son déplacement ne provoque pas d’attaque d’opportunité."
+  },
+  "gale-elemental": {
+    "attributes": "Muscle 2 · Finesse 4 · Grit 2 · Mind 1 · Will 3 · Cool 4 · Magic 2",
+    "profile": "PV 14 · Armure 0 · Esquive 2 · Déplacement 6 (vol) · Initiative +8 · Fatigue 8",
+    "skills": "Ranged 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Coup de vent",
+        "6 + 2",
+        "6",
+        "⚡ +1 dégât ; ⚡ repoussé de 1 case ; ⚡⚡ À terre"
+      ]
+    ],
+    "special": "vol : ignore le terrain difficile ; son déplacement ne provoque pas d’attaque d’opportunité."
+  },
+  "storm-sovereign": {
+    "attributes": "Muscle 3 · Finesse 5 · Grit 3 · Mind 2 · Will 5 · Cool 5 · Magic 3",
+    "profile": "PV 22 · Armure 0 · Esquive 2 · Déplacement 6 (vol) · Initiative +10 · Fatigue 13",
+    "skills": "Ranged 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Foudre",
+        "8 + 2",
+        "10",
+        "Perforant 1 ; ⚡ +1 dégât ; ⚡⚡ Court-circuité"
+      ]
+    ],
+    "special": "vol : ignore le terrain difficile ; son déplacement ne provoque pas d’attaque d’opportunité."
+  },
+  "gutter-trickle": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 3 · Mind 1 · Will 2 · Cool 2 · Magic 1",
+    "profile": "PV 10 · Armure 0 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 7",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Gifle d’eau", "5 + 1", "contact", "⚡ Ralenti"]],
+    "special": "insensible à En feu. 1 action : retire 1 niveau d’En feu à un allié adjacent."
+  },
+  "undertow-elemental": {
+    "attributes": "Muscle 4 · Finesse 4 · Grit 4 · Mind 1 · Will 3 · Cool 3 · Magic 2",
+    "profile": "PV 18 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +7 · Fatigue 10",
+    "skills": "Ranged 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Ressac", "6 + 2", "4", "⚡ +1 dégât ; ⚡ Ralenti ; ⚡⚡ À terre"]
+    ],
+    "special": "insensible à En feu. 1 action : retire tous les niveaux d’En feu d’un allié adjacent."
+  },
+  "flood-matriarch": {
+    "attributes": "Muscle 5 · Finesse 5 · Grit 5 · Mind 2 · Will 5 · Cool 4 · Magic 3",
+    "profile": "PV 26 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +9 · Fatigue 15",
+    "skills": "Ranged 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Vague", "8 + 2", "6", "⚡ +1 dégât ; ⚡ Ralenti ; ⚡⚡ Entravé"]
+    ],
+    "special": "insensible à En feu. 1 action : retire tous les niveaux d’En feu de chaque allié à 2 cases."
+  },
+  "scrap-filings": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 3 · Mind 1 · Will 1 · Cool 2 · Magic 1",
+    "profile": "PV 10 · Armure 1 · Esquive 0 · Déplacement 4 · Initiative +5 · Fatigue 5",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Lacération", "4 + 1", "contact", "⚡ Saignement 1"]],
+    "special": "insensible à Saignement. Court-circuité : perd son armure tant que dure l’état."
+  },
+  "rebar-elemental": {
+    "attributes": "Muscle 4 · Finesse 2 · Grit 5 · Mind 1 · Will 2 · Cool 2 · Magic 2",
+    "profile": "PV 16 · Armure 2 · Esquive 0 · Déplacement 4 · Initiative +4 · Fatigue 9",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Tiges d’acier",
+        "6 + 2",
+        "contact",
+        "Allonge ; ⚡ +1 dégât ; ⚡ Saignement 1"
+      ]
+    ],
+    "special": "insensible à Saignement. Court-circuité : perd son armure tant que dure l’état."
+  },
+  "girder-colossus": {
+    "attributes": "Muscle 7 · Finesse 2 · Grit 7 · Mind 1 · Will 3 · Cool 2 · Magic 3",
+    "profile": "PV 26 · Armure 3 · Esquive 0 · Déplacement 3 · Initiative +4 · Fatigue 13",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Poutrelle",
+        "9 + 3",
+        "contact",
+        "Lourde ; Allonge ; Perforant 1 ; ⚡ +3 dégâts ; ⚡⚡ Saignement 1"
+      ]
+    ],
+    "special": "insensible à Saignement. Court-circuité : perd son armure tant que dure l’état et devient Sonné."
+  },
+  "rubble-heap": {
+    "attributes": "Muscle 4 · Finesse 1 · Grit 4 · Mind 1 · Will 1 · Cool 1 · Magic 1",
+    "profile": "PV 12 · Armure 1 · Esquive 0 · Déplacement 3 · Initiative +2 · Fatigue 6",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Coup de gravats", "5 + 1", "contact", "⚡⚡ À terre"]],
+    "special": "compte comme un couvert pour un allié placé derrière lui."
+  },
+  "slab-walker": {
+    "attributes": "Muscle 5 · Finesse 1 · Grit 6 · Mind 1 · Will 2 · Cool 1 · Magic 2",
+    "profile": "PV 20 · Armure 2 · Esquive 0 · Déplacement 3 · Initiative +2 · Fatigue 10",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Coup de dalle", "6 + 2", "contact", "⚡ +1 dégât ; ⚡⚡ À terre"]
+    ],
+    "special": "compte comme un couvert pour un allié placé derrière elle ; ne peut pas être repoussée ni mise À terre."
+  },
+  "overpass-titan": {
+    "attributes": "Muscle 8 · Finesse 1 · Grit 8 · Mind 1 · Will 3 · Cool 1 · Magic 3",
+    "profile": "PV 30 · Armure 2 · Esquive 0 · Déplacement 3 · Initiative +2 · Fatigue 14",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Écrasement",
+        "9 + 3",
+        "contact",
+        "Lourde ; ⚡ +3 dégâts ; ⚡⚡ À terre et repoussé de 2 cases"
+      ]
+    ],
+    "special": "compte comme un couvert pour un allié placé derrière lui ; ne peut pas être repoussé ni mis À terre."
+  },
+  "debt-collector": {
+    "attributes": "Muscle 3 · Finesse 3 · Grit 3 · Mind 2 · Will 3 · Cool 3 · Magic 1",
+    "profile": "PV 10 · Armure 0 · Esquive 1 · Déplacement 4 · Initiative +6 · Fatigue 9",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Griffes", "5 + 1", "contact", "⚡ +1 dégât"]],
+    "special": ""
+  },
+  "spite-shade": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 1 · Mind 2 · Will 3 · Cool 3 · Magic 1",
+    "profile": "PV 8 · Armure 0 · Esquive 2 · Déplacement 5 · Initiative +6 · Fatigue 7",
+    "skills": "Ranged 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Trait de rancune", "4 + 1", "6", "⚡ +1 dégât ; ⚡ Effrayé"]],
+    "special": ""
+  },
+  "shadow-leech": {
+    "attributes": "Muscle 2 · Finesse 3 · Grit 3 · Mind 1 · Will 2 · Cool 2 · Magic 1",
+    "profile": "PV 10 · Armure 0 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 7",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Succion", "4 + 1", "contact", "⚡ Saignement 1"]],
+    "special": "récupère 1 PV quand son attaque inflige des dégâts."
+  },
+  "pact-brute": {
+    "attributes": "Muscle 5 · Finesse 2 · Grit 5 · Mind 1 · Will 3 · Cool 2 · Magic 2",
+    "profile": "PV 18 · Armure 1 · Esquive 0 · Déplacement 4 · Initiative +4 · Fatigue 11",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Poings", "7 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ À terre"]],
+    "special": ""
+  },
+  "whisperer": {
+    "attributes": "Muscle 1 · Finesse 4 · Grit 2 · Mind 4 · Will 4 · Cool 4 · Magic 2",
+    "profile": "PV 14 · Armure 0 · Esquive 2 · Déplacement 5 · Initiative +8 · Fatigue 10",
+    "skills": "Ranged 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Murmure", "6 + 2", "8", "⚡ +1 dégât ; ⚡⚡ Effrayé"]],
+    "special": ""
+  },
+  "soot-hound": {
+    "attributes": "Muscle 4 · Finesse 4 · Grit 4 · Mind 1 · Will 3 · Cool 3 · Magic 2",
+    "profile": "PV 16 · Armure 1 · Esquive 1 · Déplacement 6 · Initiative +7 · Fatigue 10",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Morsure", "6 + 2", "contact", "⚡ +1 dégât ; ⚡ Saignement 1"]
+    ],
+    "special": "l’invocateur désigne une proie à l’arrivée : le limier n’attaque qu’elle."
+  },
+  "oath-eater": {
+    "attributes": "Muscle 6 · Finesse 3 · Grit 6 · Mind 3 · Will 5 · Cool 4 · Magic 3",
+    "profile": "PV 24 · Armure 2 · Esquive 1 · Déplacement 4 · Initiative +7 · Fatigue 16",
+    "skills": "Melee 2 (Unarmed 1)",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Mâchoires", "9 + 2", "contact", "Perforant 1 ; ⚡ +1 dégât"]],
+    "special": ""
+  },
+  "flayer": {
+    "attributes": "Muscle 5 · Finesse 6 · Grit 4 · Mind 2 · Will 4 · Cool 4 · Magic 3",
+    "profile": "PV 22 · Armure 1 · Esquive 2 · Déplacement 5 · Initiative +10 · Fatigue 12",
+    "skills": "Melee 2 (Blades 1)",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Crochets",
+        "9 + 3",
+        "contact",
+        "Lourde ; Allonge ; ⚡ +3 dégâts ; ⚡⚡ Saignement 1"
+      ]
+    ],
+    "special": ""
+  },
+  "dread-herald": {
+    "attributes": "Muscle 3 · Finesse 5 · Grit 4 · Mind 4 · Will 6 · Cool 5 · Magic 3",
+    "profile": "PV 22 · Armure 1 · Esquive 1 · Déplacement 4 · Initiative +10 · Fatigue 16",
+    "skills": "Ranged 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Cri d’effroi", "8 + 2", "8", "⚡ +1 dégât ; ⚡ Effrayé"]],
+    "special": "à son arrivée, chaque personnage à 2 cases de lui, alliés compris, est Effrayé."
+  },
+  "rat-spirit": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 1 · Mind 1 · Will 2 · Cool 3 · Magic 1",
+    "profile": "PV 8 · Armure 0 · Esquive 2 · Déplacement 5 · Initiative +6 · Fatigue 5",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Morsure", "4 + 1", "contact", "⚡ +1 dégât ; ⚡⚡ Empoisonné"]
+    ],
+    "special": ""
+  },
+  "crow-spirit": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 1 · Mind 2 · Will 2 · Cool 4 · Magic 1",
+    "profile": "PV 8 · Armure 0 · Esquive 2 · Déplacement 6 (vol) · Initiative +7 · Fatigue 5",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Coup de bec", "4 + 1", "contact", "⚡ Marqué"]],
+    "special": "vol : ignore le terrain difficile ; son déplacement ne provoque pas d’attaque d’opportunité."
+  },
+  "swarm-spirit": {
+    "attributes": "Muscle 1 · Finesse 3 · Grit 2 · Mind 1 · Will 1 · Cool 2 · Magic 1",
+    "profile": "PV 10 · Armure 0 · Esquive 1 · Déplacement 4 · Initiative +5 · Fatigue 4",
+    "skills": "Melee 1",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Piqûres",
+        "4 + 1",
+        "zone : toutes les cases adjacentes",
+        "⚡⚡ Empoisonné"
+      ]
+    ],
+    "special": "esprit insecte."
+  },
+  "wolf-spirit": {
+    "attributes": "Muscle 4 · Finesse 4 · Grit 4 · Mind 2 · Will 3 · Cool 4 · Magic 2",
+    "profile": "PV 16 · Armure 1 · Esquive 1 · Déplacement 6 · Initiative +8 · Fatigue 10",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Morsure", "6 + 2", "contact", "⚡ +1 dégât ; ⚡⚡ À terre"]],
+    "special": "+1 dé contre une cible adjacente à un allié du loup."
+  },
+  "owl-spirit": {
+    "attributes": "Muscle 2 · Finesse 4 · Grit 2 · Mind 3 · Will 3 · Cool 4 · Magic 2",
+    "profile": "PV 14 · Armure 0 · Esquive 2 · Déplacement 6 (vol) · Initiative +8 · Fatigue 8",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [["Serres", "6 + 2", "contact", "⚡ +1 dégât ; ⚡⚡ Aveuglé"]],
+    "special": "vol : ignore le terrain difficile ; son déplacement ne provoque pas d’attaque d’opportunité. 1 action : un ennemi Caché en ligne de vue à 6 cases perd Caché."
+  },
+  "mantis-spirit": {
+    "attributes": "Muscle 3 · Finesse 5 · Grit 3 · Mind 1 · Will 2 · Cool 3 · Magic 2",
+    "profile": "PV 14 · Armure 1 · Esquive 2 · Déplacement 5 · Initiative +8 · Fatigue 7",
+    "skills": "Melee 1 (Blades 1)",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Pattes-faux",
+        "7 + 3",
+        "contact",
+        "Lourde ; Allonge ; ⚡ +2 dégâts ; ⚡⚡ Saignement 1"
+      ]
+    ],
+    "special": "esprit insecte."
+  },
+  "bear-spirit": {
+    "attributes": "Muscle 6 · Finesse 3 · Grit 7 · Mind 2 · Will 4 · Cool 3 · Magic 3",
+    "profile": "PV 30 · Armure 2 · Esquive 0 · Déplacement 4 · Initiative +6 · Fatigue 15",
+    "skills": "Melee 2",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Coup de patte", "8 + 2", "contact", "⚡ +1 dégât ; ⚡⚡ À terre"]
+    ],
+    "special": "compte comme un couvert pour un allié placé derrière lui."
+  },
+  "spider-spirit": {
+    "attributes": "Muscle 3 · Finesse 5 · Grit 4 · Mind 2 · Will 4 · Cool 3 · Magic 3",
+    "profile": "PV 22 · Armure 1 · Esquive 2 · Déplacement 5 · Initiative +8 · Fatigue 12",
+    "skills": "Ranged 3",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      [
+        "Jet de soie",
+        "8 + 2",
+        "6",
+        "⚡ +1 dégât ; ⚡ Entravé ; ⚡⚡ Empoisonné"
+      ]
+    ],
+    "special": "se déplace sur les murs et les plafonds."
+  },
+  "hive-spirit": {
+    "attributes": "Muscle 3 · Finesse 4 · Grit 6 · Mind 2 · Will 5 · Cool 3 · Magic 3",
+    "profile": "PV 24 · Armure 1 · Esquive 0 · Déplacement 3 · Initiative +7 · Fatigue 16",
+    "skills": "Ranged 4",
+    "equipment": "",
+    "capabilities": "",
+    "attacks": [
+      ["Nuée de dards", "8 + 2", "6", "⚡ +1 dégât ; ⚡⚡ Empoisonné"]
+    ],
+    "special": "esprit insecte."
+  }
+}

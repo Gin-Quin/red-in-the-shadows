@@ -1,0 +1,279 @@
+[
+  {
+    "file": "techniques-melee",
+    "columns": 4,
+    "rows": 4,
+    "ids": [
+      "low-blow",
+      "shoulder-charge",
+      "deep-cut",
+      "lash-pull",
+      "grapple",
+      "riposte",
+      "precise-strike",
+      "feint",
+      "disarming-strike",
+      "sweeping-blow",
+      "flurry",
+      "blade-dance",
+      "crushing-blow"
+    ],
+    "subjects": [
+      "A combat boot delivering a low sweeping kick to a bent opponent leg; low blow",
+      "Armored fighter shoulder rushing forward, strong red forward motion streaks; shoulder charge",
+      "Single diagonal curved blade slash leaving two red droplets; deep cut, no gore",
+      "Coiled whip hooked around a silhouetted forearm and pulling inward; whip pull",
+      "Two gloved hands tightly gripping one opponent wrist; grapple",
+      "Two short blades: one catching incoming steel, the other reversing in a red counterattack arc; riposte",
+      "A slim blade tip piercing the tiny center seam between two armor plates; precise strike",
+      "A faded decoy blade trajectory to the left and solid redirected red blade trajectory to the right; feint",
+      "A blade knocking a pistol out of an opening gloved hand; disarming strike",
+      "A heavy baton sweeping horizontally across two small leg silhouettes; sweeping blow",
+      "Two fists punching in rapid alternating succession with red afterimage trails; flurry",
+      "Two blades spinning in a circular red arc around a central small fighter silhouette; blade dance",
+      "A massive two-handed hammer striking downward and cracking an abstract ground wedge; crushing blow"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red energy trails, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban tactical clothing, contemporary/futuristic weapons, dark cyberpunk fantasy. No medieval decorative frames. Every icon has ONE clear concept and dynamic directional movement.\nLayout is critical: a regular edge-to-edge rectangular grid of equal square cells, each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale, stroke weight and lighting. Do not mix adjacent cells or cross cell boundaries.\n\nSheet: 4 columns × 4 rows, canvas aspect ratio 4:4. Exactly 13 icons. Read cells LEFT TO RIGHT, TOP TO BOTTOM. Cell subjects:\n1. A combat boot delivering a low sweeping kick to a bent opponent leg; low blow\n2. Armored fighter shoulder rushing forward, strong red forward motion streaks; shoulder charge\n3. Single diagonal curved blade slash leaving two red droplets; deep cut, no gore\n4. Coiled whip hooked around a silhouetted forearm and pulling inward; whip pull\n5. Two gloved hands tightly gripping one opponent wrist; grapple\n6. Two short blades: one catching incoming steel, the other reversing in a red counterattack arc; riposte\n7. A slim blade tip piercing the tiny center seam between two armor plates; precise strike\n8. A faded decoy blade trajectory to the left and solid redirected red blade trajectory to the right; feint\n9. A blade knocking a pistol out of an opening gloved hand; disarming strike\n10. A heavy baton sweeping horizontally across two small leg silhouettes; sweeping blow\n11. Two fists punching in rapid alternating succession with red afterimage trails; flurry\n12. Two blades spinning in a circular red arc around a central small fighter silhouette; blade dance\n13. A massive two-handed hammer striking downward and cracking an abstract ground wedge; crushing blow\nThe final 3 cell(s) must be empty uniform charcoal. No extra icons."
+  },
+  {
+    "file": "techniques-ranged",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "point-blank-shot",
+      "pinning-bolt",
+      "controlled-burst",
+      "suppressive-fire",
+      "called-shot",
+      "snap-shot",
+      "piercing-shot",
+      "deadly-shot",
+      "fan-fire",
+      "bullet-storm"
+    ],
+    "subjects": [
+      "A pistol muzzle almost touching a small torso silhouette, short bright red muzzle flash; point blank shot",
+      "A crossbow bolt pinning a coat hem against the ground; pinning bolt",
+      "An angular assault rifle firing exactly three tight parallel red shot trails; controlled burst",
+      "An assault rifle firing a horizontal curtain of red bullet streaks above low cover; suppressive fire",
+      "A simple circular crosshair centered on a leg joint silhouette; called shot",
+      "A pistol rapidly swinging into aim, short curved reflex motion trail; snap shot",
+      "A long sniper bullet cutting through a solid slab of cover and emerging beyond it; piercing shot",
+      "A long sniper rifle barrel aligned precisely with a single intense red pinpoint and sharp crosshair; deadly shot",
+      "A single pistol firing five red trajectories spreading outward like a fan; fan fire",
+      "Many descending diagonal bullets forming a dense red storm over a small ground zone; bullet storm"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red energy trails, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban tactical clothing, contemporary/futuristic weapons, dark cyberpunk fantasy. No medieval decorative frames. Every icon has ONE clear concept and dynamic directional movement.\nLayout is critical: a regular edge-to-edge rectangular grid of equal square cells, each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale, stroke weight and lighting. Do not mix adjacent cells or cross cell boundaries.\n\nSheet: 4 columns × 3 rows, canvas aspect ratio 4:3. Exactly 10 icons. Read cells LEFT TO RIGHT, TOP TO BOTTOM. Cell subjects:\n1. A pistol muzzle almost touching a small torso silhouette, short bright red muzzle flash; point blank shot\n2. A crossbow bolt pinning a coat hem against the ground; pinning bolt\n3. An angular assault rifle firing exactly three tight parallel red shot trails; controlled burst\n4. An assault rifle firing a horizontal curtain of red bullet streaks above low cover; suppressive fire\n5. A simple circular crosshair centered on a leg joint silhouette; called shot\n6. A pistol rapidly swinging into aim, short curved reflex motion trail; snap shot\n7. A long sniper bullet cutting through a solid slab of cover and emerging beyond it; piercing shot\n8. A long sniper rifle barrel aligned precisely with a single intense red pinpoint and sharp crosshair; deadly shot\n9. A single pistol firing five red trajectories spreading outward like a fan; fan fire\n10. Many descending diagonal bullets forming a dense red storm over a small ground zone; bullet storm\nThe final 2 cell(s) must be empty uniform charcoal. No extra icons."
+  },
+  {
+    "file": "techniques-stealth",
+    "columns": 3,
+    "rows": 2,
+    "ids": ["dive", "spot-target", "silent-takedown", "danger-sense", "vanish"],
+    "subjects": [
+      "A compact human silhouette diving sideways behind a low angular barrier, one red incoming shot passing overhead; dive",
+      "A stylized observing eye over a small hostile silhouette marked with a red targeting bracket; spot target",
+      "A shadowy gloved arm restraining a silhouette from behind, other hand over mouth; silent non-graphic takedown",
+      "A sharp open eye with red warning rays and an incoming projectile deflected by evasive motion; danger sense",
+      "A hooded human silhouette dissolving into angular black and red wisps while stepping sideways; vanish"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red energy trails, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban tactical clothing, contemporary/futuristic weapons, dark cyberpunk fantasy. No medieval decorative frames. Every icon has ONE clear concept and dynamic directional movement.\nLayout is critical: a regular edge-to-edge rectangular grid of equal square cells, each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale, stroke weight and lighting. Do not mix adjacent cells or cross cell boundaries.\n\nSheet: 3 columns × 2 rows, canvas aspect ratio 3:2. Exactly 5 icons. Read cells LEFT TO RIGHT, TOP TO BOTTOM. Cell subjects:\n1. A compact human silhouette diving sideways behind a low angular barrier, one red incoming shot passing overhead; dive\n2. A stylized observing eye over a small hostile silhouette marked with a red targeting bracket; spot target\n3. A shadowy gloved arm restraining a silhouette from behind, other hand over mouth; silent non-graphic takedown\n4. A sharp open eye with red warning rays and an incoming projectile deflected by evasive motion; danger sense\n5. A hooded human silhouette dissolving into angular black and red wisps while stepping sideways; vanish\nThe final 1 cell(s) must be empty uniform charcoal. No extra icons."
+  },
+  {
+    "file": "techniques-dual",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "off-hand-strike",
+      "opening-strike",
+      "crossfire",
+      "twin-strike",
+      "twin-barrage",
+      "relentless-assault"
+    ],
+    "subjects": [
+      "Two short blades in gloved hands, secondary blade foreground glowing red while primary blade recedes; off-hand strike",
+      "One dagger hooking an opposing blade aside while a second dagger finds the opened gap; opening strike",
+      "Two pistols angled inward, red trajectories converging at one central point; crossfire",
+      "Two blades delivering matching mirrored diagonal red slashes simultaneously; twin strike",
+      "Two parallel pistols firing simultaneously with paired red muzzle flashes; twin barrage",
+      "Alternating blade pistol blade silhouettes forming three successive forceful red attack arcs; relentless assault"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red energy trails, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban tactical clothing, contemporary/futuristic weapons, dark cyberpunk fantasy. No medieval decorative frames. Every icon has ONE clear concept and dynamic directional movement.\nLayout is critical: a regular edge-to-edge rectangular grid of equal square cells, each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale, stroke weight and lighting. Do not mix adjacent cells or cross cell boundaries.\n\nSheet: 3 columns × 2 rows, canvas aspect ratio 3:2. Exactly 6 icons. Read cells LEFT TO RIGHT, TOP TO BOTTOM. Cell subjects:\n1. Two short blades in gloved hands, secondary blade foreground glowing red while primary blade recedes; off-hand strike\n2. One dagger hooking an opposing blade aside while a second dagger finds the opened gap; opening strike\n3. Two pistols angled inward, red trajectories converging at one central point; crossfire\n4. Two blades delivering matching mirrored diagonal red slashes simultaneously; twin strike\n5. Two parallel pistols firing simultaneously with paired red muzzle flashes; twin barrage\n6. Alternating blade pistol blade silhouettes forming three successive forceful red attack arcs; relentless assault"
+  },
+  {
+    "file": "techniques-single",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "duelist-stance",
+      "free-hand-shove",
+      "heavy-swing",
+      "lunge",
+      "braced-shot",
+      "weapon-mastery"
+    ],
+    "subjects": [
+      "One slim sword held upright in a composed duelist guard, a small gloved hand on its hilt; duelist stance",
+      "Open gloved palm shoving a torso silhouette backward while a short blade is held back in the other hand; free hand shove",
+      "Two gloved hands gripping one heavy sword hilt, powerful broad red downward swing; heavy swing",
+      "A single rapier-like blade thrust far forward with a long straight red motion trail; lunge",
+      "A futuristic marksman rifle braced steadily on a bent arm, calm cyan aiming line and red focus point; braced shot",
+      "One angular sword held in a perfect poised grip, red razor edge and three small precise glints along blade; weapon mastery"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red energy trails, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban tactical clothing, contemporary/futuristic weapons, dark cyberpunk fantasy. No medieval decorative frames. Every icon has ONE clear concept and dynamic directional movement.\nLayout is critical: a regular edge-to-edge rectangular grid of equal square cells, each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale, stroke weight and lighting. Do not mix adjacent cells or cross cell boundaries.\n\nSheet: 3 columns × 2 rows, canvas aspect ratio 3:2. Exactly 6 icons. Read cells LEFT TO RIGHT, TOP TO BOTTOM. Cell subjects:\n1. One slim sword held upright in a composed duelist guard, a small gloved hand on its hilt; duelist stance\n2. Open gloved palm shoving a torso silhouette backward while a short blade is held back in the other hand; free hand shove\n3. Two gloved hands gripping one heavy sword hilt, powerful broad red downward swing; heavy swing\n4. A single rapier-like blade thrust far forward with a long straight red motion trail; lunge\n5. A futuristic marksman rifle braced steadily on a bent arm, calm cyan aiming line and red focus point; braced shot\n6. One angular sword held in a perfect poised grip, red razor edge and three small precise glints along blade; weapon mastery"
+  },
+  {
+    "file": "techniques-shield",
+    "columns": 3,
+    "rows": 2,
+    "ids": [
+      "shield-bash",
+      "high-guard",
+      "interpose",
+      "shielded-advance",
+      "double-parry",
+      "shield-charge"
+    ],
+    "subjects": [
+      "A compact angular tactical shield slamming forward into a torso silhouette, short red impact star; shield bash",
+      "A tactical shield raised high intercepting a descending blade with one bright red spark; high guard",
+      "A shield extended sideways in front of a smaller ally silhouette, intercepting an incoming red shot; interpose",
+      "A crouched fighter advancing behind a tactical shield with two small forward red arrows near feet; shielded advance",
+      "A shield angled between two incoming blades from opposite directions, two red collision sparks; double parry",
+      "A tactical shield tilted forward leading a fast charging fighter, long red momentum trails and opponent knocked backward; shield charge"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red energy trails, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban tactical clothing, contemporary/futuristic weapons, dark cyberpunk fantasy. No medieval decorative frames. Every icon has ONE clear concept and dynamic directional movement.\nLayout is critical: a regular edge-to-edge rectangular grid of equal square cells, each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale, stroke weight and lighting. Do not mix adjacent cells or cross cell boundaries.\n\nSheet: 3 columns × 2 rows, canvas aspect ratio 3:2. Exactly 6 icons. Read cells LEFT TO RIGHT, TOP TO BOTTOM. Cell subjects:\n1. A compact angular tactical shield slamming forward into a torso silhouette, short red impact star; shield bash\n2. A tactical shield raised high intercepting a descending blade with one bright red spark; high guard\n3. A shield extended sideways in front of a smaller ally silhouette, intercepting an incoming red shot; interpose\n4. A crouched fighter advancing behind a tactical shield with two small forward red arrows near feet; shielded advance\n5. A shield angled between two incoming blades from opposite directions, two red collision sparks; double parry\n6. A tactical shield tilted forward leading a fast charging fighter, long red momentum trails and opponent knocked backward; shield charge"
+  },
+  {
+    "chapter": "magie",
+    "file": "magic-techniques.webp",
+    "columns": 3,
+    "rows": 3,
+    "ids": [
+      "extended-reach",
+      "soothing-touch",
+      "shaped-spell",
+      "mind-grip",
+      "lingering-spell",
+      "vital-link",
+      "mastered-flow"
+    ],
+    "subjects": [
+      "An open casting hand launching a thin bolt of light that crosses three widening range arcs toward a distant point; extended spell reach",
+      "An open palm glowing softly above a cracked line that closes and mends, small rising motes of light; soothing healing touch",
+      "A ring of crimson flames with a clean untouched gap carved around a small standing figure silhouette; shaped area spell sparing its caster",
+      "A spectral hand closing around the profile silhouette of a head, thin cyan threads entering the temple; mental grip",
+      "An hourglass wrapped in a looping ribbon of arcane light, its sand suspended mid-fall; lingering spell duration",
+      "A summoner's hand joined by a glowing tether to the bright heart of a small spirit beast silhouette; vital link to a summon",
+      "One raised hand releasing two controlled streams of energy, a large one and a small one, twisting in a neat double spiral; mastered magical flow"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no runes, no logos or watermark.\nSheet: 3 columns × 3 rows. Canvas aspect ratio 3:3. Exactly 7 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. An open casting hand launching a thin bolt of light that crosses three widening range arcs toward a distant point; extended spell reach. Depict it as a clear symbolic icon; do not print any name or rule text.\n2. An open palm glowing softly above a cracked line that closes and mends, small rising motes of light; soothing healing touch. Depict it as a clear symbolic icon; do not print any name or rule text.\n3. A ring of crimson flames with a clean untouched gap carved around a small standing figure silhouette; shaped area spell sparing its caster. Depict it as a clear symbolic icon; do not print any name or rule text.\n4. A spectral hand closing around the profile silhouette of a head, thin cyan threads entering the temple; mental grip. Depict it as a clear symbolic icon; do not print any name or rule text.\n5. An hourglass wrapped in a looping ribbon of arcane light, its sand suspended mid-fall; lingering spell duration. Depict it as a clear symbolic icon; do not print any name or rule text.\n6. A summoner's hand joined by a glowing tether to the bright heart of a small spirit beast silhouette; vital link to a summon. Depict it as a clear symbolic icon; do not print any name or rule text.\n7. One raised hand releasing two controlled streams of energy, a large one and a small one, twisting in a neat double spiral; mastered magical flow. Depict it as a clear symbolic icon; do not print any name or rule text.\nLeave the final 2 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "magic-adepts.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "living-weapon",
+      "quick-blood",
+      "deflecting-palm",
+      "awakened-weapon",
+      "breaking-fists",
+      "rooted-stance",
+      "fluid-stride",
+      "surging-strike",
+      "iron-breath",
+      "storm-reflexes",
+      "soul-strike"
+    ],
+    "subjects": [
+      "A bare clenched fist wreathed in crimson arcane energy and small sparks; the body as a living weapon",
+      "A stylized heart crossed by a sharp fast pulse line with speed streaks; quickened blood and reflexes",
+      "An open bare palm turning aside an incoming blade along a curved arc of energy; deflecting palm parry",
+      "A single katana whose edge carries a glowing vein of magical energy from guard to tip; awakened weapon",
+      "A bare fist shattering an armor plate into angular shards; breaking fists",
+      "Two legs in a low wide martial stance with root-like lines of energy anchoring the feet into the ground; rooted stance",
+      "A running figure silhouette leaving a long smooth ribbon-like motion trail; fluid stride",
+      "A melee weapon mid-swing with a bright crackling surge of energy bursting from the point of impact; charged strike",
+      "A torso silhouette exhaling a breath that hardens into a metallic aura absorbing a blow; iron breath",
+      "An alert eye flanked by two jagged lightning bolts and twin afterimages of a dodging figure; storm reflexes",
+      "A glowing fist passing straight through an armor plate, leaving it intact, to strike a bright core behind it; soul strike ignoring armor"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production icon sprite atlas for the cyberpunk fantasy tabletop RPG Red in the Shadows.\nStyle: bold ivory/silver silhouettes, etched angular hand-painted shapes on uniform near-black charcoal #0b0e13; crimson red accents with very restrained cyan rim highlights. High contrast graphic game UI art. Match the earlier technique icons: thick readable shapes and minimal detail, recognizable at 60px. Urban futuristic fantasy, no medieval decorative frames. One distinct readable concept per icon.\nCritical layout: edge-to-edge rectangular regular grid of equal SQUARE cells. Center every icon in its cell with 14% safe space. All content stays inside its own cell. Uniform scale and background. No frames, no dividing lines, no text, no labels, no letters, no numbers, no runes, no logos or watermark.\nSheet: 4 columns × 3 rows. Canvas aspect ratio 4:3. Exactly 11 icons. Cell order LEFT TO RIGHT, TOP TO BOTTOM:\n1. A bare clenched fist wreathed in crimson arcane energy and small sparks; the body as a living weapon. Depict it as a clear symbolic icon; do not print any name or rule text.\n2. A stylized heart crossed by a sharp fast pulse line with speed streaks; quickened blood and reflexes. Depict it as a clear symbolic icon; do not print any name or rule text.\n3. An open bare palm turning aside an incoming blade along a curved arc of energy; deflecting palm parry. Depict it as a clear symbolic icon; do not print any name or rule text.\n4. A single katana whose edge carries a glowing vein of magical energy from guard to tip; awakened weapon. Depict it as a clear symbolic icon; do not print any name or rule text.\n5. A bare fist shattering an armor plate into angular shards; breaking fists. Depict it as a clear symbolic icon; do not print any name or rule text.\n6. Two legs in a low wide martial stance with root-like lines of energy anchoring the feet into the ground; rooted stance. Depict it as a clear symbolic icon; do not print any name or rule text.\n7. A running figure silhouette leaving a long smooth ribbon-like motion trail; fluid stride. Depict it as a clear symbolic icon; do not print any name or rule text.\n8. A melee weapon mid-swing with a bright crackling surge of energy bursting from the point of impact; charged strike. Depict it as a clear symbolic icon; do not print any name or rule text.\n9. A torso silhouette exhaling a breath that hardens into a metallic aura absorbing a blow; iron breath. Depict it as a clear symbolic icon; do not print any name or rule text.\n10. An alert eye flanked by two jagged lightning bolts and twin afterimages of a dodging figure; storm reflexes. Depict it as a clear symbolic icon; do not print any name or rule text.\n11. A glowing fist passing straight through an armor plate, leaving it intact, to strike a bright core behind it; soul strike ignoring armor. Depict it as a clear symbolic icon; do not print any name or rule text.\nLeave the final 1 cells empty uniform charcoal. No extra subjects."
+  },
+  {
+    "chapter": "magie",
+    "file": "magic-adept-actions.webp",
+    "columns": 2,
+    "rows": 2,
+    "ids": ["snake-molt", "afterimage-step", "thunder-heel"],
+    "subjects": [
+      "A hand slipping out of a loop of cord",
+      "A runner leaving crimson afterimages",
+      "A stamping boot sending a shockwave outward"
+    ],
+    "prompt": "A square 2 by 2 sprite atlas for a cyberpunk fantasy RPG, four equally sized square quadrants on uniform near-black charcoal #0b0e13. Three inventory-sized icons, one per cell, fourth bottom right quadrant completely blank charcoal. Etched angular bold ivory and silver silhouettes, deep crimson arcane accents and tiny cyan rim highlights, graphic ink shadows. Top left: an adept's hand sliding free of an intact loop of cord, leaving a red ghost hand in the loop. Top right: a runner ducking forward with two crimson afterimages streaming behind. Bottom left: a boot stamping the ground, sending a concentric crimson shockwave outward. Center each symbol strictly at the center of its own quadrant, generous 16% padding, no overlap, no dividers, no frames, no text, no letters, no watermark."
+  },
+  {
+    "file": "techniques-passive-1.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "martial-arts",
+      "opportunist",
+      "keen-edge",
+      "staggering-blows",
+      "constant-guard",
+      "steady-aim",
+      "patient-hunter",
+      "in-the-crosshairs",
+      "keen-senses",
+      "ambusher"
+    ],
+    "subjects": [
+      "A martial artist in a balanced unarmed stance, one fist forward, open palm guarding the chest; martial arts",
+      "A poised gloved hand with a short red counter-motion arc curving into an opening between two abstract shapes; opportunist",
+      "A single silver blade edge with a fine crimson gleam and one small red droplet, symbolic and non-graphic; keen edge",
+      "A blunt silver baton with a bold red impact arc and a small abstract block pushed backward; staggering blows",
+      "Two raised gloved forearms holding a composed guard, a continuous crimson arc curving protectively around them; constant guard",
+      "A steady silver sight ring perfectly aligned with a small crimson central point, calm cyan stabilizing line beneath; steady aim",
+      "A silver hourglass above a small crimson focus point inside a simple aiming ring; patient hunter",
+      "A small silver figure surrounded by four crimson targeting brackets with a bright central focus; in the crosshairs",
+      "A prominent silver eye with crimson iris and two subtle cyan sensory ripples; keen senses",
+      "A crouched silver hooded silhouette emerging from behind a dark angular wall, with a short crimson motion arc; ambusher"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct passive ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red accents, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban futuristic fantasy. No decorative frames. Every icon has ONE clear concept.\nInput image: techniques-stealth.webp is a style reference only, not an edit target. Match its angular silver silhouettes, lighting and palette, using new subjects.\nLayout: landscape canvas aspect ratio 4:3, exactly 4 columns by 3 rows of equal square cells, regular edge-to-edge grid. Each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale and lighting. Do not mix adjacent cells or cross cell boundaries.\nExactly 10 icons, reading LEFT TO RIGHT, TOP TO BOTTOM. Final two cells remain entirely empty charcoal. Subjects:\n1. A martial artist in a balanced unarmed stance, one fist forward, open palm guarding the chest; martial arts\n2. A poised gloved hand with a short red counter-motion arc curving into an opening between two abstract shapes; opportunist\n3. A single silver blade edge with a fine crimson gleam and one small red droplet, symbolic and non-graphic; keen edge\n4. A blunt silver baton with a bold red impact arc and a small abstract block pushed backward; staggering blows\n5. Two raised gloved forearms holding a composed guard, a continuous crimson arc curving protectively around them; constant guard\n6. A steady silver sight ring perfectly aligned with a small crimson central point, calm cyan stabilizing line beneath; steady aim\n7. A silver hourglass above a small crimson focus point inside a simple aiming ring; patient hunter\n8. A small silver figure surrounded by four crimson targeting brackets with a bright central focus; in the crosshairs\n9. A prominent silver eye with crimson iris and two subtle cyan sensory ripples; keen senses\n10. A crouched silver hooded silhouette emerging from behind a dark angular wall, with a short crimson motion arc; ambusher"
+  },
+  {
+    "file": "techniques-passive-2.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "kip-up",
+      "climber",
+      "sturdy",
+      "deep-breath",
+      "hard-boiled",
+      "iron-will",
+      "unbreakable",
+      "ambidexterity",
+      "footwork",
+      "sustained-guard"
+    ],
+    "subjects": [
+      "A silver human silhouette springing smoothly from the ground to standing with a crimson upward curved motion trail; kip-up",
+      "A gloved silver hand gripping an angular ledge with a red upward motion trail; climber",
+      "A broad silver chest silhouette with a bright crimson heart at its center, sturdy stance; sturdy",
+      "A simple silver pair of lungs with one flowing crimson breath ribbon, restrained cyan highlights; deep breath",
+      "A scarred but calm silver face with an unwavering expression and crimson rim light, no blood; hard-boiled",
+      "A silver head in profile with a solid metallic core in the temple resisting small dissolving crimson illusion wisps; iron will",
+      "A standing silver figure with cracked outer armor but an intact crimson inner vitality line; unbreakable",
+      "Two equally prominent silver gloved hands mirrored side by side, palms gripping matching abstract hilts, balanced crimson motion arcs; ambidexterity",
+      "Two agile silver boots stepping along a curved crimson path with offset footstep afterimages; footwork",
+      "A silver tactical shield angled toward three incoming abstract crimson motion arcs that bend away from its surface; sustained guard"
+    ],
+    "prompt": "Use case: stylized-concept.\nAsset type: production sprite atlas of distinct passive ability icons for the cyberpunk fantasy tabletop RPG \"Red in the Shadows\".\nVisual language: bold ivory/silver silhouettes and etched angular forms on uniform near-black charcoal (#0b0e13), crimson red accents, very restrained cyan edge highlights. Hand-painted game UI ability icon art, graphic, high contrast, thick readable shapes, minimal internal detail, recognizable at 60px. Urban futuristic fantasy. No decorative frames. Every icon has ONE clear concept.\nInput image: techniques-stealth.webp is a style reference only, not an edit target. Match its angular silver silhouettes, lighting and palette, using new subjects.\nLayout: landscape canvas aspect ratio 4:3, exactly 4 columns by 3 rows of equal square cells, regular edge-to-edge grid. Each icon centered in its own cell with 14% safe space on all sides. Uniform background across the entire sheet. Cells have NO frames, NO dividing lines, NO labels, NO letters, NO numbers, NO typography, NO watermarks. All icons have consistent scale and lighting. Do not mix adjacent cells or cross cell boundaries.\nExactly 10 icons, reading LEFT TO RIGHT, TOP TO BOTTOM. Final two cells remain entirely empty charcoal. Subjects:\n1. A silver human silhouette springing smoothly from the ground to standing with a crimson upward curved motion trail; kip-up\n2. A gloved silver hand gripping an angular ledge with a red upward motion trail; climber\n3. A broad silver chest silhouette with a bright crimson heart at its center, sturdy stance; sturdy\n4. A simple silver pair of lungs with one flowing crimson breath ribbon, restrained cyan highlights; deep breath\n5. A scarred but calm silver face with an unwavering expression and crimson rim light, no blood; hard-boiled\n6. A silver head in profile with a solid metallic core in the temple resisting small dissolving crimson illusion wisps; iron will\n7. A standing silver figure with cracked outer armor but an intact crimson inner vitality line; unbreakable\n8. Two equally prominent silver gloved hands mirrored side by side, palms gripping matching abstract hilts, balanced crimson motion arcs; ambidexterity\n9. Two agile silver boots stepping along a curved crimson path with offset footstep afterimages; footwork\n10. A silver tactical shield angled toward three incoming abstract crimson motion arcs that bend away from its surface; sustained guard"
+  }
+]

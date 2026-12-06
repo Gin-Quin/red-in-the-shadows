@@ -1,0 +1,17 @@
+node_modules/
+dist/
+output/catalogs/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+coverage/
+*.log
+apps/auth/worker-configuration.d.ts
