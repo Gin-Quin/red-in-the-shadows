@@ -15,7 +15,7 @@ Les attributs mesurent le talent naturel du personnage. Ils forment la base de t
 | **Magic**   | Puissance magique (0 chez les non-mages) |
 
 - Un attribut part de **1**, sauf **Magic**, qui part de **0**. Chez un humain, un attribut moyen vaut 3 ou 4.
-- Le rang acheté est limité à **6**. Les bonus de [métatype](metahumains) ou d’[implant](cyberware#attributs-et-armure) s’ajoutent ensuite et peuvent porter la valeur au-delà de 6. La fiche affiche jusqu’à 7 points.
+- Le rang acheté est limité à **6**. Les bonus de [métatype](creation#metatype) ou d’[implant](cyberware#attributs-et-armure) s’ajoutent ensuite et peuvent porter la valeur au-delà de 6. La fiche affiche jusqu’à 7 points.
 - Le Métal limite le Magic utilisable. Voir [Magie](magie#acces-a-la-magie).
 
 Augmenter un attribut coûte **rang visé × 2** points. Voir les [coûts](creation#couts).

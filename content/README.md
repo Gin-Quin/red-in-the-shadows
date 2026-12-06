@@ -2,16 +2,15 @@
 
 Les objets TypeScript de [catalogs/](catalogs/README.md) sont la source de vérité des équipements, sorts/invocations, techniques, bestiaire, implants, hacking, métatypes et véhicules. Neuf fichiers Codec distincts sont générés localement, avec le catalogue des identifiants et constantes partagés. Voir [le contrat commun](../packages/game/src/shared/README.md).
 
-L’application affiche le livre sur `/regles`, sans connexion. Ces huit chapitres sont rendus depuis les objets, sans relire leurs tableaux Markdown. Les chapitres généraux encore non migrés restent rédigés dans [rulebook/](rulebook/).
+L’application affiche le livre sur `/regles`, sans connexion. Ces sept chapitres sont rendus depuis les objets, sans relire leurs tableaux Markdown. Les chapitres généraux encore non migrés restent rédigés dans [rulebook/](rulebook/).
 
 | Chapitre | Fichier                                     | Contenu                                               |
 | -------- | ------------------------------------------- | ----------------------------------------------------- |
 | 1        | [introduction.md](rulebook/introduction.md) | Univers, jeu en bref, équipement, capacités et tiers  |
-| 2        | [creation.md](rulebook/creation.md)         | Création de personnage et progression                 |
+| 2        | [creation.md](rulebook/creation.md)         | Création de personnage, métatypes et progression      |
 | 3        | [fiche.md](rulebook/fiche.md)               | Fiche de personnage expliquée                         |
 | 4        | [attributs.md](rulebook/attributs.md)       | Attributs, statistiques dérivées, fatigue, Métal      |
 | 5        | [competences.md](rulebook/competences.md)   | Tests, compétences et spécialisations                 |
-| 6        | [metahumains.md](rulebook/metahumains.md)   | Métatypes                                             |
 | 7        | [combat.md](rulebook/combat.md)             | Tour, actions, attaque, dégâts, blessures, états      |
 | 8        | [techniques.md](rulebook/techniques.md)     | Techniques actives et passives à débloquer            |
 | 9        | [equipement.md](rulebook/equipement.md)     | Emplacements, sac à dos, armes, armures, consommables |
@@ -21,7 +20,7 @@ L’application affiche le livre sur `/regles`, sans connexion. Ces huit chapitr
 | 13       | [vehicules.md](rulebook/vehicules.md)       | Conduite, armes montées, vol, poursuites, véhicules   |
 | 14       | [bestiaire.md](rulebook/bestiaire.md)       | Personnes, créatures, esprits et machines             |
 
-L’ordre des chapitres est celui de `CHAPTERS` dans [apps/web/src/rulebook.ts](../apps/web/src/rulebook.ts). [world/](world/README.md) accueille l’univers et les éléments narratifs communs. Les fichiers `equipement.md`, `techniques.md`, `magie.md`, `bestiaire.md`, `cyberware.md`, `hacking.md`, `metahumains.md` et `vehicules.md` sont des vues générées : ne pas les éditer. Le marqueur `equipment-catalog:hacking-material` du hacking est remplacé par les deux gadgets du catalogue equipment à l’affichage.
+L’ordre des chapitres est celui de `CHAPTERS` dans [apps/web/src/rulebook.ts](../apps/web/src/rulebook.ts). [world/](world/README.md) accueille l’univers et les éléments narratifs communs. Les fichiers `equipement.md`, `techniques.md`, `magie.md`, `bestiaire.md`, `cyberware.md`, `hacking.md` et `vehicules.md` sont des vues générées : ne pas les éditer. Le marqueur `equipment-catalog:hacking-material` du hacking est remplacé par les deux gadgets du catalogue equipment à l’affichage ; le marqueur `metatypes-catalog:creation` de la création est remplacé par la section générée depuis le catalogue metatypes.
 
 ## Écrire dans le livre
 

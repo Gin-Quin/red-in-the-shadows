@@ -186,9 +186,9 @@ export function buildGlossary() {
     ["Attribut|attributs", attrs],
     ["Compétence|compétences|test", "competences#faire-un-test"],
     ["Spécialisation|spécialisations", specs],
-    ["Métatype|métatypes", "metahumains#en-un-coup-d-il"],
+    ["Métatype|métatypes", "creation#metatype"],
     ["XP|points d’expérience", "creation#progression"],
-    ["Argent", "creation#argent-de-depart"],
+    ["Argent|Nyuan", "creation#argent-de-depart"],
     ["Métal", "attributs#metal"],
     [
       "Blessures|blessure|blessé|grave|blessure légère|blessure grave|en forme|inconscient|mort",
@@ -245,8 +245,8 @@ export function buildGlossary() {
       ),
     );
   }
-  for (const [name] of rows("metahumains#en-un-coup-d-il")) {
-    const source = "metahumains#" + slugify(name!);
+  for (const [name] of rows("creation#metatype")) {
+    const source = "creation#" + slugify(name!);
     add(name!, source, blocks(section(source)));
   }
   for (const [name, slots, use] of rows("cyberware#emplacements")) {

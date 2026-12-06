@@ -4,7 +4,7 @@ Il n’y a pas de classe. Un personnage se construit librement avec **100 points
 
 ## Étapes
 
-1. Choisir un [métatype](metahumains) : humain (gratuit) ou elfe, nain, ork, troll (10 points).
+1. Choisir un [métatype](#metatype) : humain (gratuit) ou elfe, nain, ork, troll (10 points).
 2. Dépenser les points de création en [attributs](attributs), [compétences](competences), spécialisations, magie, [techniques](techniques) et argent.
 3. Acheter l’[équipement](equipement) et les [implants](cyberware) de tier 1 ou 2 avec l’argent de départ.
 4. Calculer les [statistiques dérivées](attributs#statistiques-derivees).
@@ -37,7 +37,7 @@ Monter de plusieurs rangs coûte la somme des rangs intermédiaires : Muscle 1 �
 
 ## Métatype
 
-Un métatype coûte **10 points de création**. Il modifie deux attributs et donne des effets spéciaux. Le coût d’un attribut suit toujours le rang **acheté**, pas le rang affiché.
+<!-- metatypes-catalog:creation -->
 
 ## Magie
 
@@ -52,20 +52,20 @@ Un personnage commence avec **2 [techniques](techniques) de tier 1 gratuites**.
 
 ## Argent de départ
 
-Les points de création convertis en argent rapportent de plus en plus.
+Les points de création convertis en Nyuan (¥) rapportent de plus en plus.
 
 | Points dépensés | Argent total |
 | --------------- | ------------ |
-| 1               | 1 000        |
-| 2               | 2 500        |
-| 3               | 5 000        |
-| 4               | 10 000       |
-| 5               | 20 000       |
-| 6               | 40 000       |
-| 7               | 75 000       |
-| 8               | 150 000      |
-| 9               | 300 000      |
-| 10              | 500 000      |
+| 1               | 1 000 ¥      |
+| 2               | 2 500 ¥      |
+| 3               | 5 000 ¥      |
+| 4               | 10 000 ¥     |
+| 5               | 20 000 ¥     |
+| 6               | 40 000 ¥     |
+| 7               | 75 000 ¥     |
+| 8               | 150 000 ¥    |
+| 9               | 300 000 ¥    |
+| 10              | 500 000 ¥    |
 
 L’argent de départ n’achète que des objets de **tier 1 ou 2**, jamais de tier 3.
 

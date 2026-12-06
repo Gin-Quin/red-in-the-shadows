@@ -15,7 +15,6 @@ import { renderTechniquesChapter } from "../content/catalogs/techniques-editoria
 import { renderBestiaryChapter } from "../content/catalogs/bestiary-editorial";
 import { renderCyberwareChapter } from "../content/catalogs/cyberware-editorial";
 import { renderHackingChapter } from "../content/catalogs/hacking-editorial";
-import { renderMetatypesChapter } from "../content/catalogs/metatypes-editorial";
 import { renderVehiclesChapter } from "../content/catalogs/vehicles-editorial";
 
 export async function buildCatalogs() {
@@ -39,7 +38,6 @@ export async function buildCatalogs() {
     ["bestiaire", "bestiary", renderBestiaryChapter],
     ["cyberware", "cyberware", renderCyberwareChapter],
     ["hacking", "hacking", renderHackingChapter],
-    ["metahumains", "metatypes", renderMetatypesChapter],
     ["vehicules", "vehicles", renderVehiclesChapter],
   ] as const;
   for (const [slug, source, render] of projections) {

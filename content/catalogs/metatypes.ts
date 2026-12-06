@@ -64,13 +64,13 @@ export const metatypesCatalog: MetatypesCatalog = {
   catalogType: "metatypes",
   schemaVersion: 1,
   catalogId: "base-metatypes",
-  contentRevision: 1,
+  contentRevision: 2,
   definitions: {
     human: {
       ...definition(
         "human",
         "Humain",
-        { chapter: "metahumains", section: "humain" },
+        { chapter: "creation", section: "humain" },
         { references: [{ ...attributeCostReference }] },
       ),
       creationCost: 0,
@@ -80,7 +80,7 @@ export const metatypesCatalog: MetatypesCatalog = {
       ...definition(
         "elf",
         "Elfe",
-        { chapter: "metahumains", section: "elfe" },
+        { chapter: "creation", section: "elfe" },
         {
           references: [{ ...attributeCostReference }],
           abilities: [
@@ -100,7 +100,7 @@ export const metatypesCatalog: MetatypesCatalog = {
       ...definition(
         "dwarf",
         "Nain",
-        { chapter: "metahumains", section: "nain" },
+        { chapter: "creation", section: "nain" },
         {
           references: [{ ...attributeCostReference }],
           abilities: [
@@ -168,7 +168,7 @@ export const metatypesCatalog: MetatypesCatalog = {
       ...definition(
         "ork",
         "Ork",
-        { chapter: "metahumains", section: "ork" },
+        { chapter: "creation", section: "ork" },
         {
           references: [{ ...attributeCostReference }],
           abilities: [
@@ -202,7 +202,7 @@ export const metatypesCatalog: MetatypesCatalog = {
       ...definition(
         "troll",
         "Troll",
-        { chapter: "metahumains", section: "troll" },
+        { chapter: "creation", section: "troll" },
         {
           references: [{ ...attributeCostReference }],
           abilities: [

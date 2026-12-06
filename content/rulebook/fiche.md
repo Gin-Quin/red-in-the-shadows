@@ -6,7 +6,7 @@ La fiche rassemble les attributs, l’équipement et les capacités du personnag
 
 ## Identité
 
-Le bandeau du haut : nom ou alias, métatype, joueur, points d’expérience et argent.
+Le bandeau du haut indique le nom ou l’alias, le métatype, le joueur, les points d’expérience et le solde en Nyuan (¥).
 
 ## Attributs
 

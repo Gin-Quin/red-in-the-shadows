@@ -13,8 +13,11 @@ Les images sont produites par lots, puis enregistrées en WebP dans [content/rul
 | Cyberware            | 33 icônes                    | 6        | [cyberware-icons.json](../../content/rulebook/cyberware-icons.json)       | [Prompts](cyberware-icon-prompts.json)    |
 | Véhicules            | 12 icônes                    | 2        | [vehicle-icons.json](../../content/rulebook/vehicle-icons.json)           | [Prompts](vehicle-icon-prompts.json)      |
 | Bestiaire            | 73 grands portraits          | 19       | [bestiary-portraits.json](../../content/rulebook/bestiary-portraits.json) | [Prompts](bestiary-portrait-prompts.json) |
+| Métatypes            | 5 portraits                  | 5        | —                                                                         | [Prompts](metatype-portrait-prompts.json) |
 
 ## Icônes
+
+L’[icône du Nyuan](../../apps/web/src/assets/icons/nyuan.png) est la première variante retenue, pour les usages graphiques. Dans le livre de règles et l’interface de jeu, les montants s’écrivent avec le caractère ¥ après le nombre.
 
 Palette commune aux techniques : ivoire et argent sur fond charbon, accents rouges et touches cyan. Les grilles comptent entre 4 et 16 cases ; les cases finales inutilisées sont vides. Les icônes sont décoratives et le nom de la carte reste affiché en texte.
 
@@ -27,6 +30,8 @@ Les portraits sont regroupés par quatre, dans une grille de deux colonnes et de
 Le style des portraits prend directement pour référence [le personnage de la fiche](../../apps/web/src/assets/sheet-figure.webp) : dessin cyberpunk sombre, contours fins et hachures, volumes peints, visages dessinés aux proportions naturelles, ombres noires et bordeaux, lumière rouge et accents turquoise. La référence sert au style, sans recopier l’identité ni la pose du personnage. Les humains portent des vêtements et des accessoires clairement futuristes ; les uniformes évitent les insignes et les coupes de la police américaine contemporaine.
 
 Les visages, âges, coiffures, carnations, silhouettes et vêtements sont distincts. Chaque personnage a sa propre composition : orientation, posture, cadrage, action et décor, avec des angles naturels. Les quatre elfes ont des anatomies de visage décrites séparément, sans visage générique commun. Les premières planches ont été reprises pour appliquer ces consignes ; le manifeste indique les versions retenues. Les variantes antérieures restent conservées sans être utilisées.
+
+Les cinq métatypes ont chacun un portrait paysage 3:2 (`metatype-*.webp`, 1080 × 720), affiché à droite de sa description dans la section [Métatype](../../content/rulebook/creation.md) de la création. Le [portrait original de l’elfe](../../output/imagegen/metatypes/metatype-elfe.png) sert de référence aux quatre autres illustrations et au portrait en buste de l’elfe qui figure dans le livre. La section `redraw` du [fichier de prompts](metatype-portrait-prompts.json) décrit les portraits réalisés avec l’outil intégré ImageGen.
 
 Le manifeste conserve aussi les dimensions mesurées des planches de portraits. Chaque fiche utilise le ratio réel de sa case : les images ne sont pas étirées si le générateur fournit un format différent du format demandé.
 

@@ -1,5 +1,6 @@
 import { type CyberwareCatalog } from "../../packages/game/src/catalogs/cyberware";
 import {
+  formatPrice,
   renderEditorial,
   type EditorialDocument,
 } from "../../packages/game/src/shared";
@@ -89,9 +90,7 @@ export function renderCyberwareChapter(
       `\`${implant.id}\``,
       String(implant.tier),
       implant.name,
-      new Intl.NumberFormat("fr-FR")
-        .format(implant.price)
-        .replaceAll("\u202f", " "),
+      formatPrice(implant.price),
       String(implant.metal),
       implant.rulesText,
     ];

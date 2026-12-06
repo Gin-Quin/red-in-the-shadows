@@ -20,7 +20,7 @@ Une compétence, Magic, le Métal ou un Pare-feu **absent de la fiche vaut 0**.
 
 ### Conventions de calcul
 
-- **Personnes** (métatypes jouables, y compris infectés et possédés) : les statistiques dérivées suivent les [formules des personnages](attributs#statistiques-derivees) et les effets du [métatype](metahumains). Leur armure vient de leur équipement.
+- **Personnes** (métatypes jouables, y compris infectés et possédés) : les statistiques dérivées suivent les [formules des personnages](attributs#statistiques-derivees) et les effets du [métatype](creation#metatype). Leur armure vient de leur équipement.
 - **Créatures, esprits, démons et machines** : PV, armure, esquive et déplacement sont **fixés par la fiche**. Les attributs servent aux tests, à l’Initiative et aux réserves de dés.
 - **Melee** : la réserve utilise le plus élevé entre Muscle et Finesse.
 - **Machines** : pas de fatigue ; leurs capacités ne coûtent rien. Insensibles à Effrayé, Empoisonné, Saignement et aux sorts d’Illusion. Leur Métal vaut 10 et leur Pare-feu est fixé par la fiche. Court-circuitée, une machine est inactive.

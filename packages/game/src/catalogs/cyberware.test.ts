@@ -134,7 +134,9 @@ describe("Cyberware catalogue Codec V2", () => {
     const cards = (text: string) =>
       normalize(text.slice(text.indexOf("| Identifiant")));
     expect(cards(chapter)).toBe(
-      cards(original).replaceAll("|Charge|", "|Métal|"),
+      cards(original)
+        .replaceAll("|Charge|", "|Métal|")
+        .replace(/^(\|`[^`]+`\|\d+\|[^|]+\|[\d ]+)\|/gm, "$1\u00a0¥|"),
     );
     expect(chapter).toContain("6 − Métal");
     expect(chapter).toContain("4 points de Métal");
@@ -147,7 +149,7 @@ describe("Cyberware catalogue Codec V2", () => {
     changed.definitions["data-jack"]!.price = 1234;
     changed.definitions["data-jack"]!.rulesText = "Effet révisé";
     expect(renderCyberwareChapter(changed)).toContain(
-      "| `data-jack` | 1 | Port de données | 1 234 | 1 | Effet révisé |",
+      "| `data-jack` | 1 | Port de données | 1 234\u00a0¥ | 1 | Effet révisé |",
     );
   });
 

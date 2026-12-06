@@ -10,9 +10,9 @@ export interface EditorialDocument {
   tables: EditorialTable[];
 }
 
-/** « 12 000 » : séparateur de milliers du livre. */
+/** Montant en Nyuan avec une espace insécable avant le symbole. */
 export const formatPrice = (price: number): string =>
-  String(price).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  `${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, " ")}\u00a0¥`;
 
 export function markdownTable(
   headers: readonly string[],

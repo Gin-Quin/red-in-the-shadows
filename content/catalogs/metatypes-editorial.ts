@@ -69,7 +69,8 @@ function renderSpecials(definition: MetatypeDefinition): string {
     .join(" ; ");
 }
 
-export function renderMetatypesChapter(
+/** Section « Métatype » du chapitre de création, sans son titre. */
+export function renderMetatypesSection(
   catalog: MetatypesCatalog = metatypesCatalog,
 ): string {
   const get = (id: string) => {
@@ -103,23 +104,16 @@ export function renderMetatypesChapter(
     .map(({ definitionId, image }) => {
       const definition = get(definitionId);
       const cost = `${definition.creationCost}${definition.creationCost ? " points de création" : ""}`;
-      return `## ${definition.name}\n\n![${definition.name}](${image})\n\n- **Coût** : ${cost}\n- **Attributs** : ${renderAttributes(definition) || "aucun bonus, aucun malus"}\n- **Effets spéciaux** : ${renderSpecials(definition) || "aucun"}`;
+      return `### ${definition.name}\n\n![${definition.name}](${image})\n\n- **Coût** : ${cost}\n- **Attributs** : ${renderAttributes(definition) || "aucun bonus, aucun malus"}\n- **Effets spéciaux** : ${renderSpecials(definition) || "aucun"}`;
     })
     .join("\n\n");
-  return `# Métahumains
-
-Le métatype d’un personnage se choisit à la [création](creation). Un humain ne coûte rien ; tout autre métatype coûte **${elf.creationCost} points de création**.
-
-## En un coup d’œil
+  return `Un humain ne coûte rien ; tout autre métatype coûte **${elf.creationCost} points de création**, à la création uniquement. Il modifie deux attributs et donne des effets spéciaux.
 
 ${table}
 
-## Bonus et malus d’attribut
-
 - Un **bonus de ${signed(bonus)}** fait partir l’attribut de ${initial + bonus} au lieu de ${initial}.
 - Un **malus de ${signed(penalty)}** s’applique à la valeur achetée, sans descendre sous ${minimum}.
-- Le [coût](creation#couts) suit toujours le rang **acheté**, pas le rang affiché : un elfe qui veut Grit 3 achète Grit ${3 - penalty}.
+- Le [coût](#couts) suit toujours le rang **acheté**, pas le rang affiché : un elfe qui veut Grit 3 achète Grit ${3 - penalty}.
 
-${sections}
-`;
+${sections}`;
 }

@@ -1,0 +1,56 @@
+{
+  "reference": "apps/web/src/assets/sheet-figure.webp",
+  "style": "Use image 1 only as the style reference, never for identity, pose or outfit. Dark cyberpunk illustration: fine ink outlines and cross-hatching, painted volumes, natural face proportions, deep black and burgundy shadows, red key light with turquoise accents, rain and neon. Wide landscape composition, 3:2, the character's head and shoulders kept in the central horizontal band so a slightly cropped frame still shows the face. No text, no letters, no logos, no watermark, no frame.",
+  "portraits": [
+    {
+      "file": "metatype-humain.webp",
+      "prompt": "A stocky South Asian man in his late fifties, grey stubble, laugh lines, reading glasses pushed up on a bald head, cooking at a cramped night-market food stall. He leans over a flaming wok, mid-laugh, looking toward the viewer in a three-quarter front view seen from slightly above. Battered chrome cybernetic left forearm tossing the wok, stained apron over a padded high-collar jacket with glowing seams. Steam, hanging lanterns, neon awning dripping with rain."
+    },
+    {
+      "file": "metatype-elfe.webp",
+      "prompt": "An ageless dark-skinned elf with very long pointed ears pierced by thin cybernetic rings, a narrow angular face with high cheekbones, close-cropped silver-streaked hair and calm violet eyes that see in the dark. Seated cross-legged on a desk in an unlit data archive full of server racks and stacked old paper books, looking up at the viewer over small round antique glasses, a holographic turquoise page floating above the hands. Straight-on view at eye level, long layered coat with geometric embroidery. Centuries of patience in the expression."
+    },
+    {
+      "file": "metatype-nain.webp",
+      "prompt": "A muscular female dwarf drone mechanic, broad shoulders and short stature, shaved head covered in circuit tattoos, thick braided sideburns, thermal-vision goggles glowing red pushed onto the forehead. Crouched on a cluttered garage floor, soldering an open quadcopter drone, sparks flying, tongue between teeth in concentration. Seen from a high angle looking down, three-quarter rear view of the shoulders with her face turned sideways toward the work. Leather tool harness, rolled-up sleeves, grease stains, hanging cables and a red work lamp."
+    },
+    {
+      "file": "metatype-ork.webp",
+      "prompt": "A young ork nightclub bouncer, green-grey skin, heavy brow, lower tusks capped with gold, a wide confident grin, neon tribal tattoos glowing turquoise on the neck and scalp, mohawk braided into a short tail. Standing arms crossed in a club doorway, backlit by red light and smoke, rain falling in front. Frontal view from a low angle, facing the viewer squarely. Sleeveless armored vest, earpiece, scarred knuckles, velvet rope in the foreground."
+    },
+    {
+      "file": "metatype-troll.webp",
+      "prompt": "An enormous gentle troll with rough grey-blue skin, curling ram horns scraping the ceiling, small kind eyes behind thermal-vision lenses clipped to one horn, sitting hunched in a cramped late-night subway car, much too big for the seat, knees up near the chin. Holding a tiny paperback book delicately between two huge fingers, reading with a soft smile. Wide side-on shot showing the scale against the subway seats, flickering turquoise lights, red advertising screens, rain-streaked windows. Patched oversized work jacket, reinforced boots."
+    }
+  ],
+  "redraw": {
+    "reference": "output/imagegen/metatypes/metatype-elfe.png",
+    "style": "Illustration-story. New original Shadowrun-flavored urban fantasy character portrait for the Red in the Shadows RPG book. Use the attached elf illustration solely for its specific painted ink drawing style and world, never copy its character, outfit, or composition. Landscape 3:2, full bleed. Fine expressive black contours, tapered nib strokes and textured hatching, dimensional painted faces with real anatomical structure and living expressive eyes. Charcoal and oxblood material colors, localized red practical light and a small source of turquoise bounce, subtle warm readable skin midtones. Richly observed used future, personal possessions, art-directed shapes and clear value hierarchy; face and silhouette recognizable at thumbnail size. Entirely hand illustrated, no photographic bokeh or 3D rendering. No lettering, logos, signatures, borders, inset or collage.",
+    "portraits": [
+      {
+        "file": "metatype-humain.webp",
+        "prompt": "A human woman courier turned fixer, about 40, warm brown skin, strong nose, ordinary rounded human ears and teeth, ink-black curls tied up with a crimson scarf, an old scar splitting one eyebrow. Three-quarter bust, caught in the act of glancing back at us as she slides a translucent data cassette into the lining of her oxblood motorcycle jacket. Distinct asymmetrical vintage courier jacket with patched seams and an understated chrome prosthetic hand. Behind her, a rain-dark covered street market seen through the half-open slats of a shutter, lines of shop awnings receding diagonally. An intimate illicit handoff, wry knowing expression, quiet suspense."
+      },
+      {
+        "file": "metatype-nain.webp",
+        "prompt": "An older male dwarf, freelance signal engineer, wedge-shaped salt and pepper beard bound short with copper wire, blunt broad nose and heavy eyelids. A compact, short-limbed adult physique, wide ribcage, big competent hands, sturdy cropped work jacket. On a steel step below a full-sized station switch cabinet, leaning his shoulder against it, turning his face toward the viewer as one hand lifts an old analog earpiece to listen. Eye-level three-quarter view with his body shown down to the boots, cabinet handle high above his shoulder for unmistakable scale. Rain running down the glass of this elevated tram signal booth; muted red signal lamp outside and tiny cyan indicator inside. Dignified, absorbed, believable."
+      },
+      {
+        "file": "metatype-ork.webp",
+        "prompt": "A stylish adult female ork, undercover jazz-club bandleader, with warm muted olive-gray skin, broad jaw, two distinct ivory LOWER tusks emerging upward past the upper lip, strong brow, slightly pointed ears, heavy shoulders. Close cropped dark curls with a precise side part, a small copper hoop, ivory shirt under a sharply cut charcoal double-breasted suit with rolled cuffs. She sits sideways on the stage edge during a break, casually cradling a battered lacquered brass trumpet in her lap, looks up with an amused half-smile at someone just beyond the viewer. Intimate slightly high angle. Heavy red velvet stage curtain, dim cyan tube reflected in brass, cables and vintage amp in shadow. Elegant and self-possessed."
+      },
+      {
+        "file": "metatype-troll.webp",
+        "prompt": "An enormous adult male troll detective in three-quarter side view, stooping under the steel lintel at the mouth of a pedestrian underpass. Large curving swept-back horns fully in frame, pebbled slate-gray skin with natural bony plates on brows and elbows, long robust lower tusks, very broad shoulders and disproportionately long heavy arms. Worn tailored wine-colored canvas trench coat and a battered leather document satchel sized for his frame. One huge hand rests against the top of the human-sized doorway as he bends to listen, small amber eyes intent and thoughtful. Waist-up low viewpoint with lit tiled stairway and handrail for scale, sparse rainwater reflections. Red emergency strip across the tunnel roof and cool blue-green streetlight beyond. A citizen of the city with intelligence and character."
+      }
+    ],
+    "elfCloseUp": {
+      "file": "metatype-elfe.webp",
+      "prompt": "Identity-preserving illustration edit for the Red in the Shadows rulebook. Redraw the same elf archivist from the reference in a new intimate landscape 3:2 upper-chest portrait, seen at eye level in a slight three-quarter turn as their violet eyes lift from reading to meet ours. Create new fine ink and painted facial detail at this closer distance. Head from curls to chin takes about 60 percent of canvas height, both long pierced ear tips fully inside frame, generous enough to see the embroidered oxblood collar. Preserve the distinctive deep brown complexion, high cheekbones, strong brows, cropped curls with silver forelock, slim round antique gold glasses low on the nose and composed knowing expression. Beautifully legible warm light on forehead, eyes, cheekbones and lips, crisp violet irises with visible pupils, nostrils and delicate smile. Clear lenses without glare. Keep the original dark urban fantasy pen-and-ink technique, fine crosshatching, burgundy coat and red rim light. A little cyan reflected light from the holographic manuscript near the bottom edge. Restrained background of shelves and rain-streaked archive window, lower contrast than the face. The face is the unmistakable center of attention even at a 200 pixel display width. Full bleed illustration, no lettering or borders."
+    },
+    "elfMediumShot": {
+      "file": "metatype-elfe.webp",
+      "prompt": "Reframe image 1, same single elf archivist with same features, into a waist-up medium shot for a 3:2 landscape rulebook portrait. Images 2 and 3 set the target camera distance and scale of the character in frame. The entire elf head from highest curl to chin should take about one third of the picture height. Show the top of the hair, both pierced ear tips, shoulders, forearms, hands and waist naturally. Leaning against the archive desk, turning slightly to look up from the cyan holographic manuscript spread out at desk level. A few dark bound books stacked alongside, rain-streaked archive window and server racks. Preserve that striking and legible face with warm brown skin, violet eyes gazing over small round brass glasses, cropped silver-streaked curls and embroidered burgundy coat. Match the precise ink hatching, oxblood red lighting and turquoise details of this series. Only the elf in the scene. No text. Full bleed."
+    }
+  }
+}

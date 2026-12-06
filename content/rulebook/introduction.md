@@ -7,6 +7,7 @@ Red in the Shadows est un jeu de rôle en ligne. Un maître du jeu (MJ) anime la
 Le monde de Red in the Shadows s’inspire de celui de Shadowrun, avec ses propres termes et ses propres règles.
 
 - **Un futur sombre.** Des corporations toutes-puissantes, des quartiers laissés aux gangs, des néons sous la pluie.
+- **Le Nyuan (¥).** Cette monnaie chinoise, dont le nom est le diminutif de _New Yuan_, est utilisée dans le monde entier.
 - **La magie est revenue.** Des mages lancent des sorts, des chamanes appellent des esprits, des démons répondent aux pactes, des adeptes font de leur corps une arme.
 - **Les métahumains.** Elfes, nains, orks et trolls vivent parmi les humains.
 - **La chair et le chrome.** Des implants remplacent les yeux, les bras, les nerfs. Chaque implant augmente le [Métal](attributs#metal) du personnage et éloigne de la magie.
@@ -52,18 +53,6 @@ L’équipement et les capacités se répartissent en trois tiers.
 | 3    | Armes très difficiles à obtenir, sorts très puissants, techniques rares |
 
 Les attaques ordinaires sont gratuites. Techniques, sorts et scripts coûtent de la fatigue : 0 à 1 au tier 1 (au moins 1 pour une technique), 2 au tier 2, 3 au tier 3. Une invocation coûte 1 de plus. Une technique passive ne coûte rien.
-
-### Équilibre des attaques
-
-Pour évaluer une attaque, on compare ses dégâts par tour à ceux du tableau. On compte 2 attaques contre une cible sans armure, avec 6 dés au seuil de 4+. Pour une arme [Lourde](equipement#mots-cles) ou un sort puissant, on compte 1 attaque [visée](combat#precision) au seuil de 3+.
-
-| Tier | Dégâts par tour | Remarques                                              |
-| ---- | --------------- | ------------------------------------------------------ |
-| 1    | 8 à 10          | Moins si l’attaque a des effets de contrôle très forts |
-| 2    | 10 à 13         |                                                        |
-| 3    | 13 à 17         | Le haut de la fourchette est réservé aux plus fortes   |
-
-Une arme de corps à corps fait plus de dégâts qu’une arme à distance du même tier : il faut d’abord aller au contact. Un sort de zone se mesure par cible.
 
 ## Le maître du jeu
 

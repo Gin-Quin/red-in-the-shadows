@@ -14,7 +14,7 @@ import { renderBestiaryChapter } from "../../../content/catalogs/bestiary-editor
 import { bestiaryCatalog } from "../../../content/catalogs/bestiary";
 import { renderCyberwareChapter } from "../../../content/catalogs/cyberware-editorial";
 import { renderHackingChapter } from "../../../content/catalogs/hacking-editorial";
-import { renderMetatypesChapter } from "../../../content/catalogs/metatypes-editorial";
+import { renderMetatypesSection } from "../../../content/catalogs/metatypes-editorial";
 import { renderVehiclesChapter } from "../../../content/catalogs/vehicles-editorial";
 
 /** Chapitres du livre des règles, dans l’ordre de lecture. */
@@ -24,7 +24,6 @@ export const CHAPTERS = [
   "fiche",
   "attributs",
   "competences",
-  "metahumains",
   "combat",
   "techniques",
   "equipement",
@@ -96,13 +95,14 @@ export const atlasRegistry: Record<string, IllustrationAtlas[]> = {
   vehicules: vehicleAtlases,
 };
 
+// Version dans l’URL : le serveur met les images en cache 24 h.
+const imageVersion = (file: string) =>
+  Bun.hash(readFileSync(join(rulebookDir, "images", file))).toString(16);
+
 const illustrations = new Map(
   Object.entries(atlasRegistry).flatMap(([chapter, atlases]) =>
     atlases.flatMap(({ file, columns, rows, ids }) => {
-      // Version dans l’URL : le serveur met les images en cache 24 h.
-      const version = Bun.hash(
-        readFileSync(join(rulebookDir, "images", file)),
-      ).toString(16);
+      const version = imageVersion(file);
       return ids.map((id, index) => {
         const x = columns > 1 ? ((index % columns) / (columns - 1)) * 100 : 0;
         const y =
@@ -130,28 +130,20 @@ export const readChapter = (slug: string) =>
           ? renderBestiaryChapter(undefined, { sheets: "embed" })
           : slug === "cyberware"
             ? renderCyberwareChapter()
-            : slug === "metahumains"
-              ? renderMetatypesChapter()
-              : slug === "vehicules"
-                ? renderVehiclesChapter()
-                : slug === "hacking"
-                  ? renderHackingChapter().replace(
-                      "<!-- equipment-catalog:hacking-material -->",
-                      renderEquipmentChapter(
-                        equipmentCatalog,
-                        "hacking",
-                      ).trimEnd(),
-                    )
-                  : readFileSync(
-                      join(rulebookDir, `${slug}.md`),
-                      "utf8",
-                    ).replace(
-                      "<!-- equipment-catalog:hacking-material -->",
-                      renderEquipmentChapter(
-                        equipmentCatalog,
-                        "hacking",
-                      ).trimEnd(),
-                    );
+            : slug === "vehicules"
+              ? renderVehiclesChapter()
+              : slug === "hacking"
+                ? renderHackingChapter().replace(
+                    "<!-- equipment-catalog:hacking-material -->",
+                    renderEquipmentChapter(
+                      equipmentCatalog,
+                      "hacking",
+                    ).trimEnd(),
+                  )
+                : readFileSync(join(rulebookDir, `${slug}.md`), "utf8").replace(
+                    "<!-- metatypes-catalog:creation -->",
+                    renderMetatypesSection(),
+                  );
 
 /**
  * Convertit les chapitres Markdown en HTML.
@@ -261,11 +253,13 @@ export function buildRulebook(read = readChapter): {
         const id = slugify(title);
         if (level === "2") sections.push({ id, title });
         return `<h${level} id="${id}">${inner}</h${level}>`;
-      });
+      })
+      .replace(
+        /src="images\/([^"?]+)"/g,
+        (_, file: string) => `src="images/${file}?v=${imageVersion(file)}"`,
+      );
     const coverFile = `${slug}.webp`;
-    const version = Bun.hash(
-      readFileSync(join(rulebookDir, "images", coverFile)),
-    ).toString(16);
+    const version = imageVersion(coverFile);
     return {
       slug,
       coverUrl: `/regles/images/${coverFile}?v=${version}`,

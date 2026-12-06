@@ -89,7 +89,9 @@ describe("bestiary catalog V2", () => {
       .replace("Métal 4 · Pare-feu 1", "Métal 4")
       .replace(" ; +2 dégâts par point d’Exposition", "")
       // Engineering a disparu : ses rangs sont devenus des rangs de Hacking.
-      .replaceAll("Engineering ", "Hacking ");
+      .replaceAll("Engineering ", "Hacking ")
+      // Le chapitre Métahumains a rejoint la création de personnage.
+      .replace("](metahumains)", "](creation#metatype)");
     expect(normalized(renderBestiaryChapter())).toBe(normalized(expected));
   });
 

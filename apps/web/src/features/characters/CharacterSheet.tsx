@@ -336,7 +336,7 @@ export function CharacterSheet(props: { onClose?: () => void }) {
             <span>Fiche de personnage</span>
           </div>
           <div class="sheet-identity">
-            {["Nom / Alias", "Métatype", "Joueur", "XP", "Argent"].map(
+            {["Nom / Alias", "Métatype", "Joueur", "XP", "Nyuan (¥)"].map(
               (label) => (
                 <div class="field">
                   <small>{label}</small>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { metatypesCatalog } from "../../../../content/catalogs/metatypes";
-import { renderMetatypesChapter } from "../../../../content/catalogs/metatypes-editorial";
+import { renderMetatypesSection } from "../../../../content/catalogs/metatypes-editorial";
 import { metatypesCatalogCodec, type MetatypeDefinition } from "./metatypes";
 
 const ids = ["human", "elf", "dwarf", "ork", "troll"];
@@ -34,7 +34,7 @@ describe("catalogue de métatypes V1", () => {
       expect(get(id)).toMatchObject({
         id,
         revision: 1,
-        source: { chapter: "metahumains" },
+        source: { chapter: "creation" },
         requirements: [],
         state: [],
         references: [
@@ -112,7 +112,7 @@ describe("catalogue de métatypes V1", () => {
         4 + grit.amount.value,
       ),
     ).toBe(3);
-    expect(renderMetatypesChapter()).toContain(
+    expect(renderMetatypesSection()).toContain(
       "un elfe qui veut Grit 3 achète Grit 4",
     );
   });
@@ -226,7 +226,7 @@ describe("catalogue de métatypes V1", () => {
     const restored = metatypesCatalogCodec.decode(bytes);
     expect(plain(restored)).toEqual(plain(metatypesCatalog));
     expect(metatypesCatalogCodec.encode(restored)).toEqual(bytes);
-    expect(renderMetatypesChapter(restored)).toBe(renderMetatypesChapter());
+    expect(renderMetatypesSection(restored)).toBe(renderMetatypesSection());
   });
 
   test("les copies restent indépendantes de la source et leurs changements sont rendus", () => {
@@ -243,24 +243,25 @@ describe("catalogue de métatypes V1", () => {
     first.definitions.elf!.attributePurchase.displayedRankMinimum = 2;
     first.definitions.elf!.references[0]!.revision = 2;
     expect(plain(second)).toEqual(plain(metatypesCatalog));
-    expect(renderMetatypesChapter(first)).toContain(
+    expect(renderMetatypesSection(first)).toContain(
       "l’action Souffler rend aussi 2 PV",
     );
-    expect(renderMetatypesChapter(first)).toContain("| Ork | 11 |");
-    expect(renderMetatypesChapter(first)).toContain("sans descendre sous 2");
+    expect(renderMetatypesSection(first)).toContain("| Ork | 11 |");
+    expect(renderMetatypesSection(first)).toContain("sans descendre sous 2");
     expect(
       metatypesCatalogCodec.decode(metatypesCatalogCodec.encode(first))
         .definitions.ork!.creationCost,
     ).toBe(11);
   });
 
-  test("le chapitre entier est restitué, à l’alignement des tableaux près", async () => {
+  test("la section de création restitue le tableau, les règles et les fiches de l’ancien chapitre", async () => {
     const historical = await Bun.file(
       new URL("./fixtures/metatypes-v0.md", import.meta.url),
     ).text();
-    expect(normalizeMarkdown(renderMetatypesChapter())).toBe(
-      normalizeMarkdown(historical),
-    );
+    const section = normalizeMarkdown(renderMetatypesSection());
+    for (const line of normalizeMarkdown(historical).split("\n"))
+      if (/^(\||- |!\[)/.test(line))
+        expect(section).toContain(line.replace("(creation#couts)", "(#couts)"));
   });
 
   test("le témoin binaire V1 se décode avec ses propres données", async () => {

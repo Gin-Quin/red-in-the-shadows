@@ -156,19 +156,19 @@ Une poursuite se joue hors de la carte tactique. L’écart entre les deux véhi
 
 ## Motos
 
-| Identifiant   | Tier | Nom           | Taille | Vitesse | Maniabilité | Armure | PV  | Passagers | Prix   | Particularités |
-| ------------- | ---- | ------------- | ------ | ------- | ----------- | ------ | --- | --------- | ------ | -------------- |
-| `street-bike` | 1    | Moto de rue   | 1 × 1  | 12      | +1          | 0      | 12  | 1         | 3 000  | Découvert      |
-| `racing-bike` | 2    | Moto sportive | 1 × 1  | 16      | +2          | 0      | 12  | 1         | 12 000 | Découvert      |
+| Identifiant   | Tier | Nom           | Taille | Vitesse | Maniabilité | Armure | PV  | Passagers | Prix     | Particularités |
+| ------------- | ---- | ------------- | ------ | ------- | ----------- | ------ | --- | --------- | -------- | -------------- |
+| `street-bike` | 1    | Moto de rue   | 1 × 1  | 12      | +1          | 0      | 12  | 1         | 3 000 ¥  | Découvert      |
+| `racing-bike` | 2    | Moto sportive | 1 × 1  | 16      | +2          | 0      | 12  | 1         | 12 000 ¥ | Découvert      |
 
 ## Voitures
 
-| Identifiant    | Tier | Nom               | Taille | Vitesse | Maniabilité | Armure | PV  | Passagers | Prix   | Particularités |
-| -------------- | ---- | ----------------- | ------ | ------- | ----------- | ------ | --- | --------- | ------ | -------------- |
-| `sedan`        | 1    | Berline           | 1 × 2  | 10      | 0           | 1      | 24  | 4         | 5 000  | Aucune         |
-| `sports-car`   | 2    | Voiture de sport  | 1 × 2  | 14      | +1          | 1      | 20  | 1         | 30 000 | Aucune         |
-| `van`          | 1    | Fourgon           | 1 × 3  | 8       | −1          | 1      | 30  | 7         | 8 000  | Aucune         |
-| `armored-limo` | 3    | Limousine blindée | 1 × 3  | 9       | −1          | 3      | 36  | 5         | 60 000 | Blindé         |
+| Identifiant    | Tier | Nom               | Taille | Vitesse | Maniabilité | Armure | PV  | Passagers | Prix     | Particularités |
+| -------------- | ---- | ----------------- | ------ | ------- | ----------- | ------ | --- | --------- | -------- | -------------- |
+| `sedan`        | 1    | Berline           | 1 × 2  | 10      | 0           | 1      | 24  | 4         | 5 000 ¥  | Aucune         |
+| `sports-car`   | 2    | Voiture de sport  | 1 × 2  | 14      | +1          | 1      | 20  | 1         | 30 000 ¥ | Aucune         |
+| `van`          | 1    | Fourgon           | 1 × 3  | 8       | −1          | 1      | 30  | 7         | 8 000 ¥  | Aucune         |
+| `armored-limo` | 3    | Limousine blindée | 1 × 3  | 9       | −1          | 3      | 36  | 5         | 60 000 ¥ | Blindé         |
 
 ## Véhicules de combat
 
@@ -180,8 +180,8 @@ Une poursuite se joue hors de la carte tactique. L’écart entre les deux véhi
 
 ## Hélicoptères et avions
 
-| Identifiant        | Tier | Nom                   | Taille | Vitesse | Maniabilité | Armure | PV  | Passagers | Prix   | Particularités                                              |
-| ------------------ | ---- | --------------------- | ------ | ------- | ----------- | ------ | --- | --------- | ------ | ----------------------------------------------------------- |
-| `light-helicopter` | 2    | Hélicoptère léger     | 2 × 4  | 14      | 0           | 1      | 24  | 3         | 80 000 | Vol stationnaire                                            |
-| `gunship`          | 3    | Hélicoptère de combat | 2 × 5  | 16      | +1          | 4      | 45  | 1         | —      | Blindé ; Vol stationnaire ; Arme montée : canon automatique |
-| `private-jet`      | 3    | Jet privé             | 4 × 8  | 30      | −1          | 1      | 36  | 8         | —      | Piste 15                                                    |
+| Identifiant        | Tier | Nom                   | Taille | Vitesse | Maniabilité | Armure | PV  | Passagers | Prix     | Particularités                                              |
+| ------------------ | ---- | --------------------- | ------ | ------- | ----------- | ------ | --- | --------- | -------- | ----------------------------------------------------------- |
+| `light-helicopter` | 2    | Hélicoptère léger     | 2 × 4  | 14      | 0           | 1      | 24  | 3         | 80 000 ¥ | Vol stationnaire                                            |
+| `gunship`          | 3    | Hélicoptère de combat | 2 × 5  | 16      | +1          | 4      | 45  | 1         | —        | Blindé ; Vol stationnaire ; Arme montée : canon automatique |
+| `private-jet`      | 3    | Jet privé             | 4 × 8  | 30      | −1          | 1      | 36  | 8         | —        | Piste 15                                                    |
