@@ -45,6 +45,8 @@ export function indexKeywords(entries: Explanation[]) {
   return {
     find,
     bySource,
+    findInChapter: (label: string, chapter: string) =>
+      contextual.get(normalize(label))?.get(chapter)?.entry,
     *matches(text: string, chapter?: string) {
       for (const match of text.matchAll(pattern)) {
         const entry = find(match[0], chapter);

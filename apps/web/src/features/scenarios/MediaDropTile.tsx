@@ -1,6 +1,7 @@
 import { $ } from "@gin-quin/voby";
 import { confirmAction } from "../../components/confirm";
-import { uploadMedia, type Media } from "./MediaCatalog";
+import { LineIcon } from "../../components/LineIcon";
+import { uploadMedia, type Media, type OpenMediaPicker } from "./MediaCatalog";
 import {
   acceptedTypes,
   catalogDragType,
@@ -12,9 +13,9 @@ interface TileProps {
   slot: MediaSlot;
   scenarioId: string;
   media: Media[];
+  openPicker: OpenMediaPicker;
   onAdd: (item: Media) => void;
   preview?: () => string | undefined;
-  /** Média déjà posé : un clic propose de le retirer au lieu d’en choisir un. */
   current?: () => string | undefined;
   onRemove?: () => void;
 }
@@ -26,18 +27,18 @@ const tileText = {
     detail: "",
   },
   banner: {
-    title: "Bannière du scénario",
+    title: "Bannière",
     action: "Bannière du scénario, choisir une image très large",
-    detail: "Image très large, montrée aussi dans la liste de tes scénarios",
+    detail: "Image très large",
   },
   music: {
     title: "Ajouter des musiques",
-    action: "Ajouter des musiques depuis des fichiers",
+    action: "Ajouter des musiques",
     detail: "Pistes audio",
   },
   plans: {
     title: "Ajouter des plans",
-    action: "Ajouter des plans depuis des fichiers",
+    action: "Ajouter des plans",
     detail: "Images et vidéos",
   },
 } satisfies Record<MediaSlot, Record<"title" | "action" | "detail", string>>;
@@ -46,6 +47,7 @@ export function MediaDropTile({
   slot,
   scenarioId,
   media,
+  openPicker,
   onAdd,
   preview,
   current,
@@ -65,7 +67,6 @@ export function MediaDropTile({
   const hover = $<"ready" | "invalid">();
   const feedback = $("");
   const busy = $(false);
-  let input: HTMLInputElement;
   let queue = Promise.resolve();
 
   function addCatalogItem(id: string) {
@@ -121,9 +122,9 @@ export function MediaDropTile({
     else feedback("Choisis un média compatible dans ce scénario.");
   }
 
-  async function click() {
+  async function remove() {
     const name = currentName();
-    if (!name) return input.click();
+    if (!name) return;
     if (
       await confirmAction(
         `Retirer « ${name} » ${slot === "banner" ? "du scénario" : "de la scène"} ? Le média reste dans les médias du scénario.`,
@@ -152,11 +153,19 @@ export function MediaDropTile({
         <button
           type="button"
           class="media-tile-upload"
-          aria-label={() => {
-            const name = currentName();
-            return name ? `${text.title} : ${name}, retirer` : text.action;
-          }}
-          onClick={click}
+          aria-label={() =>
+            currentName()
+              ? `${text.title} · ${currentName()}, remplacer`
+              : text.action
+          }
+          title={text.action}
+          onClick={() =>
+            openPicker({
+              slot,
+              label: text.title,
+              choose: (item) => addCatalogItem(item.id),
+            })
+          }
         >
           {() => {
             const src = preview?.();
@@ -187,13 +196,11 @@ export function MediaDropTile({
                 </>
               )}
             </svg>
-            <span class="media-tile-plus">+</span>
           </span>
           <span class="media-tile-caption">
             <strong>{text.title}</strong>
             <span>
               {() => {
-                if (hover() === "ready") return "Déposer ici";
                 if (hover() === "invalid") return "Dépôt incompatible";
                 if (busy()) return "Importation en cours…";
                 return currentName() ? "" : text.detail;
@@ -201,19 +208,21 @@ export function MediaDropTile({
             </span>
           </span>
         </button>
+        {() =>
+          currentName() &&
+          onRemove && (
+            <button
+              type="button"
+              class="icon-button danger media-remove"
+              aria-label={`Retirer la ${slot === "banner" ? "bannière" : "couverture"}`}
+              title="Retirer l’image"
+              onClick={remove}
+            >
+              <LineIcon name="cross" />
+            </button>
+          )
+        }
       </div>
-      <input
-        hidden
-        ref={(element) => (input = element)}
-        type="file"
-        accept={types.join(",")}
-        multiple={!single}
-        onChange={(event) => {
-          const files = Array.from(event.currentTarget.files ?? []);
-          event.currentTarget.value = "";
-          addFiles(files);
-        }}
-      />
       <span class="drop-feedback" role="status">
         {feedback}
       </span>

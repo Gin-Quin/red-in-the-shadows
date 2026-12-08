@@ -18,7 +18,9 @@
 - [ ] Créer une campagne et son affiliation MJ côté serveur.
 - [x] Créer et éditer les scénarios depuis l’application : scènes typées, titre et notes du MJ.
 - [x] Éditer une scène cinématique : plans (images avec caméra, vidéos) et musique de fond, envoyés dans R2.
-- [ ] Éditer le contenu des scènes de combat (carte tactique) et de carte (image et points d’intérêt).
+- [x] Éditer les niveaux d’une scène de combat (grille, hauteurs, éléments) et en faire le rendu (OpenAI).
+- [x] Placer départs des joueurs et créatures sur la carte de combat.
+- [ ] Éditer le contenu des scènes de carte (image et points d’intérêt).
 - [ ] Mettre en place R2, le catalogue D1 et les permissions des assets.
 - [ ] Créer/importer les assets depuis l’application, les rattacher à une campagne ou un scénario et les référencer dans Pulsify.
 - [ ] Inviter les amis et attribuer les rôles ; créer les grants Pulsify.
@@ -31,8 +33,10 @@ Critère : un MJ et deux comptes joueurs rejoignent la même campagne ; le MJ ch
 
 ## 2 — Scènes tactiques
 
-- [ ] Afficher une carte composée de tiles et plusieurs tokens.
-- [ ] Donner au MJ placement, déplacement et édition des entités.
+- [x] Afficher une carte composée de tiles et plusieurs tokens.
+- [x] Donner au MJ placement, déplacement et édition des entités (aperçu local).
+- [x] Moteur de combat : initiative, actions et réaction, déplacement, attaques, éclairs, états, soins, invocations.
+- [ ] Automatiser les techniques restantes, réactions de technique, parade, sets d’armes, Lourd, rafales, zones en ligne, ligne de vue et couvert.
 - [ ] Autoriser une interaction de joueur sur son token selon les règles définies.
 - [ ] Formaliser caméra partagée, sélection, visibilité et éventuel brouillard.
 

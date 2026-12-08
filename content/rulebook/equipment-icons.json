@@ -20,6 +20,41 @@
     ]
   },
   {
+    "file": "equipment-sidearms.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "light-pistol",
+      "compact-smg",
+      "scrap-smg",
+      "dart-pistol",
+      "heavy-pistol",
+      "smg",
+      "burst-pistol",
+      "suppressed-smg",
+      "tactical-smg",
+      "smart-smg"
+    ]
+  },
+  {
+    "file": "equipment-longarms.webp",
+    "columns": 4,
+    "rows": 3,
+    "ids": [
+      "hand-crossbow",
+      "tactical-xbow",
+      "rail-crossbow",
+      "surplus-carbine",
+      "assault-rifle",
+      "battle-rifle",
+      "military-rifle",
+      "light-machine-gun",
+      "hunting-rifle",
+      "marksman-rifle",
+      "sniper-rifle"
+    ]
+  },
+  {
     "file": "equipment-armor-shields.webp",
     "columns": 4,
     "rows": 4,

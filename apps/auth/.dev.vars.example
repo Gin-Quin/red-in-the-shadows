@@ -4,3 +4,5 @@ BETTER_AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
 PULSIFY_TOKEN_SECRET=replace-with-your-pulsify-project-signing-secret
 # URL du projet, et non l’URL du site vitrine.
 PULSIFY_CLOUD_URL=https://api.pulsify.cloud/your-project
+# Rendu des cartes de combat : clé de l’API OpenAI (images).
+OPENAI_API_KEY=

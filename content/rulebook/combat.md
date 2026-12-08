@@ -117,6 +117,7 @@ Les dés d’effets se lancent **à part** des dés d’attaque.
 
 - Un dé d’effet donne **1 éclair** (⚡) sur 4 ou 5, et **2 éclairs** sur un 6.
 - Les éclairs permettent de déclencher les effets de l’attaque. Chaque symbole ⚡ indique un éclair à dépenser. « ⚡ +1 dégât » en coûte un et « ⚡⚡ Sonné » en coûte deux.
+- Les éclairs sont dépensés automatiquement, en commençant par l’effet applicable le plus coûteux que le jet peut payer. À coût égal, on suit l’ordre des effets sur la fiche. On continue avec les éclairs restants tant qu’un effet peut être payé.
 - Une attaque **ratée** (0 réussite) perd ses éclairs.
 - Avec au moins 1 réussite, les éclairs s’appliquent, même si l’armure ramène les dégâts à 0.
 - Un même effet peut être payé **plusieurs fois** : 3 éclairs sur « ⚡ +1 dégât » donnent +3 dégâts ; 2 éclairs sur « ⚡ Perforant 1 » donnent Perforant 2.

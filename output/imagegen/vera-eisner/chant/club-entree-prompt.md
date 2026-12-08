@@ -1,0 +1,21 @@
+# Club entrance — image generation prompts
+
+Mode: built-in image_gen.
+
+## Initial prompt
+
+Use case: compositing
+Asset type: cinematic cyberpunk jazz club illustration.
+Input images: Image 1 is the reference for the same club's decor, cocktail bar, corporate clientele, porcelain-headed robot waiters and band; Image 2 is the reference for the cybernetic pianist's identity and the precise rendering quality, painted volumes, fine ink lines, palette and lighting. Preserve these designs while constructing a genuinely new viewpoint; do not copy either framing.
+Primary request: View from the entrance at the top of a few marble steps, looking down slightly as the whole room spreads out below. The long cocktail bar runs along the LEFT wall, tables fill the floor, and the small stage glows at the far end. Establish convincing spatial depth from the entrance to the distant stage. This is the same fancy club from image 1.
+Scene: curved walls with red neon trim, tall windows streaked with rain and distant turquoise neon, small round tables with red lamps, deep red velvet armchairs, polished dark floors. Long polished black marble cocktail bar on the left with backlit crystal bottles glowing amber and turquoise, bartender in a white jacket.
+Subjects: about fifteen to twenty corporate executives in sharp dark suits, men and women of varied ages and ethnicities, discreet glowing lapel pins, cocktails in hand, spread naturally among the bar and tables. A few slender humanoid robot waiters with smooth porcelain-white faceless heads and black waistcoats carry silver trays.
+Distant stage: the band is warming up before the show, all small and far away: the same cybernetic pianist from image 2 with bald implanted scalp and skeletal mechanical hands, seated at a black grand piano; an upright bass player; a drummer. At center stage ONLY an empty chrome microphone stand in a dim red spotlight. The singer has not come on stage yet. Nobody stands at the microphone. Do not retain the singer from image 1.
+Style/medium: dark cyberpunk illustration matching the references, fine ink outlines and cross-hatching, richly painted volumes and precise material rendering, natural face proportions, deep black and burgundy shadows, red key light with turquoise accents. Match image 2's craftsmanship throughout the new wide scene.
+Composition/framing: wide landscape 16:9. Elevated entrance viewpoint from the top of a few marble steps visible at the bottom foreground. Keep important content in the central horizontal band so top and bottom can be cropped. Bar on left, full room below, distant stage at back. Entirely new composition.
+Constraints: no text, no letters, no logos, no watermark, no frame. No singer, nobody at the microphone. Preserve the referenced club design, robot design, pianist identity and visual style.
+
+## Final refinement
+
+Use case: precise-object-edit. Edit this illustration with one targeted change: reduce the human corporate clientele to approximately eighteen executives total across the entire club. Keep a natural mixture of men and women, ages and ethnicities, sharp dark suits and discreet luminous lapel pins, cocktails, some seated and some standing. Remove excess patrons especially from the densely crowded distant tables and rear wall, leaving convincing empty velvet armchairs and tables between small groups. Keep the bartender and all three band members in addition to those eighteen patrons. Keep the three porcelain-white faceless robot waiters.
+Preserve the rest of the image exactly in spirit and composition: elevated entrance viewpoint over marble steps, black marble cocktail bar on the LEFT, crystal amber and turquoise bottles, white-jacket bartender, red table lamps, burgundy velvet, rainy turquoise windows, curved red neon trim, distant stage with cybernetic bald pianist with mechanical hands at grand piano, bass player and drummer. Empty chrome microphone stand center stage under a dim red spotlight, nobody standing at it, no singer. Same fine ink outlines, cross-hatching and painted volumes, same detailed natural faces and red/black/burgundy/turquoise palette. Wide 16:9 image, no text, letters, logos, watermark or frame. Keep important subjects in central horizontal band for cropping.

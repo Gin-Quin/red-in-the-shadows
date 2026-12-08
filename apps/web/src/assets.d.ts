@@ -14,3 +14,16 @@ declare module "*.png" {
 declare module "*.css";
 // Certains paquets Fontsource exportent leurs CSS sans extension (`./*` → `./*.css`).
 declare module "@fontsource/*";
+declare module "*.mp3" {
+  const url: string;
+  export default url;
+}
+
+declare module "*.ogg" {
+  const url: string;
+  export default url;
+}
+declare module "*.txt" {
+  const text: string;
+  export default text;
+}

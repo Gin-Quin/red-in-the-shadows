@@ -22,6 +22,13 @@
     "BETTER_AUTH_URL": "http://localhost:3000",
     "PULSIFY_CLOUD_URL": "",
   },
-  "secrets": { "required": ["BETTER_AUTH_SECRET", "PULSIFY_TOKEN_SECRET"] },
+  // OPENAI_API_KEY : rendu des cartes de combat (images OpenAI).
+  "secrets": {
+    "required": [
+      "BETTER_AUTH_SECRET",
+      "PULSIFY_TOKEN_SECRET",
+      "OPENAI_API_KEY",
+    ],
+  },
   "observability": { "enabled": true, "traces": { "enabled": true } },
 }

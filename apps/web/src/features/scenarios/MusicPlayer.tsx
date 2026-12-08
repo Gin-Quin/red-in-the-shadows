@@ -1,80 +1,130 @@
-import { $, useCleanup } from "@gin-quin/voby";
+import { $, useCleanup, useEffect } from "@gin-quin/voby";
+import { ambienceLoop } from "./ambience-loop";
 
-/** Lit les pistes à la suite, en boucle. */
+let stopAudition: (() => void) | undefined;
+
+export function stopSceneAudition() {
+  stopAudition?.();
+  stopAudition = undefined;
+}
+
+/**
+ * Lit les pistes à la suite ; `repeat` : reprend à la première après la
+ * dernière, sinon s’arrête. `autoplay` : démarre seul, par défaut dans l’aperçu.
+ */
 export function MusicPlayer({
   tracks,
-  onPlayer,
+  blocked,
+  ambience = false,
+  autoplay = !!blocked,
+  repeat = true,
 }: {
   tracks: string[];
-  onPlayer?: (player: HTMLAudioElement | undefined) => void;
+  blocked?: () => boolean;
+  ambience?: boolean;
+  autoplay?: boolean;
+  repeat?: boolean;
 }) {
-  let audio: HTMLAudioElement;
+  const loop = ambience ? ambienceLoop(tracks[0]!) : undefined;
+  const audio = ambience ? undefined : new Audio();
+  const wanted = $(autoplay);
+  const stop = () => wanted(false);
   let track = 0;
   const playing = $(false);
-  const volume = $(1);
+  const volume = $(ambience ? 0.45 : 1);
+  let previousVolume = 1;
   const progress = $(0);
   const error = $("");
   const playLabel = () =>
-    playing() ? "Mettre la musique en pause" : "Lire la musique";
+    playing()
+      ? ambience
+        ? "Mettre l’ambiance en pause"
+        : "Mettre la musique en pause"
+      : ambience
+        ? "Écouter l’ambiance"
+        : "Lire la musique";
   const muteLabel = () => (volume() > 0 ? "Couper le son" : "Rétablir le son");
 
-  function updateProgress() {
-    progress(
-      Number.isFinite(audio.duration) && audio.duration > 0
-        ? audio.currentTime / audio.duration
-        : 0,
-    );
+  if (audio) {
+    audio.loop = repeat && tracks.length === 1;
+    audio.preload = "metadata";
+    audio.src = tracks[0]!;
+    audio.ontimeupdate = audio.ondurationchange = () => {
+      progress(
+        Number.isFinite(audio.duration) && audio.duration > 0
+          ? audio.currentTime / audio.duration
+          : 0,
+      );
+    };
   }
-
-  async function togglePlayback() {
-    if (!audio.paused) return audio.pause();
+  function togglePlayback() {
     error("");
-    try {
-      await audio.play();
-    } catch (cause) {
-      if (!(cause instanceof DOMException && cause.name === "AbortError"))
-        error("Lecture impossible.");
-    }
+    wanted(!wanted());
   }
-
+  useEffect(() => {
+    const value = volume();
+    if (audio) audio.volume = value;
+    loop?.setVolume(value);
+  });
+  useEffect(() => {
+    if (!wanted() || blocked?.()) return;
+    if (!blocked) {
+      stopSceneAudition();
+      stopAudition = stop;
+    }
+    const attempt = new AbortController();
+    let timer: ReturnType<typeof setInterval> | undefined;
+    async function play() {
+      try {
+        if (loop) await loop.play(attempt.signal);
+        else await audio!.play();
+        if (attempt.signal.aborted) return;
+        playing(true);
+        if (loop) timer = setInterval(() => progress(loop.progress()), 100);
+      } catch {
+        if (attempt.signal.aborted) return;
+        wanted(false);
+        error("Lecture impossible.");
+      }
+    }
+    if (audio)
+      audio.onended = () => {
+        track = (track + 1) % tracks.length;
+        audio.src = tracks[track]!;
+        if (track === 0 && !repeat) wanted(false);
+        else void play();
+      };
+    void play();
+    return () => {
+      attempt.abort();
+      if (stopAudition === stop) stopAudition = undefined;
+      clearInterval(timer);
+      loop?.pause();
+      if (audio) {
+        audio.onended = null;
+        audio.pause();
+      }
+      playing(false);
+    };
+  });
   useCleanup(() => {
-    audio?.pause();
-    onPlayer?.(undefined);
+    loop?.dispose();
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
   });
 
   return (
     <div class="music-player">
-      <audio
-        class="music"
-        loop={tracks.length === 1}
-        preload="metadata"
-        src={tracks[0]}
-        ref={(element) => {
-          audio = element;
-          onPlayer?.(element);
-        }}
-        onPlay={() => {
-          playing(true);
-          // Une seule musique à la fois dans la page.
-          for (const other of document.querySelectorAll("audio"))
-            if (other !== audio) other.pause();
-        }}
-        onPause={() => playing(false)}
-        onEnded={() => {
-          track = (track + 1) % tracks.length;
-          audio.src = tracks[track]!;
-          audio.play().catch(() => playing(false));
-        }}
-        onDurationChange={updateProgress}
-        onTimeUpdate={updateProgress}
-        onVolumeChange={() => volume(audio.muted ? 0 : audio.volume)}
-      />
       <div class="music-controls">
         <button
           class="music-play"
           type="button"
           aria-label={playLabel}
           title={playLabel}
+          disabled={blocked}
           onClick={togglePlayback}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -93,9 +143,10 @@ export function MusicPlayer({
           aria-label={muteLabel}
           title={muteLabel}
           onClick={() => {
-            const audible = !audio.muted && audio.volume > 0;
-            if (!audio.volume) audio.volume = 1;
-            audio.muted = audible;
+            if (volume() > 0) {
+              previousVolume = volume();
+              volume(0);
+            } else volume(previousVolume);
           }}
         >
           <svg
@@ -123,18 +174,38 @@ export function MusicPlayer({
           max="1"
           step="0.01"
           value={volume}
-          aria-label="Volume de la musique"
+          aria-label={
+            ambience ? "Volume de l’ambiance" : "Volume de la musique"
+          }
           onInput={(event) => {
-            audio.volume = event.currentTarget.valueAsNumber;
-            audio.muted = false;
+            volume(event.currentTarget.valueAsNumber);
           }}
         />
       </div>
-      <progress
-        aria-label="Progression de la musique"
-        max={1}
-        value={progress}
-      />
+      {audio ? (
+        <input
+          class="music-seek"
+          type="range"
+          min="0"
+          max="1"
+          step="any"
+          value={progress}
+          style={{ "--progress": () => `${progress() * 100}%` }}
+          aria-label="Position dans la musique"
+          onInput={(event) => {
+            if (Number.isFinite(audio.duration))
+              audio.currentTime =
+                event.currentTarget.valueAsNumber * audio.duration;
+          }}
+        />
+      ) : (
+        // ponytail: l’ambiance boucle sans couture, sa position n’a pas à se régler.
+        <progress
+          aria-label="Progression de l’ambiance"
+          max={1}
+          value={progress}
+        />
+      )}
       <span class="music-error" role="status">
         {error}
       </span>

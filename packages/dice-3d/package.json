@@ -1,0 +1,18 @@
+{
+  "name": "@red/dice-3d",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./rules": "./src/rules.ts",
+    "./art": "./src/art.ts",
+    "./tray": "./src/tray.ts",
+    "./simulation": "./src/simulation.ts"
+  },
+  "dependencies": {
+    "cannon-es": "0.20.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
+  }
+}

@@ -10,6 +10,7 @@
   "scripts": {
     "setup": "bun scripts/setup.ts",
     "dev": "bun scripts/dev.ts",
+    "dice:lab": "bun apps/dice-lab/server.ts",
     "dev:web": "bun --hot apps/web/src/server.ts",
     "dev:auth": "bun x --no-install wrangler dev --config apps/auth/wrangler.jsonc",
     "build": "bun scripts/build.ts",

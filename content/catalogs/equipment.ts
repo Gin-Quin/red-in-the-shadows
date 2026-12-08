@@ -2276,6 +2276,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 0,
+      },
       price: 400,
       keywords: [
         {
@@ -2400,6 +2407,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 1,
+      },
       price: 900,
       keywords: [
         {
@@ -2482,6 +2496,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 2,
+      },
       price: 600,
       keywords: [],
       type: "weapon",
@@ -2560,6 +2581,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 3,
+      },
       price: 800,
       keywords: [
         {
@@ -2681,6 +2709,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 4,
+      },
       price: 2500,
       keywords: [],
       type: "weapon",
@@ -2840,6 +2875,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 5,
+      },
       price: 3500,
       keywords: [],
       type: "weapon",
@@ -2964,6 +3006,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 6,
+      },
       price: 4500,
       keywords: [
         {
@@ -3092,6 +3141,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 7,
+      },
       price: 5000,
       keywords: [
         {
@@ -3220,6 +3276,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 3,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 8,
+      },
       price: 15000,
       keywords: [
         {
@@ -3352,6 +3415,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 3,
+      illustration: {
+        type: "atlas",
+        file: "equipment-sidearms.webp",
+        columns: 4,
+        rows: 3,
+        index: 9,
+      },
       price: 22000,
       keywords: [
         {
@@ -3522,6 +3592,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 0,
+      },
       price: 500,
       keywords: [
         {
@@ -3648,6 +3725,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 1,
+      },
       price: 2000,
       keywords: [
         {
@@ -3865,6 +3949,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 3,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 2,
+      },
       price: 15000,
       keywords: [
         {
@@ -4042,6 +4133,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 3,
+      },
       price: 1400,
       keywords: [],
       type: "weapon",
@@ -4120,6 +4218,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 4,
+      },
       price: 6000,
       keywords: [],
       type: "weapon",
@@ -4247,6 +4352,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 5,
+      },
       price: 7500,
       keywords: [],
       type: "weapon",
@@ -4372,6 +4484,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 3,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 6,
+      },
       price: 30000,
       keywords: [],
       type: "weapon",
@@ -4542,6 +4661,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 3,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 7,
+      },
       price: 35000,
       keywords: [
         {
@@ -4715,6 +4841,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 1,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 8,
+      },
       price: 1500,
       keywords: [],
       type: "weapon",
@@ -4835,6 +4968,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 2,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 9,
+      },
       price: 8000,
       keywords: [],
       type: "weapon",
@@ -4995,6 +5135,13 @@ export const equipmentCatalog: EquipmentCatalog = {
       state: [],
       unresolved: [],
       tier: 3,
+      illustration: {
+        type: "atlas",
+        file: "equipment-longarms.webp",
+        columns: 4,
+        rows: 3,
+        index: 10,
+      },
       price: 25000,
       keywords: [],
       type: "weapon",

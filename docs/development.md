@@ -25,6 +25,7 @@ Le HMR navigateur de Bun est actif avec `@gin-quin/voby` 0.59.0. `main.tsx` n’
 | `BETTER_AUTH_SECRET`   | `.dev.vars` / secret Cloudflare | Signature des sessions                              |
 | `PULSIFY_CLOUD_URL`    | Config Worker / `.dev.vars`     | URL du projet Pulsify                               |
 | `PULSIFY_TOKEN_SECRET` | `.dev.vars` / secret Cloudflare | Secret de signature correspondant au projet Pulsify |
+| `OPENAI_API_KEY`       | `.dev.vars` / secret Cloudflare | Rendu des cartes de combat (API d’images d’OpenAI)  |
 
 Aucun secret ne doit être injecté dans le bundle navigateur. `/api/config` expose uniquement l’URL publique du projet Pulsify. Aucun préfixe d’environnement client ne publie automatiquement les variables.
 

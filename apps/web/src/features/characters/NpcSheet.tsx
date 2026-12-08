@@ -1,3 +1,7 @@
+import { atlasCell } from "../../components/atlas";
+import { explain } from "../keywords/popovers";
+import { profileExpress } from "../keywords/express";
+import { Dice } from "../../components/Dice";
 import attributeIcons from "../../assets/sheet-attributes.webp";
 import slotIcons from "../../assets/sheet-slots.webp";
 import statIcons from "../../assets/sheet-stats.webp";
@@ -29,48 +33,19 @@ export type ResolveCard = (
   id: string,
 ) => { name: string; href: string } | undefined;
 
-// Les trois sortes de dés et leur couleur (voir npc-sheet.css).
-type DieKind = "base" | "effects" | "power";
-const DICE: Record<DieKind, [one: string, many: string]> = {
-  base: ["dé de base", "dés de base"],
-  effects: ["dé d’effets", "dés d’effets"],
-  power: ["dé de pouvoir", "dés de pouvoir"],
-};
-
-/** Petit cube en perspective, suivi du nombre de dés. */
-export function Dice({ kind, count }: { kind: DieKind; count: number }) {
-  const label = `${count} ${DICE[kind][count > 1 ? 1 : 0]}`;
-  return (
-    <span
-      class={`dice dice--${kind}`}
-      data-keyword={DICE[kind][1]}
-      aria-label={label}
-    >
-      <svg viewBox="0 0 16 18" aria-hidden="true">
-        <path class="die-top" d="M8 1 15 5 8 9 1 5Z" />
-        <path class="die-left" d="M1 5 8 9V17L1 13Z" />
-        <path class="die-right" d="M15 5 8 9V17L15 13Z" />
-        <ellipse class="die-pip" cx="8" cy="5" rx="1.7" ry="0.95" />
-      </svg>
-      {count}
-    </span>
-  );
-}
-
-// Icônes des statistiques : image et case (sheet-stats.webp a 5 cases,
-// sheet-slots.webp 16), et couleur.
+// Icônes des statistiques : planche et case (sheet-stats.webp a 5 cases,
+// sheet-slots.webp 16).
 const PROFILE: [
   id: keyof typeof stats & keyof Profile,
   sprite: "stat" | "slot",
   index: number,
-  tone?: "red" | "violet",
 ][] = [
-  ["health", "slot", 14, "red"],
+  ["health", "slot", 14],
   ["armor", "stat", 1],
   ["dodge", "stat", 0],
   ["movement", "stat", 2],
   ["initiative", "stat", 3],
-  ["fatigue", "slot", 15, "violet"],
+  ["fatigue", "slot", 15],
   ["metal", "slot", 2],
   ["firewall", "stat", 4],
 ];
@@ -140,13 +115,40 @@ function AttackRow(props: {
   const [, name = attack.name, id] =
     /^(.*) \(`([a-z0-9-]+)`\)$/.exec(attack.name) ?? [];
   const card = id ? resolve(id) : undefined;
-  const remote = npc.attackContexts.find(
-    (context) => context.id === attack.id,
-  )?.remotePool;
+  const context = npc.attackContexts.find((c) => c.id === attack.id);
+  const remote = context?.remotePool;
   const extra = attack.dice.type === "none" ? undefined : attack.dice;
   return (
     <tr>
-      <th scope="row">{card ? <a href={card.href}>{name}</a> : name}</th>
+      <th scope="row">
+        <span
+          ref={(el: HTMLElement) => {
+            const express = profileExpress(attack);
+            if (
+              attack.range.type === "hacking-link" &&
+              context?.linkDistance !== undefined
+            )
+              express.range = "Liaison " + context.linkDistance;
+            const linked =
+              card ?? resolve(context?.reference?.definitionId ?? attack.id);
+            if (linked)
+              express.related = {
+                name: "Fiche · " + linked.name,
+                source: linked.href,
+              };
+            if (remote !== undefined)
+              express.lines.push("À distance : " + remote + " dés de base");
+            explain(el, {
+              name,
+              paragraphs: [],
+              source: card?.href ?? "/regles/bestiaire",
+              express,
+            });
+          }}
+        >
+          {name}
+        </span>
+      </th>
       <td class="npc-dice">
         <Dice
           kind="base"
@@ -167,25 +169,10 @@ function AttackRow(props: {
   );
 }
 
-/** Case d’une planche d’illustrations, en fond CSS. */
-const atlasCell = (
-  atlas: { file: string; columns: number; rows: number },
-  index: number,
-) => {
-  const { file, columns, rows } = atlas;
-  const x = columns > 1 ? ((index % columns) / (columns - 1)) * 100 : 0;
-  const y = rows > 1 ? (Math.floor(index / columns) / (rows - 1)) * 100 : 0;
-  return {
-    backgroundImage: `url("/regles/images/${file}")`,
-    backgroundSize: `${columns * 100}% ${rows * 100}%`,
-    backgroundPosition: `${x}% ${y}%`,
-  };
-};
-
 // Icône d’une carte (équipement, implant, sort, technique, programme), par
 // identifiant. Les cartes encore sans illustration gardent l’emplacement vide
 // des cartes du livre.
-const cardIcons = new Map(
+export const cardIcons = new Map(
   [
     ...equipmentIcons,
     ...cyberwareIcons,
@@ -314,12 +301,15 @@ export function NpcSheet(props: {
 
         <ul class="npc-profile" aria-label="Profil">
           {PROFILE.filter(([id]) => shown(id, npc.profile)).map(
-            ([id, sprite, index, tone]) => {
+            ([id, sprite, index]) => {
               const value = npc.profile[id]!;
               const flight =
                 id === "movement" && npc.profile.movementMode === "flight";
               return (
                 <li
+                  data-resource={
+                    id === "health" || id === "fatigue" ? id : undefined
+                  }
                   data-keyword={rulebook ? undefined : stats[id]}
                   data-keyword-label={
                     rulebook
@@ -329,7 +319,6 @@ export function NpcSheet(props: {
                 >
                   <i
                     class={`npc-glyph npc-glyph--${sprite}`}
-                    data-tone={tone}
                     style={`--index: ${index}`}
                   />
                   <b>

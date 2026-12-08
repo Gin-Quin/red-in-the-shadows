@@ -1,8 +1,6 @@
 import { $, render, useCleanup, useEffect, useMemo } from "@gin-quin/voby";
-import {
-  bestiaryCatalogCodec,
-  type BestiaryCatalog,
-} from "../../../../../packages/game/src/catalogs/bestiary";
+import type { BestiaryCatalog } from "../../../../../packages/game/src/catalogs/bestiary";
+import { loadCatalog } from "../../lib/catalogs";
 import type { CardIndex, Chapter } from "../../rulebook";
 import { closeRulebook, hash, navigate, rulebookPath } from "../../lib/router";
 import { CharacterSheet } from "../characters/CharacterSheet";
@@ -30,16 +28,14 @@ const load = () =>
       .then((response): Promise<{ chapters: Chapter[]; cards: CardIndex }> =>
         response.json(),
       ),
-    fetch("/api/catalogs/bestiary")
-      .then(ok)
-      .then((response) => response.arrayBuffer()),
+    loadCatalog("bestiary"),
     // Les renvois sont prêts dès que le chapitre devient cliquable. En cas
     // d’échec, la lecture reste possible et le scope réessaie au montage.
     loadKeywordIndex().catch(() => undefined),
   ])
-    .then(([data, bytes]) => {
+    .then(([data, catalog]) => {
       cards = data.cards;
-      bestiary = bestiaryCatalogCodec.decode(new Uint8Array(bytes));
+      bestiary = catalog;
       book(data.chapters);
     })
     .catch(() => failed(true)));

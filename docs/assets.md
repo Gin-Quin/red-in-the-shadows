@@ -11,7 +11,9 @@ R2 est le stockage objet retenu pour ces fichiers. Le dépôt contient le code, 
 - `GET /api/scenarios/:id/assets` : catalogue du scénario.
 - `POST /api/scenarios/:id/assets` : corps = fichier brut, `Content-Type` dans une liste fermée (JPEG, PNG, WebP, GIF, AVIF, MP4, WebM, MP3, Ogg, WAV, AAC, FLAC), nom dans `X-File-Name` (encodé URI), 100 Mo au plus (limite d’une requête Worker Free/Pro). Le corps passe par un `FixedLengthStream` : un envoi interrompu ne crée pas d’objet.
 - `GET /api/scenarios/:id/assets/:assetId` : lecture avec `Range`, `nosniff` et `Content-Security-Policy: sandbox`, cache privé immuable.
+- `PATCH /api/scenarios/:id/assets/:assetId` : corps JSON `{ "folder": "Combat" }` ou `{ "folder": null }` ; range le média dans un dossier de la médiathèque (colonne `folder`, 100 caractères au plus). Un dossier n’existe qu’à travers ses médias : un dossier créé puis laissé vide disparaît au rechargement.
 - `DELETE /api/scenarios/:id/assets/:assetId` : supprime l’entrée du catalogue **et** l’objet R2. Refusé (409) tant qu’une scène enregistrée l’utilise : l’éditeur retire d’abord le média des scènes, enregistre, puis supprime.
+- `POST /api/scenarios/:id/render` : formulaire `image` (schéma PNG d’un niveau de combat), `prompt` et `name`. Le Worker vérifie le propriétaire avant tout appel, transmet le schéma à l’API d’images d’OpenAI (clé `OPENAI_API_KEY`, à sa taille exacte) et range l’image WebP obtenue comme un envoi. Aucun quota n’est appliqué.
 - Un média est immuable : le remplacer en crée un nouveau, la version est donc l’identifiant.
 - L’enregistrement d’un scénario est refusé si une scène ou la bannière utilise un média absent de son catalogue ou du mauvais type (image, vidéo, son). L’identifiant de la bannière est recopié dans la colonne `scenario.banner` pour la liste des scénarios.
 - Supprimer un scénario supprime son catalogue (cascade D1) et ses objets R2.

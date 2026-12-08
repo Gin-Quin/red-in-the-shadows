@@ -1,0 +1,50 @@
+:root {
+  --health-color: #ff4959;
+  --gold: #ffd074;
+  --fatigue-color: var(--gold);
+}
+[data-resource="health"],
+[data-keyword="PV"] {
+  --resource-color: var(--health-color);
+}
+[data-resource="fatigue"],
+[data-keyword="Fatigue"] {
+  --resource-color: var(--fatigue-color);
+}
+:where([data-resource]) {
+  color: var(--resource-color);
+}
+/* Points d’action et de réaction : une seule couleur chacun, partout. */
+:root {
+  --action-color: #34eff2;
+  --reaction-color: var(--gold);
+}
+.action-point,
+.reaction-point {
+  flex: none;
+  width: auto;
+  height: 1em;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px var(--point));
+}
+.action-point {
+  --point: var(--action-color);
+  aspect-ratio: 12 / 16;
+}
+.reaction-point {
+  --point: var(--reaction-color);
+  aspect-ratio: 1;
+}
+:is(.action-point, .reaction-point) path {
+  fill: var(--point);
+}
+:is(.action-point, .reaction-point)[data-spent] {
+  filter: none;
+  opacity: 0.4;
+}
+:is(.action-point, .reaction-point)[data-spent] path {
+  fill: none;
+  stroke: var(--point);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}

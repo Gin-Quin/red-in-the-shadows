@@ -1,20 +1,25 @@
-import { For, If } from "@gin-quin/voby";
+import { For } from "@gin-quin/voby";
+import { LineIcon } from "../../components/LineIcon";
 import type { Scene } from "../../../../../packages/game/src/scenario";
 import { confirmAction } from "../../components/confirm";
-import { mediaUrl, type Media } from "./MediaCatalog";
+import { mediaUrl, type Media, type OpenMediaPicker } from "./MediaCatalog";
 import { MediaDropTile } from "./MediaDropTile";
 import { MusicPlayer } from "./MusicPlayer";
+import { reorderable } from "./reorder";
+import { Toggle } from "./Toggle";
 
-/** Musiques de fond de la scène, jouées à la suite et en boucle. */
+/** Musiques de fond de la scène, jouées à la suite. */
 export function MusicPlaylist({
   scenarioId,
   scene,
   media,
+  openPicker,
   changed,
 }: {
   scenarioId: string;
   scene: Scene;
   media: Media[];
+  openPicker: OpenMediaPicker;
   changed: () => void;
 }) {
   const nameOf = (asset: string) =>
@@ -26,13 +31,7 @@ export function MusicPlaylist({
     scene.playlist.push(id);
     changed();
   }
-  function move(track: string, offset: number) {
-    const from = scene.playlist.indexOf(track);
-    const to = from + offset;
-    if (to < 0 || to >= scene.playlist.length) return;
-    scene.playlist.splice(to, 0, ...scene.playlist.splice(from, 1));
-    changed();
-  }
+  const order = reorderable(() => scene.playlist, changed);
   async function remove(track: string) {
     if (
       !(await confirmAction(
@@ -46,43 +45,41 @@ export function MusicPlaylist({
   }
 
   return (
-    <section class="playlist">
-      <h2>Musiques de fond</h2>
-      <If when={() => scene.playlist.length > 0}>
-        <p class="hint">
-          Jouées à la suite et en boucle pendant toute la scène ; une vidéo
-          sonore les coupe.
-        </p>
-      </If>
-      <ol class="tracks">
+    <section class="panel playlist">
+      <header class="editor-section-head">
+        <h2>
+          Musiques de fond <small>{() => scene.playlist.length}</small>
+        </h2>
+        <div class="playback">
+          <Toggle
+            label="Lecture auto"
+            title="La playlist démarre d’elle-même au lancement de la scène"
+            checked={() => scene.musicAutoplay}
+            set={(on) => {
+              scene.musicAutoplay = on;
+              changed();
+            }}
+          />
+          <Toggle
+            label="Boucle"
+            title="Après la dernière piste, la playlist reprend à la première"
+            checked={() => scene.musicLoop}
+            set={(on) => {
+              scene.musicLoop = on;
+              changed();
+            }}
+          />
+        </div>
+      </header>
+      <ol class="tracks" {...order.list}>
         <For values={() => scene.playlist}>
           {(track) => (
-            <li class="track">
+            <li class="track" {...order.row(track)}>
               <span class="track-name" title={() => nameOf(track)}>
                 {() => nameOf(track)}
               </span>
               <MusicPlayer tracks={[mediaUrl(scenarioId, track)]} />
               <div class="shot-tools">
-                <button
-                  class="icon-button"
-                  type="button"
-                  title="Monter"
-                  aria-label="Monter"
-                  disabled={() => scene.playlist[0] === track}
-                  onClick={() => move(track, -1)}
-                >
-                  ↑
-                </button>
-                <button
-                  class="icon-button"
-                  type="button"
-                  title="Descendre"
-                  aria-label="Descendre"
-                  disabled={() => scene.playlist.at(-1) === track}
-                  onClick={() => move(track, 1)}
-                >
-                  ↓
-                </button>
                 <button
                   class="icon-button danger"
                   type="button"
@@ -90,8 +87,9 @@ export function MusicPlaylist({
                   aria-label="Retirer de la playlist"
                   onClick={() => remove(track)}
                 >
-                  ✕
+                  <LineIcon name="cross" />
                 </button>
+                {order.handle(track, "la musique")}
               </div>
             </li>
           )}
@@ -100,6 +98,7 @@ export function MusicPlaylist({
       <MediaDropTile
         slot="music"
         scenarioId={scenarioId}
+        openPicker={openPicker}
         media={media}
         onAdd={add}
       />

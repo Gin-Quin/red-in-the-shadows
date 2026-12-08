@@ -32,7 +32,13 @@ export default {
           { error: "Authentification requise." },
           { status: 401, headers: noStore },
         );
-      return scenarioApi(request, env.AUTH_DB, env.ASSETS, session.user.id);
+      return scenarioApi(
+        request,
+        env.AUTH_DB,
+        env.ASSETS,
+        session.user.id,
+        env.OPENAI_API_KEY,
+      );
     }
     if (path === "/api/pulsify-token" && request.method === "GET") {
       const session = await auth.api.getSession({ headers: request.headers });

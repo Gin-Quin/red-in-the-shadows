@@ -23,6 +23,21 @@ export const acceptedTypes: Record<MediaSlot, string[]> = {
   ],
 };
 
+export function filterMedia<T extends { type: string; name: string }>(
+  media: readonly T[],
+  types: readonly string[],
+  family: string,
+  search: string,
+): T[] {
+  const query = search.trim().toLocaleLowerCase();
+  return media.filter(
+    (item) =>
+      types.includes(item.type) &&
+      (!family || item.type.startsWith(family + "/")) &&
+      item.name.toLocaleLowerCase().includes(query),
+  );
+}
+
 // Seuls les types sont lisibles pendant dragover ; la valeur (ID du média)
 // devient lisible au drop. Le type identifie donc le scénario et la cible.
 export const catalogDragType = (scenarioId: string, slot: MediaSlot) =>

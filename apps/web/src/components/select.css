@@ -9,9 +9,7 @@
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.85rem 0.5rem 1rem;
-  border: 1px solid var(--select-border, var(--red-dim));
-  border-radius: 0;
-  background: rgb(0 0 0 / 0.5);
+  --accent: var(--select-accent, var(--cyan));
   color: var(--select-text, var(--text));
   font: inherit;
   text-align: start;
@@ -35,7 +33,7 @@
   transform: translateY(25%) rotate(225deg);
 }
 .select-trigger:is(:hover, [aria-expanded="true"]):enabled {
-  border-color: var(--select-accent, var(--red));
+  border-color: var(--accent);
 }
 .select-trigger:disabled {
   color: var(--muted);

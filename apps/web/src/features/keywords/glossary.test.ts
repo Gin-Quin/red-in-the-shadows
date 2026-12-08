@@ -13,6 +13,25 @@ import { indexKeywords, rulebookSource } from "./terms";
 const entries = buildGlossary();
 const index = indexKeywords(entries);
 
+test("les infobulles de carte distinguent leurs caractéristiques du texte des effets", () => {
+  const katana = index.find("Katana")!;
+  expect(katana.facts).toEqual([
+    { label: "Tier", value: "2" },
+    { label: "Spécialisation", value: "Blades" },
+    { label: "Portée", value: "contact" },
+    { label: "Dés d’effets", value: "3" },
+    { label: "Coût", value: "3 000 ¥" },
+  ]);
+  expect(katana.paragraphs).toEqual(["⚡ +1 dégât ; ⚡ Saignement 1"]);
+  expect(index.find("Frappe précise")!.paragraphs).toEqual([
+    "L’attaque gagne Perforant 2",
+  ]);
+  expect(index.find("Manteau blindé")!.facts).toContainEqual({
+    label: "Armure",
+    value: "2",
+  });
+});
+
 test("les registres et les cartes renvoient à leur règle publiée", () => {
   for (const term of [
     ...Object.values(attributes),
@@ -139,4 +158,103 @@ test("les règles nommées dans les tableaux et les listes ont une explication c
   expect(index.find("implant défectueux")?.paragraphs.join(" ")).toContain(
     "prix",
   );
+});
+
+test("fiche express : réserve variable, dés supplémentaires et coûts en éclairs indépendants des dégâts", () => {
+  const trait = index.find("Trait de force")!.express!;
+  expect(trait).toMatchObject({
+    actions: 1,
+    range: "8 cases",
+    base: "Base",
+    extra: { type: "power", count: 1 },
+    lines: ["1 dégât par réussite", "⚡ +1 dégât"],
+  });
+  const hammer = index.find("Marteau à piston")!.express!;
+  expect(hammer.lines).toContain("⚡ +3 dégâts");
+  expect(hammer.lines).toContain("⚡⚡ À terre et repoussé de 2 cases");
+  expect(index.find("Riposte")!.express).toMatchObject({
+    reactions: 1,
+    fatigue: 2,
+  });
+  expect(index.find("Riposte")!.express!.actions).toBeUndefined();
+  expect(index.bySource.get("/regles/magie#rat-spirit")!.express).toMatchObject(
+    {
+      duration: "3 tours",
+      related: { source: "/regles/bestiaire#rat-spirit" },
+    },
+  );
+  expect(
+    index.bySource.get("/regles/magie#rat-spirit")!.express!.base,
+  ).toBeUndefined();
+  expect(
+    index.bySource.get("/regles/magie#stone-prison")!.express!.lines,
+  ).not.toContain("1 dégât par réussite");
+  expect(index.find("Canon de char")!.express?.actions).toBe(2);
+  expect(
+    index.bySource.get("/regles/hacking#static-jolt")!.express!.fatigue,
+  ).toBe(1);
+  expect(
+    index.bySource.get("/regles/cyberware#forearm-gun")!.express!.extra?.count,
+  ).toBe(2);
+});
+
+test("les conditions, paliers et limites des capacités se lisent séparément", () => {
+  const magic = (id: string) =>
+    index.bySource.get("/regles/magie#" + id)!.express!;
+  expect(magic("phantom-pain")).toMatchObject({
+    base: "Base",
+    lines: [],
+    outcomes: [
+      { required: 2, effect: "Sonné" },
+      { required: 4, effect: "Sonné et À terre" },
+    ],
+  });
+  expect(magic("mirror-images")).toMatchObject({
+    duration: "3 tours",
+    notes: [
+      {
+        label: "Fin anticipée",
+        text: "Jusqu’à ce qu’une attaque vous inflige des dégâts",
+      },
+    ],
+  });
+  expect(magic("minor-heal").lines).toEqual([
+    "Rend 1 PV par réussite",
+    "Retire 1 niveau de Saignement",
+  ]);
+  expect(magic("second-wind").notes).toEqual([
+    { label: "Cible", text: "Une autre cible que le lanceur" },
+    { label: "Maximum", text: "3 points de fatigue" },
+  ]);
+  expect(magic("invisibility").notes?.[0]?.text).toContain(
+    "ou jusqu’à ce qu’elle attaque",
+  );
+  expect(magic("debt-collector").notes?.[0]?.text).toContain(
+    "ou le démon disparaît",
+  );
+  expect(magic("rat-spirit").notes).toBeUndefined();
+  expect(index.find("Double parade")!.express).toMatchObject({
+    condition:
+      "Quand vous êtes visé alors que votre point de réaction est déjà dépensé",
+    usage: "Réaction",
+    reactions: undefined,
+    notes: [{ label: "Limite", text: "Une fois par tour" }],
+  });
+  expect(magic("extended-reach")).toMatchObject({
+    condition: "Un sort dont la portée se compte en cases",
+    lines: ["+4 cases de portée"],
+  });
+  expect(
+    index.bySource.get("/regles/techniques#sturdy")!.express,
+  ).toMatchObject({
+    usage: "Passive",
+    lines: ["+2 PV maximum"],
+    actions: undefined,
+  });
+  expect(index.find("Mode défensif")!.express?.notes?.[0]?.text).toContain(
+    "prochain tour",
+  );
+  expect(
+    index.find("Se libérer", "combat")!.express?.notes?.[0]?.text,
+  ).toContain("force de l’entrave");
 });

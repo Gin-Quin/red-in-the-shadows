@@ -17,12 +17,22 @@ import {
 } from "../../../../../packages/game/src/scenario";
 import { navigate } from "../../lib/router";
 import { CinematicEditor } from "./CinematicEditor";
+import { CombatEditor } from "./CombatEditor";
+import { reorderable } from "./reorder";
+import { newLevel } from "./combat-map";
+import { LineIcon } from "../../components/LineIcon";
 import { SceneDetails } from "./SceneDetails";
+import { SceneAmbience } from "./SceneAmbience";
 import { MusicPlaylist } from "./MusicPlaylist";
 import { confirmAction } from "../../components/confirm";
 import { ScenePreview } from "./ScenePreview";
 import { MediaDropTile } from "./MediaDropTile";
-import { MediaCatalog, mediaUrl, type Media } from "./MediaCatalog";
+import {
+  MediaCatalog,
+  mediaUrl,
+  type Media,
+  type MediaPicker,
+} from "./MediaCatalog";
 import "./scenario-editor.css";
 
 /** `pending` : contenu propre au type, pas encore éditable. */
@@ -36,9 +46,7 @@ const KINDS: Record<
   },
   combat: {
     label: "Combat",
-    hint: "Carte tactique en 3D, case par case.",
-    pending:
-      "La carte tactique s’éditera ici ; son éditeur reste à développer.",
+    hint: "Carte tactique en cases, sur un ou plusieurs niveaux (des étages par exemple).",
   },
   cinematic: {
     label: "Cinématique",
@@ -107,6 +115,23 @@ function Editor({
   const selected = $(scenario.scenes[0]?.id);
   const status = $<Status>("saved");
 
+  const library = $<{ picker?: MediaPicker }>();
+  let opener: HTMLElement | null = null;
+  function openLibrary(picker?: MediaPicker) {
+    opener =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    library({ picker });
+  }
+  function closeLibrary() {
+    library(undefined);
+    opener?.focus({ preventScroll: true });
+  }
+  function selectScene(sceneId: string | undefined) {
+    if (sceneId !== selected() && library()?.picker) library(undefined);
+    selected(sceneId);
+  }
   // Sauvegarde automatique du scénario entier, en Codec, peu après la
   // dernière modification. Les envois partent dans l’ordre.
   // ponytail: le dernier envoi gagne ; vérifier `updatedAt` si plusieurs
@@ -150,22 +175,22 @@ function Editor({
       title: KINDS[kind].label,
       notes: "",
       playlist: [],
+      musicAutoplay: true,
+      musicLoop: true,
     };
     const scene: Scene =
-      kind === "cinematic" ? { ...base, kind, shots: [] } : { ...base, kind };
+      kind === "cinematic"
+        ? { ...base, kind, shots: [], autoplay: false, loop: false }
+        : kind === "combat"
+          ? { ...base, kind, levels: [newLevel("Niveau 1")] }
+          : { ...base, kind };
     scenario.scenes.push(scene);
-    selected(scene.id);
+    selectScene(scene.id);
     changed();
   }
   const indexOf = (scene: Scene) =>
     scenario.scenes.findIndex(({ id }) => id === scene.id);
-  function move(scene: Scene, offset: number) {
-    const from = indexOf(scene);
-    const to = from + offset;
-    if (to < 0 || to >= scenario.scenes.length) return;
-    scenario.scenes.splice(to, 0, ...scenario.scenes.splice(from, 1));
-    changed();
-  }
+  const order = reorderable(() => scenario.scenes, changed);
   async function remove(scene: Scene) {
     if (
       !(await confirmAction(
@@ -176,7 +201,9 @@ function Editor({
       return;
     const index = indexOf(scene);
     scenario.scenes.splice(index, 1);
-    selected(scenario.scenes[Math.min(index, scenario.scenes.length - 1)]?.id);
+    selectScene(
+      scenario.scenes[Math.min(index, scenario.scenes.length - 1)]?.id,
+    );
     changed();
   }
   async function removeScenario() {
@@ -198,53 +225,65 @@ function Editor({
 
   // Champs non contrôlés : seule cette page modifie le scénario.
   const sceneForm = (scene: Scene) => {
-    // Ouvert : plan montré au départ, s’il y en a un.
-    const preview = $<{ shot?: string }>();
+    // Ouvert : plan ou niveau montré au départ, s’il y en a un.
+    const preview = $<{ start?: string }>();
     return (
       <>
-        <header class="scene-form-head">
-          <span class={`scene-kind kind-${scene.kind}`}>
-            {KINDS[scene.kind].label}
-          </span>
-          <button
-            class="button"
-            type="button"
-            title="Lancer la scène en plein écran, vue du MJ ou des joueurs"
-            onClick={() => preview({})}
-          >
-            Prévisualiser
-          </button>
-          <button
-            class="button ghost"
-            type="button"
-            disabled={() => scenario.scenes[0]?.id === scene.id}
-            onClick={() => move(scene, -1)}
-          >
-            Monter
-          </button>
-          <button
-            class="button ghost"
-            type="button"
-            disabled={() => scenario.scenes.at(-1)?.id === scene.id}
-            onClick={() => move(scene, 1)}
-          >
-            Descendre
-          </button>
-          <button
-            class="button ghost"
-            type="button"
-            onClick={() => remove(scene)}
-          >
-            Supprimer
-          </button>
-        </header>
-        <SceneDetails
+        <div class="panel scene-main">
+          <header class="scene-form-head">
+            <div class="scene-heading">
+              <span class={`scene-kind kind-${scene.kind}`}>
+                {KINDS[scene.kind].label}
+              </span>
+              <input
+                class="scene-name-input"
+                aria-label="Titre de la scène"
+                value={scene.title}
+                maxLength={120}
+                onInput={(event) => {
+                  scene.title = event.currentTarget.value;
+                  changed();
+                }}
+              />
+            </div>
+            <button
+              class="button"
+              type="button"
+              title="Lancer la scène en plein écran, vue du MJ ou des joueurs"
+              onClick={() => preview({})}
+            >
+              Prévisualiser
+            </button>
+            <button
+              class="icon-button danger"
+              title="Supprimer la scène"
+              aria-label="Supprimer la scène"
+              type="button"
+              onClick={() => remove(scene)}
+            >
+              <LineIcon name="trash" />
+            </button>
+          </header>
+          <SceneDetails
+            openPicker={openLibrary}
+            scenarioId={id}
+            scene={scene}
+            media={media}
+            changed={changed}
+          />
+          <If when={KINDS[scene.kind].pending}>
+            <p class="pending">{KINDS[scene.kind].pending}</p>
+          </If>
+        </div>
+        <SceneAmbience
+          openPicker={openLibrary}
           scenarioId={id}
           scene={scene}
           media={media}
           changed={changed}
         />
         <MusicPlaylist
+          openPicker={openLibrary}
           scenarioId={id}
           scene={scene}
           media={media}
@@ -252,16 +291,23 @@ function Editor({
         />
         {scene.kind === "cinematic" && (
           <CinematicEditor
-            onPreview={(shot) => preview({ shot })}
+            openPicker={openLibrary}
+            onPreview={(start) => preview({ start })}
             scenarioId={id}
             scene={scene}
             media={media}
             changed={changed}
           />
         )}
-        <If when={KINDS[scene.kind].pending}>
-          <p class="pending">{KINDS[scene.kind].pending}</p>
-        </If>
+        {scene.kind === "combat" && (
+          <CombatEditor
+            onPreview={(start) => preview({ start })}
+            scenarioId={id}
+            scene={scene}
+            media={media}
+            changed={changed}
+          />
+        )}
         {() => {
           const open = preview();
           return (
@@ -272,7 +318,7 @@ function Editor({
                 scene={scene}
                 media={media}
                 pending={KINDS[scene.kind].pending}
-                start={open.shot}
+                start={open.start}
                 onClose={() => preview(undefined)}
               />
             ))
@@ -306,43 +352,59 @@ function Editor({
             Réessayer
           </button>
         </If>
-        <button class="button ghost" type="button" onClick={removeScenario}>
-          Supprimer le scénario
+        <MediaDropTile
+          openPicker={openLibrary}
+          slot="banner"
+          scenarioId={id}
+          media={media}
+          preview={() => scenario.banner && mediaUrl(id, scenario.banner)}
+          current={() => scenario.banner}
+          onAdd={(item) => {
+            scenario.banner = item.id;
+            changed();
+          }}
+          onRemove={() => {
+            scenario.banner = undefined;
+            changed();
+          }}
+        />
+
+        <button
+          class="button ghost library-toggle"
+          type="button"
+          aria-controls="scenario-library"
+          aria-expanded={() => !!library()}
+          onClick={() => (library() ? closeLibrary() : openLibrary())}
+        >
+          <LineIcon name="layers" /> Médiathèque
+        </button>
+        <button
+          class="icon-button danger"
+          type="button"
+          aria-label="Supprimer le scénario"
+          title="Supprimer le scénario"
+          onClick={removeScenario}
+        >
+          <LineIcon name="trash" />
         </button>
       </header>
-
-      <MediaDropTile
-        slot="banner"
-        scenarioId={id}
-        media={media}
-        preview={() => scenario.banner && mediaUrl(id, scenario.banner)}
-        current={() => scenario.banner}
-        onAdd={(item) => {
-          scenario.banner = item.id;
-          changed();
-        }}
-        onRemove={() => {
-          scenario.banner = undefined;
-          changed();
-        }}
-      />
-
       <div class="scenario-body">
         <aside class="panel scene-list">
-          <h2>Scènes</h2>
-          <p class="hint">
-            En partie, toi seul vois cette liste ; les joueurs voient la scène
-            que tu lances.
-          </p>
-          <ol>
+          <header class="editor-section-head">
+            <h2>
+              Scènes <small>{() => scenario.scenes.length}</small>
+            </h2>
+          </header>
+          <ol {...order.list}>
             <For values={() => scenario.scenes}>
               {(scene) => (
-                <li>
+                <li {...order.row(scene)}>
                   <button
                     class="scene-item"
+                    title={() => scene.title || "Sans titre"}
                     type="button"
                     aria-current={() => selected() === scene.id}
-                    onClick={() => selected(scene.id)}
+                    onClick={() => selectScene(scene.id)}
                   >
                     <If when={() => scene.cover}>
                       {(cover) => (
@@ -359,15 +421,15 @@ function Editor({
                     </span>
                     <span>{() => scene.title || "Sans titre"}</span>
                   </button>
+                  {order.handle(scene, "la scène")}
                 </li>
               )}
             </For>
           </ol>
-          <h3>Nouvelle scène</h3>
-          <div class="scene-kinds">
+          <div class="scene-add" role="group" aria-label="Ajouter une scène">
             {sceneKinds.map((kind) => (
               <button
-                class="button ghost"
+                class={`scene-add-button kind-${kind}`}
                 type="button"
                 title={KINDS[kind].hint}
                 onClick={() => add(kind)}
@@ -376,16 +438,9 @@ function Editor({
               </button>
             ))}
           </div>
-          <MediaCatalog
-            scenarioId={id}
-            scenario={scenario}
-            media={media}
-            changed={changed}
-            flush={save}
-          />
         </aside>
 
-        <section class="panel scene-form">
+        <section class="scene-form">
           {() => {
             const sceneId = selected();
             // Le formulaire ne dépend que de la scène choisie : la saisie et
@@ -394,7 +449,7 @@ function Editor({
               const scene = scenario.scenes.find(({ id }) => id === sceneId);
               if (scene) return sceneForm(scene);
               return (
-                <div class="scene-empty">
+                <div class="panel scene-empty">
                   <h2>Première scène</h2>
                   <p>
                     Un scénario est une collection de scènes que tu lances à
@@ -418,6 +473,23 @@ function Editor({
           }}
         </section>
       </div>
+      {() => {
+        const open = library();
+        return (
+          open &&
+          untrack(() => (
+            <MediaCatalog
+              scenarioId={id}
+              scenario={scenario}
+              media={media}
+              changed={changed}
+              flush={save}
+              picker={open.picker}
+              close={closeLibrary}
+            />
+          ))
+        );
+      }}
     </>
   );
 }

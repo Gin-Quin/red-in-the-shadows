@@ -1,0 +1,61 @@
+.dice-score {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  font: 800 36px/0.95 var(--display);
+  text-shadow: 0 2px 6px #000;
+  animation: dice-score-rise 1.65s both;
+}
+.dice-score[data-mark="success"] {
+  color: #dcffdf;
+}
+
+@keyframes dice-score-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.6);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1.12);
+  }
+  67% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -175%);
+  }
+}
+
+.dice-score[data-mark="success"]::before {
+  content: "";
+  position: absolute;
+  width: 1.15em;
+  height: 1.15em;
+  top: 100%;
+  left: 50%;
+  border: 2px solid #d6ffe0;
+  box-shadow:
+    0 0 9px #a4ffbb88,
+    inset 0 0 8px #afffbb66;
+  transform: translate(-50%, -40%) rotate(45deg);
+  animation: dice-score-burst 0.65s ease-out both;
+}
+@keyframes dice-score-burst {
+  from {
+    opacity: 0.95;
+    scale: 0.35;
+  }
+  to {
+    opacity: 0;
+    scale: 1.75;
+  }
+}
+
+.dice-score[data-mark="bolt"] {
+  color: #f4bc67;
+}
+.dice-score[data-mark="fatigue"] {
+  color: var(--fatigue-color);
+}

@@ -1,5 +1,10 @@
 import { expect, test } from "bun:test";
-import { catalogDragType, fileIssue } from "./media-drop";
+import {
+  acceptedTypes,
+  catalogDragType,
+  fileIssue,
+  filterMedia,
+} from "./media-drop";
 
 test("les plans acceptent un lot d’images et de vidéos compatibles", () => {
   expect(
@@ -30,4 +35,20 @@ test("la couverture accepte une seule image et refuse les vidéos", () => {
   expect(fileIssue("cover", [{ type: "video/mp4" }])).toBeTruthy();
   expect(fileIssue("banner", [image])).toBeUndefined();
   expect(fileIssue("banner", [image, image])).toContain("bannière");
+});
+
+test("la recherche et le filtre de la médiathèque respectent le champ actif", () => {
+  const image = { name: "Berlin.webp", type: "image/webp" };
+  const video = { name: "Berlin.mp4", type: "video/mp4" };
+  const audio = { name: "Berlin.mp3", type: "audio/mpeg" };
+  const media = [image, video, audio];
+  expect(filterMedia(media, acceptedTypes.plans, "", " BERLIN ")).toEqual([
+    image,
+    video,
+  ]);
+  expect(filterMedia(media, acceptedTypes.plans, "video", "")).toEqual([video]);
+  expect(filterMedia(media, acceptedTypes.cover, "video", "")).toEqual([]);
+  expect(filterMedia(media, acceptedTypes.music, "", "Berlin")).toEqual([
+    audio,
+  ]);
 });

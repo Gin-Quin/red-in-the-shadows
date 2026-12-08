@@ -13,7 +13,7 @@ Ce document décrit les responsabilités de stockage. Les tables Better Auth, le
 | Affiliation       | Identifiant utilisateur, campagne, rôle                                                   | D1, vérification backend                                              |
 | Présence          | Joueurs connectés, sélection, pointeur éventuel                                           | Présence Pulsify, éphémère                                            |
 | Table             | Scène active, état de la séance                                                           | Pulsify, écrit par le MJ/backend                                      |
-| Scène tactique    | Carte, tiles, tokens, état public                                                         | Pulsify, découpage selon permissions                                  |
+| Scène tactique    | Niveaux : grille, éléments, rendu (média), jetons de départ ; en partie : combattants     | Préparation : D1 + R2 ; en partie : Pulsify, découpage par niveau     |
 | Scène cinématique | Plans (image + caméra, vidéo), musique : dans le scénario ; plan montré, lecture partagée | Préparation : D1 + R2 ; en partie : Pulsify                           |
 | Personnage        | Propriétaire, identité, valeurs de règles à définir                                       | Pulsify, parties publiques/privées séparées                           |
 | Notes MJ          | Préparation, informations non révélées                                                    | Document MJ distinct                                                  |

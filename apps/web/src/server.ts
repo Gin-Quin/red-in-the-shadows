@@ -1,7 +1,17 @@
 import { basename, join } from "node:path";
 import index from "./index.html";
-import { bestiaryCatalog } from "../../../content/catalogs/bestiary";
+import spellPreview from "./features/spell-preview/index.html";
+import spellCredits from "./assets/audio/sorts-credits.txt" with { type: "text" };
+import {
+  bestiaryCatalog,
+  equipmentCatalog,
+  spellsCatalog,
+  techniquesCatalog,
+} from "../../../content/catalogs";
 import { bestiaryCatalogCodec } from "../../../packages/game/src/catalogs/bestiary";
+import { equipmentCatalogCodec } from "../../../packages/game/src/catalogs/equipment";
+import { spellsCatalogCodec } from "../../../packages/game/src/catalogs/spells";
+import { techniquesCatalogCodec } from "../../../packages/game/src/catalogs/techniques";
 import { buildRulebook, rulebookDir } from "./rulebook";
 
 import { buildGlossary } from "./features/keywords/glossary";
@@ -13,7 +23,7 @@ if (!["http:", "https:"].includes(authOrigin.protocol)) {
   throw new Error("AUTH_SERVICE_URL doit être une URL HTTP(S).");
 }
 
-async function proxyAuth(request: Request) {
+async function proxyAuth(request: Request, server: Bun.Server<undefined>) {
   const incoming = new URL(request.url);
   const target = new URL(incoming.pathname + incoming.search, authOrigin);
   // Les cookies restent attachés à l’origine publique ; Origin est conservé
@@ -23,10 +33,14 @@ async function proxyAuth(request: Request) {
   // Attente des en-têtes : sous l’idleTimeout de Bun.serve (10 s), sinon la
   // connexion est coupée avant que le 503 ne parte. Un envoi de média
   // transmet son corps avant toute réponse : il garde la connexion active.
-  const upload =
-    request.method === "POST" && /\/assets$/.test(incoming.pathname);
+  // Un rendu de carte attend OpenAI une à deux minutes sans rien recevoir.
+  const render = /\/render$/.test(incoming.pathname);
+  const slow =
+    request.method === "POST" &&
+    (render || /\/assets$/.test(incoming.pathname));
+  if (render) server.timeout(request, 0);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), upload ? 600_000 : 8_000);
+  const timer = setTimeout(() => controller.abort(), slow ? 600_000 : 8_000);
   try {
     const response = await fetch(target, {
       method: request.method,
@@ -64,17 +78,42 @@ const packGlossary = () => Bun.gzipSync(JSON.stringify(buildGlossary()));
 const packedGlossary = production ? packGlossary() : undefined;
 const packedRulebook = production ? packRulebook() : undefined;
 
-// Fiches du bestiaire : en production, le fichier Codec produit par
-// `catalog:build` et copié dans dist/ ; en développement, la source est
-// réencodée à chaque requête (mêmes octets, tenus à jour par --hot).
-async function packBestiary() {
-  if (!production)
-    return Bun.gzipSync(bestiaryCatalogCodec.encode(bestiaryCatalog));
-  const manifest = await Bun.file("catalogs/bestiary/manifest.json").json();
-  const file = `catalogs/bestiary/v${manifest.schemaVersion}-revision-${manifest.contentRevision}.codec`;
+// Catalogues lus par le navigateur (fiches du bestiaire, combat) : en
+// production, le fichier Codec produit par `catalog:build` et copié dans
+// dist/ ; en développement, la source est réencodée à chaque requête (mêmes
+// octets, tenus à jour par --hot).
+const browserCatalogs = {
+  bestiary: () => bestiaryCatalogCodec.encode(bestiaryCatalog),
+  equipment: () => equipmentCatalogCodec.encode(equipmentCatalog),
+  spells: () => spellsCatalogCodec.encode(spellsCatalog),
+  techniques: () => techniquesCatalogCodec.encode(techniquesCatalog),
+};
+type BrowserCatalog = keyof typeof browserCatalogs;
+async function packCatalog(type: BrowserCatalog) {
+  if (!production) return Bun.gzipSync(browserCatalogs[type]());
+  const manifest = await Bun.file(`catalogs/${type}/manifest.json`).json();
+  const file = `catalogs/${type}/v${manifest.schemaVersion}-revision-${manifest.contentRevision}.codec`;
   return Bun.gzipSync(await Bun.file(file).bytes());
 }
-const packedBestiary = production ? await packBestiary() : undefined;
+const packedCatalogs = new Map<string, Uint8Array<ArrayBuffer>>();
+if (production)
+  for (const type of Object.keys(browserCatalogs) as BrowserCatalog[])
+    packedCatalogs.set(type, await packCatalog(type));
+async function catalogFile(request: Bun.BunRequest<"/api/catalogs/:type">) {
+  const { type } = request.params;
+  if (!Object.hasOwn(browserCatalogs, type))
+    return new Response("Catalogue inconnu", { status: 404 });
+  return new Response(
+    packedCatalogs.get(type) ?? (await packCatalog(type as BrowserCatalog)),
+    {
+      headers: {
+        "Content-Type": "application/octet-stream",
+        "Content-Encoding": "gzip",
+        "Cache-Control": "no-cache",
+      },
+    },
+  );
+}
 
 async function rulebookImage(request: Bun.BunRequest<"/regles/images/:file">) {
   const file = Bun.file(
@@ -87,10 +126,21 @@ async function rulebookImage(request: Bun.BunRequest<"/regles/images/:file">) {
   });
 }
 
+const listeningRoutes: Record<string, Bun.HTMLBundle> = {};
+if (!production) {
+  listeningRoutes["/ecoute/flare"] = spellPreview;
+  listeningRoutes["/ecoute/freedroid"] = spellPreview;
+  listeningRoutes["/ecoute/wesnoth"] = spellPreview;
+}
 const server = Bun.serve({
   port: Number(Bun.env.PORT ?? 3000),
   development: production ? false : { hmr: true, console: true },
   routes: {
+    "/credits/sons-des-sorts.txt": () =>
+      new Response(spellCredits, {
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      }),
+    ...listeningRoutes,
     "/": index,
     "/regles": index,
     "/regles/*": index,
@@ -115,14 +165,7 @@ const server = Bun.serve({
           "Cache-Control": "no-cache",
         },
       }),
-    "/api/catalogs/bestiary": async () =>
-      new Response(packedBestiary ?? (await packBestiary()), {
-        headers: {
-          "Content-Type": "application/octet-stream",
-          "Content-Encoding": "gzip",
-          "Cache-Control": "no-cache",
-        },
-      }),
+    "/api/catalogs/:type": catalogFile,
     "/api/health": () => Response.json({ ok: true, service: "red-web" }),
     "/api/auth/*": proxyAuth,
     "/api/pulsify-token": proxyAuth,

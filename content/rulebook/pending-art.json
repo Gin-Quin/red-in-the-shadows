@@ -1,40 +1,5 @@
 [
   {
-    "chapter": "equipement",
-    "file": "equipment-sidearms.webp",
-    "reason": "Génération refusée par le système de sécurité (illicit), avec l’outil intégré puis le CLI/API.",
-    "ids": [
-      "light-pistol",
-      "compact-smg",
-      "scrap-smg",
-      "dart-pistol",
-      "heavy-pistol",
-      "smg",
-      "burst-pistol",
-      "suppressed-smg",
-      "tactical-smg",
-      "smart-smg"
-    ]
-  },
-  {
-    "chapter": "equipement",
-    "file": "equipment-longarms.webp",
-    "reason": "Génération refusée par le système de sécurité (illicit), avec l’outil intégré puis le CLI/API.",
-    "ids": [
-      "hand-crossbow",
-      "tactical-xbow",
-      "rail-crossbow",
-      "surplus-carbine",
-      "assault-rifle",
-      "battle-rifle",
-      "military-rifle",
-      "light-machine-gun",
-      "hunting-rifle",
-      "marksman-rifle",
-      "sniper-rifle"
-    ]
-  },
-  {
     "chapter": "hacking",
     "file": "hacking-backdoor.webp",
     "reason": "Icône à générer dans la neuvième case, encore vide, de la planche.",

@@ -18,6 +18,8 @@
     "types": ["bun"]
   },
   "include": [
+    "apps/dice-lab/**/*.ts",
+    "apps/dice-lab/**/*.tsx",
     "apps/web/**/*.ts",
     "apps/web/**/*.tsx",
     "apps/auth/**/*.test.ts",

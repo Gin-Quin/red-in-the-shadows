@@ -1,9 +1,20 @@
+import { basicAction, isBasicAction } from "./basic-actions";
+import { hackingCatalog } from "../../../../../content/catalogs/hacking";
+import { cyberwareCatalog } from "../../../../../content/catalogs/cyberware";
+import { equipmentCatalog } from "../../../../../content/catalogs/equipment";
+import { spellsCatalog } from "../../../../../content/catalogs/spells";
+import { techniquesCatalog } from "../../../../../content/catalogs/techniques";
+import { vehiclesCatalog } from "../../../../../content/catalogs/vehicles";
+import { catalogExpress, profileExpress, type ExpressCard } from "./express";
 import { coreCatalog } from "../../../../../content/catalogs/core";
 import { CHAPTERS, readChapter, slugify } from "../../rulebook";
 import { bestiaryCatalog } from "../../../../../content/catalogs/bestiary";
 
 export interface Explanation {
   cardId?: string;
+  express?: ExpressCard;
+  facts?: { label: string; value: string }[];
+  textLabel?: string;
   name: string;
   aliases: string[];
   paragraphs: string[];
@@ -76,11 +87,13 @@ export function buildGlossary() {
             name: row[nameColumn]!,
             aliases: [],
             source: "/regles/" + chapter + "#" + id,
-            paragraphs: headers!.flatMap((label, column) =>
-              column === 0 || column === nameColumn
-                ? []
-                : [label + " : " + row[column]],
-            ),
+            facts: headers!
+              .slice(1, -1)
+              .flatMap((label, i) =>
+                i + 1 === nameColumn ? [] : [{ label, value: row[i + 1]! }],
+              ),
+            textLabel: headers!.at(-1),
+            paragraphs: [row.at(-1)!],
           });
         }
       }
@@ -355,7 +368,7 @@ export function buildGlossary() {
     const source = "/regles/" + sectionKey;
     const remember = (name: string, paragraphs: string[]) => {
       if (
-        !/^[\p{L}][\p{L}’' -]{2,59}$/u.test(name) ||
+        (!isBasicAction(name) && !/^[\p{L}][\p{L}’' -]{2,59}$/u.test(name)) ||
         !paragraphs.some(Boolean)
       )
         return;
@@ -411,6 +424,46 @@ export function buildGlossary() {
     entry.sourceOnly =
       headingCounts.get(entry.name.toLocaleLowerCase("fr"))! > 1;
 
+  for (const catalog of [equipmentCatalog, spellsCatalog, techniquesCatalog]) {
+    for (const def of Object.values(catalog.definitions)) {
+      const entry = cards.get(def.id);
+      if (entry) entry.express = catalogExpress(def);
+    }
+  }
+  for (const def of [
+    ...Object.values(cyberwareCatalog.definitions),
+    ...Object.values(hackingCatalog.definitions),
+  ]) {
+    const entry = cards.get(def.id);
+    const attack = "attacks" in def && def.attacks[0];
+    if (!entry || !attack) continue;
+    const script = "kind" in def && def.kind === "script";
+    entry.express = profileExpress(
+      script
+        ? { ...attack, costs: def.abilities[0]?.costs ?? attack.costs }
+        : attack,
+      def.rulesText,
+    );
+    entry.express.art = def.illustration;
+  }
+  // Les armes montées figurent dans un tableau de règles, hors des cartes à ID.
+  for (const weapon of Object.values(vehiclesCatalog.definitions)) {
+    if (weapon.type !== "mounted-weapon") continue;
+    for (const entry of [...namedRules, ...sections]) {
+      if (
+        entry.name !== weapon.name ||
+        !entry.source.startsWith("/regles/vehicules#")
+      )
+        continue;
+      entry.express = catalogExpress(weapon);
+      if (weapon.id === "tank-cannon" && entry.express)
+        entry.express.lines.push(
+          ...blocks(section("vehicules#canon-de-char")).filter((line) =>
+            /^(Portée minimale|Tir en mouvement|Abri) :/.test(line),
+          ),
+        );
+    }
+  }
   const creatures: Explanation[] = Object.values(
     bestiaryCatalog.definitions,
   ).map((npc) => ({
@@ -418,6 +471,10 @@ export function buildGlossary() {
     name: npc.name,
     aliases: [],
     source: `/regles/bestiaire#${npc.id}`,
+    facts: [
+      ...(npc.tier ? [{ label: "Tier", value: String(npc.tier) }] : []),
+      { label: "Armure", value: String(npc.profile.armor) },
+    ],
     paragraphs: [npc.description, npc.rulesText].filter(Boolean).map(plain),
   }));
   // Les références de cartes présentes dans les extraits prennent leur nom
@@ -429,14 +486,30 @@ export function buildGlossary() {
     ...cards.values(),
     ...entries,
   ];
-  for (const entry of all)
+  const cardNames = (line: string) =>
+    line.replace(/\b[a-z]+(?:-[a-z]+)+\b/g, (id) => cards.get(id)?.name ?? id);
+  for (const entry of all) {
+    if (
+      !entry.cardId &&
+      isBasicAction(entry.name) &&
+      (entry.source.startsWith("/regles/combat#") ||
+        (entry.name === "Parade" &&
+          entry.source.startsWith("/regles/equipement#")))
+    ) {
+      entry.express = basicAction(entry.name);
+    }
     entry.paragraphs = entry.paragraphs
       .filter((line) => line.trim())
-      .map((line) =>
-        line.replace(
-          /\b[a-z]+(?:-[a-z]+)+\b/g,
-          (id) => cards.get(id)?.name ?? id,
-        ),
-      );
+      .map(cardNames);
+    const card = entry.express;
+    if (card) {
+      card.lines = card.lines.map(cardNames);
+      if (card.condition) card.condition = cardNames(card.condition);
+      for (const outcome of card.outcomes ?? [])
+        outcome.effect = cardNames(outcome.effect);
+      for (const note of card.notes ?? []) note.text = cardNames(note.text);
+    }
+    for (const fact of entry.facts ?? []) fact.value = cardNames(fact.value);
+  }
   return all;
 }

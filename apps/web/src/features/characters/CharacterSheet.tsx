@@ -1,4 +1,6 @@
-import { $, type Observable, useMemo } from "@gin-quin/voby";
+import { explain } from "../keywords/popovers";
+import type { ExpressCard } from "../keywords/express";
+import { $, type Observable, render, useMemo } from "@gin-quin/voby";
 import icons from "../../assets/sheet-attributes.webp";
 import connectors from "../../assets/sheet-connectors.svg";
 import figure from "../../assets/sheet-figure.webp";
@@ -6,6 +8,7 @@ import slotIcons from "../../assets/sheet-slots.webp";
 import statIcons from "../../assets/sheet-stats.webp";
 import { closeSheet } from "../../lib/router";
 import { useKeywordScope } from "../keywords/useKeywordScope";
+import { cardIcons } from "./NpcSheet";
 import "./character-sheet.css";
 
 const ATTRIBUTES = [
@@ -107,6 +110,39 @@ type SlotType = [
   kind?: "implant" | "either" | "ability",
 ];
 const weapon = (set: number): SlotType => ["weapon", `Set ${set} : arme`];
+
+/** Carte posée sur la fiche : identifiant du catalogue, nom, adresse dans le livre. */
+export interface SheetCard {
+  express?: ExpressCard;
+  id: string;
+  name: string;
+  source: string;
+}
+/**
+ * Personnage montré sur la fiche. Elle est alors en consultation : rien ne
+ * s’y modifie.
+ */
+export interface SheetCharacter {
+  name: string;
+  metatype: string;
+  player: string;
+  /** Par nom d’attribut en minuscules : `muscle`, `finesse`… */
+  attributes: Record<string, number>;
+  metal: number;
+  /** Points restants, puis maximum. */
+  health: [left: number, max: number];
+  fatigue: [left: number, max: number];
+  /** Rangs par identifiant : `melee`, `assault-rifles`… */
+  skills: Partial<Record<string, number>>;
+  specializations: Partial<Record<string, number>>;
+  /** Dans l’ordre de STATS ; absente : case vide. */
+  stats: (number | string | undefined)[];
+  /** Cartes posées, par icône d’emplacement, dans l’ordre des emplacements. */
+  cards: Partial<Record<(typeof GLYPHS)[number], (SheetCard | undefined)[]>>;
+  activeWeaponSet?: 0 | 1;
+}
+/** Identifiant de catalogue d’un nom de la fiche : « Assault Rifles », `assault-rifles`. */
+const idOf = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 const CONSUMABLE: SlotType = ["consumable", "Consommable"];
 
 // Emplacements portés, de la tête à la taille : deux par côté et par rangée,
@@ -171,11 +207,18 @@ function Dots(props: {
   value: Observable<number>;
   count?: number;
   max?: () => number;
+  /** Fiche en consultation : les points ne se cliquent pas. */
+  locked?: boolean;
 }) {
   const { label, value, count = 7, max = () => count } = props;
   const filled = () => Math.min(value(), max());
   return (
-    <span class="dots" role="group" aria-label={label}>
+    <span
+      class="dots"
+      role="group"
+      aria-label={label}
+      inert={props.locked || undefined}
+    >
       {times(count).map((_, index) => (
         <button
           type="button"
@@ -202,9 +245,15 @@ function Points(props: {
   to: () => number;
   left: () => number;
   set: (left: number) => void;
+  locked?: boolean;
 }) {
   return (
-    <span class="dots" role="group" aria-label={props.label}>
+    <span
+      class="dots"
+      role="group"
+      aria-label={props.label}
+      inert={props.locked || undefined}
+    >
       {() =>
         times(props.to() - props.from()).map((_, index) => {
           const rank = props.from() + index + 1;
@@ -223,22 +272,50 @@ function Points(props: {
 }
 
 // Tous les emplacements ont la même taille : une carte posée n’y montre
-// que son icône.
-const Slot = ({ type: [glyph, name, kind] }: { type: SlotType }) => (
-  <div class={`slot ${kind ?? ""}`} role="img" aria-label={name}>
-    <Glyph index={GLYPHS.indexOf(glyph)} />
-  </div>
-);
+// que son icône (celle de l’emplacement, faute d’illustration) et s’explique
+// en infobulle.
+function Slot(props: { type: SlotType; card?: SheetCard }) {
+  const [glyph, name, kind] = props.type;
+  const { card } = props;
+  const art = card && cardIcons.get(card.id);
+  return (
+    <div
+      class={`slot ${kind ?? ""}${card ? " filled" : ""}`}
+      role="img"
+      aria-label={card ? `${name} : ${card.name}` : name}
+      data-keyword-source={card?.source}
+      ref={(el: HTMLElement) => {
+        if (card?.express) explain(el, { ...card, paragraphs: [] });
+      }}
+      style={art}
+    >
+      {!art && <Glyph index={GLYPHS.indexOf(glyph)} />}
+    </div>
+  );
+}
+type Take = (glyph: SlotType[0]) => SheetCard | undefined;
 
-function Part(props: { side: "left" | "right"; row: number; groups: Group[] }) {
+function Part(props: {
+  side: "left" | "right";
+  row: number;
+  groups: Group[];
+  activeWeaponSet?: 0 | 1;
+  take: Take;
+}) {
   return (
     <div class={`part ${props.side}`} style={`grid-row: ${props.row}`}>
       {props.groups.map(([part, ...slots]) => (
         <div class="group">
-          <b>{part}</b>
+          <b>
+            {part}
+            {slots[0]?.[0] === "weapon" &&
+            props.activeWeaponSet === (props.side === "left" ? 0 : 1)
+              ? " · actif"
+              : ""}
+          </b>
           <div class="slots">
             {slots.map((type) => (
-              <Slot type={type} />
+              <Slot type={type} card={props.take(type[0])} />
             ))}
           </div>
         </div>
@@ -248,33 +325,47 @@ function Part(props: { side: "left" | "right"; row: number; groups: Group[] }) {
 }
 
 /**
- * Fiche de personnage vierge, au format paysage (environ 2:1). Elle se met à
- * l’échelle de son conteneur : toutes ses dimensions sont en `cqw`.
- * `onClose` ajoute la croix de fermeture, pour la modale.
+ * Fiche de personnage, au format paysage (environ 2:1) : vierge, ou celle de
+ * `character`, en consultation. Elle se met à l’échelle de son conteneur :
+ * toutes ses dimensions sont en `cqw`. `onClose` ajoute la croix de
+ * fermeture, pour la modale.
  */
-export function CharacterSheet(props: { onClose?: () => void }) {
+export function CharacterSheet(props: {
+  onClose?: () => void;
+  character?: SheetCharacter;
+}) {
+  const who = props.character;
+  const locked = !!who;
   // À la création, tout attribut part de 1, sauf Magic, de 0.
   const attributes = Object.fromEntries(
-    ATTRIBUTES.map(([name]) => [name, $(name === "Magic" ? 0 : 1)]),
+    ATTRIBUTES.map(([name]) => [
+      name,
+      $(who?.attributes[idOf(name)] ?? (name === "Magic" ? 0 : 1)),
+    ]),
   ) as Record<Attribute, Observable<number>>;
   const { Grit, Will } = attributes;
-  const metal = $(0);
+  const metal = $(who?.metal ?? 0);
+  // Cartes posées : chaque emplacement prend la suivante de son icône.
+  const cards = Object.fromEntries(
+    Object.entries(who?.cards ?? {}).map(([glyph, list]) => [glyph, [...list]]),
+  );
+  const take: Take = (glyph) => cards[glyph]?.shift();
 
   // Vie : la jauge compte quatre tiers de la vie maximale, un par palier de
   // blessure, seuils arrondis à l’inférieur. `marks` : PV perdus à chaque
   // seuil ; le dernier est la mort.
-  const life = useMemo(() => 12 + 2 * Grit() + Will());
+  const life = useMemo(() => who?.health[1] ?? 12 + 2 * Grit() + Will());
   const marks = useMemo(() =>
     [0, 1, 2, 3, 4].map((thirds) => Math.floor((thirds * life()) / 3)),
   );
   const total = () => marks()[4]!;
-  const wounds = $(0);
+  const wounds = $(who ? who.health[1] - who.health[0] : 0);
   const lost = () => Math.min(wounds(), total());
   // Palier atteint : 0 en forme, 1 blessé, 2 grave, 3 inconscient, 4 mort.
   const tier = () => marks().filter((mark) => mark && lost() >= mark).length;
 
-  const stamina = useMemo(() => 2 * Will() + Grit());
-  const spent = $(0);
+  const stamina = useMemo(() => who?.fatigue[1] ?? 2 * Will() + Grit());
+  const spent = $(who ? who.fatigue[1] - who.fatigue[0] : 0);
   const rest = () => Math.max(0, stamina() - spent());
 
   const Skill = ([
@@ -283,7 +374,7 @@ export function CharacterSheet(props: { onClose?: () => void }) {
     usage,
     specializations,
   ]: (typeof SKILLS)[number]) => {
-    const rank = $(0);
+    const rank = $(who?.skills[idOf(name)] ?? 0);
     return (
       <div
         class={() =>
@@ -299,14 +390,19 @@ export function CharacterSheet(props: { onClose?: () => void }) {
         </div>
         <small>{usage}</small>
         <div class="rank">
-          <Dots label={`${name} : rang`} value={rank} />
+          <Dots label={`${name} : rang`} value={rank} locked={locked} />
         </div>
         {specializations?.length ? (
           <div class="specializations">
             {specializations.map((specialization) => (
               <div class="spec">
                 <span>{specialization}</span>
-                <Dots label={specialization} value={$(0)} max={rank} />
+                <Dots
+                  label={specialization}
+                  value={$(who?.specializations[idOf(specialization)] ?? 0)}
+                  max={rank}
+                  locked={locked}
+                />
               </div>
             ))}
           </div>
@@ -336,13 +432,18 @@ export function CharacterSheet(props: { onClose?: () => void }) {
             <span>Fiche de personnage</span>
           </div>
           <div class="sheet-identity">
-            {["Nom / Alias", "Métatype", "Joueur", "XP", "Nyuan (¥)"].map(
-              (label) => (
-                <div class="field">
-                  <small>{label}</small>
-                </div>
-              ),
-            )}
+            {[
+              ["Nom / Alias", who?.name],
+              ["Métatype", who?.metatype],
+              ["Joueur", who?.player],
+              ["XP"],
+              ["Nyuan (¥)"],
+            ].map(([label, value]) => (
+              <div class="field">
+                <small>{label}</small>
+                {value && <b>{value}</b>}
+              </div>
+            ))}
           </div>
           {props.onClose && (
             <button
@@ -362,18 +463,18 @@ export function CharacterSheet(props: { onClose?: () => void }) {
                 <Icon attribute={name} />
                 <b>{name}</b>
                 <small>{hint}</small>
-                <Dots label={name} value={attributes[name]} />
+                <Dots label={name} value={attributes[name]} locked={locked} />
               </div>
             ))}
             <div class="attribute">
               <Glyph index={GLYPHS.indexOf("metal")} />
               <b data-keyword="Métal">Métal</b>
               <small>Part mécanique du corps</small>
-              <Dots label="Métal" value={metal} />
+              <Dots label="Métal" value={metal} locked={locked} />
             </div>
           </section>
 
-          <div class="vital gauge" data-tier={tier}>
+          <div class="vital gauge" data-resource="health" data-tier={tier}>
             <Glyph index={GLYPHS.indexOf("health")} />
             <b>PV</b>
             <small>12 + 2 × Grit + Will</small>
@@ -399,12 +500,13 @@ export function CharacterSheet(props: { onClose?: () => void }) {
                     to={() => total() - marks()[index]!}
                     left={() => total() - lost()}
                     set={(left) => wounds(total() - left)}
+                    locked={locked}
                   />
                 </div>
               ))}
             </div>
           </div>
-          <div class="vital gauge">
+          <div class="vital gauge" data-resource="fatigue">
             <Glyph index={GLYPHS.indexOf("fatigue")} />
             <b>Fatigue</b>
             <small>2 × Will + Grit</small>
@@ -418,6 +520,7 @@ export function CharacterSheet(props: { onClose?: () => void }) {
                 to={stamina}
                 left={rest}
                 set={(left) => spent(stamina() - left)}
+                locked={locked}
               />
             </div>
           </div>
@@ -434,8 +537,20 @@ export function CharacterSheet(props: { onClose?: () => void }) {
             }}
           />
           {BODY.flatMap(([left, right], index) => [
-            <Part side="left" row={index + 1} groups={left} />,
-            <Part side="right" row={index + 1} groups={right} />,
+            <Part
+              side="left"
+              row={index + 1}
+              groups={left}
+              take={take}
+              activeWeaponSet={who?.activeWeaponSet}
+            />,
+            <Part
+              side="right"
+              row={index + 1}
+              groups={right}
+              take={take}
+              activeWeaponSet={who?.activeWeaponSet}
+            />,
           ])}
         </div>
 
@@ -443,7 +558,9 @@ export function CharacterSheet(props: { onClose?: () => void }) {
           {STATS.map(([name, formula], index) => (
             <div class="stat" data-keyword={name} aria-label={name}>
               <Glyph index={index} />
-              <span class="box" aria-hidden="true" />
+              <span class="box" aria-hidden={who ? undefined : "true"}>
+                {who?.stats[index]}
+              </span>
               <b>{name}</b>
               <small>{formula}</small>
             </div>
@@ -460,7 +577,10 @@ export function CharacterSheet(props: { onClose?: () => void }) {
           <small>9 objets, inutilisables en combat</small>
           <div class="slots">
             {times(9).map(() => (
-              <Slot type={["backpack", "Sac à dos : objet"]} />
+              <Slot
+                type={["backpack", "Sac à dos : objet"]}
+                card={take("backpack")}
+              />
             ))}
           </div>
         </div>
@@ -470,7 +590,10 @@ export function CharacterSheet(props: { onClose?: () => void }) {
           <small>Techniques, sorts, invocations et scripts</small>
           <div class="slots">
             {times(16).map(() => (
-              <Slot type={["ability", "Capacité", "ability"]} />
+              <Slot
+                type={["ability", "Capacité", "ability"]}
+                card={take("ability")}
+              />
             ))}
           </div>
         </section>
@@ -481,17 +604,39 @@ export function CharacterSheet(props: { onClose?: () => void }) {
 
 /**
  * La fiche en modale, à 80 % de l’écran. Échap, la croix ou un clic hors de
- * la fiche la ferment.
+ * la fiche la ferment : par défaut, retour à la page sous `/fiche`.
  */
-export function SheetModal() {
+export function SheetModal(props: {
+  character?: SheetCharacter;
+  onClose?: () => void;
+}) {
+  const close = props.onClose ?? closeSheet;
   return (
     <dialog
       class="sheet-modal"
       ref={(dialog) => dialog.showModal()}
-      onClose={closeSheet}
-      onClick={(event) => event.target === event.currentTarget && closeSheet()}
+      onClose={close}
+      onClick={(event) => event.target === event.currentTarget && close()}
     >
-      <CharacterSheet onClose={closeSheet} />
+      <CharacterSheet onClose={close} character={props.character} />
     </dialog>
+  );
+}
+
+/**
+ * Ouvre en modale la fiche d’un personnage, par-dessus l’écran en cours (table
+ * de combat…), sans changer de page.
+ */
+export function showSheet(character: SheetCharacter) {
+  const host = document.body.appendChild(document.createElement("div"));
+  const dispose = render(
+    <SheetModal
+      character={character}
+      onClose={() => {
+        dispose();
+        host.remove();
+      }}
+    />,
+    host,
   );
 }

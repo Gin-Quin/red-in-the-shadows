@@ -1,0 +1,24 @@
+:root {
+  --scroll-thumb: #7de8de;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 0;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--scroll-thumb);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+}

@@ -1,0 +1,6 @@
+Images seules (s3-1 à s3-3, sniper) : même début que style.txt, mais « ONE new prop », une seule arme centrée en diagonale avec 14 % de marge, puis « Prop: » suivi de :
+s3-1 (tactical-smg) : sleek dark matte sci-fi blaster with a long tubular front shroud, a small boxy sight on top and a front handle.
+s3-2 (smart-smg) : futuristic sci-fi blaster with a small glowing cyan holographic screen on top, smooth rounded shell.
+s3-3 (hand-crossbow) : small one-handed cyberpunk hand crossbow with short folded metal arms.
+sniper (sniper-rifle) : very long heavy two-handed sci-fi long blaster with a big long lens on top, a very long thin barrel ending in a slotted tip, two little folded legs and an angular open stock.
+sheet-x.txt : planche mêlée dont seule la case 1 (tactical-xbow) est utilisée ; l’arbalète seule était refusée.

@@ -218,11 +218,16 @@ export function buildRulebook(read = readChapter): {
           const id = unquote(row[0]!);
           const tier = row[tierColumn];
           const fields = header
-            .map((label, column) =>
-              [0, nameColumn, tierColumn].includes(column)
-                ? ""
-                : `<div${column === last ? ' class="wide"' : ""}><dt>${label}</dt><dd>${inline(link(row[column]!))}</dd></div>`,
-            )
+            .map((label, column) => {
+              if ([0, nameColumn, tierColumn].includes(column)) return "";
+              const resource =
+                label === "PV"
+                  ? "health"
+                  : label === "Fatigue"
+                    ? "fatigue"
+                    : undefined;
+              return `<div${column === last ? ' class="wide"' : ""}${resource ? ` data-resource="${resource}"` : ""}><dt>${label}</dt><dd>${inline(link(row[column]!))}</dd></div>`;
+            })
             .join("");
           const sheet = cards.get(id);
           const art = illustration(slug, id);

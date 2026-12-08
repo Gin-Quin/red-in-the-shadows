@@ -20,11 +20,11 @@ L’application comprend aujourd’hui :
 - la **fiche de personnage** vierge, publique, en modale sur `/fiche` ;
 - la **connexion** et l’inscription par pseudo unique et mot de passe, sans email (Better Auth + D1) ;
 - les onglets connectés **Mes campagnes** (`/`, encore vide) et **Mes scénarios** (`/scenarios`) ;
-- l’**édition de scénario** sur `/scenarios/:id` : bannière très large (aussi affichée dans la liste des scénarios), liste ordonnée de scènes (libre, combat, cinématique, carte) avec couverture paysage, titre, notes du MJ et playlist de musiques de fond, enregistrée automatiquement en Codec dans D1. Une scène cinématique reçoit des images (effet de caméra facultatif : zoom et déplacement) et des vidéos, envoyées dans R2. Chaque scène se prévisualise en plein écran, vue du MJ ou des joueurs.
+- l’**édition de scénario** sur `/scenarios/:id` : bannière très large (aussi affichée dans la liste des scénarios), liste ordonnée de scènes (libre, combat, cinématique, carte) avec couverture paysage, titre, notes du MJ et playlist de musiques de fond (lecture auto et boucle), enregistrée automatiquement en Codec dans D1. Une scène cinématique reçoit des images (effet de caméra facultatif : zoom et déplacement) et des vidéos, envoyées dans R2, avec des fondus d’entrée et de sortie, au noir ou enchaînés, une vignette, une caméra à plusieurs étapes, une lecture auto et une boucle. Une scène de combat a un ou plusieurs **niveaux** (des étages par exemple) : une grille de cases peinte au pinceau (praticable ou bloquée, hauteur, éléments comme « plancher » ou « cuve »), puis un **rendu** du schéma par l’API d’images d’OpenAI. Chaque scène se prévisualise en plein écran, vue du MJ ou des joueurs. Chaque niveau reçoit le placement initial : départs des joueurs et créatures du bestiaire. L’aperçu d’un combat joue un vrai combat local avec le moteur de `packages/game` : initiative, tours, déplacements, attaques résolues automatiquement, HUD par personnage et « god mode » du MJ.
 
-Le contenu des scènes de combat et de carte, la diffusion d’une cinématique aux joueurs, les campagnes, la table de jeu et les règles automatisées sont à développer.
+Le contenu des scènes de carte, la diffusion d’une scène aux joueurs, la synchronisation d’un combat, les campagnes, la table de jeu et la plupart des techniques sont à développer.
 
-Pulsify Cloud doit être configuré avec l’URL et le secret de signature de ton projet dans `apps/auth/.dev.vars`. Le secret local généré par `bun setup` n’est pas un accès à ton projet hébergé. Voir [le guide de développement](docs/development.md).
+Pulsify Cloud doit être configuré avec l’URL et le secret de signature de ton projet dans `apps/auth/.dev.vars`, comme `OPENAI_API_KEY` pour le rendu des cartes de combat. Le secret local généré par `bun setup` n’est pas un accès à ton projet hébergé. Voir [le guide de développement](docs/development.md).
 
 ## Stack
 

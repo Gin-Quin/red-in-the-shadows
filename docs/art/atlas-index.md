@@ -2,6 +2,17 @@
 
 Les liens ouvrent les WebP utilisés par le livre. Chaque ligne décrit un lot de génération. Les cases se lisent de gauche à droite, puis de haut en bas.
 
+## Actions de base
+
+La [planche des actions de base](../../content/rulebook/images/basic-actions.webp) sert aux tuiles du HUD et à leurs infobulles.
+
+| Rangée | De gauche à droite                                   |
+| ------ | ---------------------------------------------------- |
+| 1      | Se déplacer, Changer de set d’armes, Viser, Souffler |
+| 2      | Mode défensif, Se relever, Se libérer, Éteindre      |
+| 3      | Compresser, Sprint, Parade, Mains nues               |
+| 4      | Lancer un sort, Invoquer, Pirater, Utiliser un objet |
+
 ## Techniques
 
 | Planche                                                                              | Contenu                                                                                                                                                                  |
@@ -23,6 +34,8 @@ Les liens ouvrent les WebP utilisés par le livre. Chaque ligne décrit un lot d
 | Planche                                                                                    | Contenu                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [equipment-melee.webp](../../content/rulebook/images/equipment-melee.webp)                 | Couteau de combat, Katana, Lame thermique, Katana monofilament, Matraque électrique, Matraque télescopique, Bâton de combat, Marteau à piston, Chaîne lestée, Fouet à filament, Fouet électrique, Poing américain, Gants à décharge                                    |
+| [equipment-sidearms.webp](../../content/rulebook/images/equipment-sidearms.webp)           | Pistolet léger, Pistolet mitrailleur compact, Pistolet mitrailleur artisanal, Pistolet à fléchettes, Pistolet lourd, Pistolet mitrailleur, Pistolet à rafales, Pistolet mitrailleur silencieux, Pistolet mitrailleur tactique, Pistolet mitrailleur intelligent        |
+| [equipment-longarms.webp](../../content/rulebook/images/equipment-longarms.webp)           | Arbalète de poing, Arbalète tactique, Arbalète à rail, Carabine de surplus, Fusil d’assaut, Fusil de combat, Fusil d’assaut militaire, Mitrailleuse légère, Carabine de chasse, Fusil de tireur d’appui, Fusil de précision                                            |
 | [equipment-armor-shields.webp](../../content/rulebook/images/equipment-armor-shields.webp) | Veste renforcée, Combinaison furtive, Combinaison ignifugée, Cuir de coursier, Gilet pare-balles, Manteau blindé, Combinaison caméléon, Gilet à blindage électromagnétique, Armure tactique, Armure fantôme, Bouclier léger, Bouclier anti-émeute, Bouclier balistique |
 | [equipment-rings.webp](../../content/rulebook/images/equipment-rings.webp)                 | Anneau de mise à la terre, Anneau cardiaque, Chevalière de braise, Anneau de focalisation, Anneau de visée liée, Bague à aiguillon, Anneaux du serment, Anneau de déphasage, Chevalière miroir                                                                         |
 | [equipment-necklaces.webp](../../content/rulebook/images/equipment-necklaces.webp)         | Tour de cou traducteur, Laryngophone, Pendentif de garde, Collier à adrénaline, Modulateur vocal, Amulette de lien, Torque des voix mortes, Collier du silence astral, Collier à visage d’emprunt                                                                      |

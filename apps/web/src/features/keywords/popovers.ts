@@ -6,6 +6,10 @@ import {
   shift,
   size,
 } from "@floating-ui/dom";
+import { render } from "@gin-quin/voby";
+import { atlasCell } from "../../components/atlas";
+import { LineIcon } from "../../components/LineIcon";
+import { ExplanationBody } from "./ExplanationBody";
 import type { Explanation } from "./glossary";
 import { indexKeywords, rulebookSource } from "./terms";
 import "./popovers.css";
@@ -26,7 +30,8 @@ export const loadKeywordIndex = () =>
 
 // Une occurrence résolue conserve sa définition exacte (section, carte ou
 // terme homonyme). Les libellés réactifs de la fiche sont résolus au survol.
-const definitions = new WeakMap<HTMLElement, Explanation>();
+type Explained = Explanation & { summary?: HTMLElement };
+const definitions = new WeakMap<HTMLElement, Explained>();
 function mark(trigger: HTMLElement, entry: Explanation, fixed = false) {
   trigger.dataset.keyword = entry.name;
   if (fixed) definitions.set(trigger, entry);
@@ -36,6 +41,22 @@ function mark(trigger: HTMLElement, entry: Explanation, fixed = false) {
   }
 }
 
+/**
+ * Explication propre à un élément (action du HUD de combat…), à la place
+ * d’une entrée du glossaire. `source` : chapitre dont viennent ses termes.
+ * `summary` : élément de l’appelant placé en tête du panneau (coûts en
+ * icônes…) ; seuls ses `data-keyword` sont reliés au glossaire.
+ */
+export function explain(
+  trigger: HTMLElement,
+  explanation: Pick<
+    Explained,
+    "name" | "paragraphs" | "source" | "summary" | "express"
+  >,
+) {
+  mark(trigger, { aliases: [], ...explanation }, true);
+}
+
 function annotate(
   container: HTMLElement,
   index: Index,
@@ -43,6 +64,34 @@ function annotate(
   chapter?: string,
   { automatic = true }: KeywordOptions = {},
 ) {
+  if (chapter) {
+    const tableSelector =
+      chapter === "vehicules"
+        ? "#armes-montees ~ table tbody td:first-child"
+        : chapter === "combat"
+          ? ":is(#actions + p + table, #actions-defensives + table) tbody td:first-child"
+          : undefined;
+    if (tableSelector) {
+      for (const cell of container.querySelectorAll<HTMLElement>(
+        tableSelector,
+      )) {
+        const name = cell.textContent.trim();
+        const entry =
+          chapter === "combat"
+            ? index.findInChapter(name, chapter)
+            : index.find(name, chapter);
+        if (entry?.express) mark(cell, entry, true);
+      }
+    }
+    for (const heading of container.querySelectorAll<HTMLElement>(
+      "article.card[id] > .card-name",
+    )) {
+      const entry = index.bySource.get(
+        "/regles/" + chapter + "#" + heading.parentElement!.id,
+      );
+      if (entry?.express) mark(heading, entry, true);
+    }
+  }
   for (const trigger of container.querySelectorAll<HTMLElement>(
     "[data-keyword],[data-keyword-source],a[href]",
   )) {
@@ -52,6 +101,7 @@ function annotate(
         container.hasAttribute("data-keyword-scope"))
     )
       continue;
+    if (definitions.has(trigger)) continue;
     const explicitSource = trigger.dataset.keywordSource;
     let entry: Explanation | undefined;
     if (explicitSource) entry = index.bySource.get(explicitSource);
@@ -148,6 +198,11 @@ function setPinned(entry: OpenPanel, pinned: boolean) {
   entry.pinned = pinned;
   entry.panel.toggleAttribute("data-pinned", pinned);
   entry.hint.disabled = !pinned;
+  if (entry.definition.express) {
+    const label = pinned ? "Désépingler" : "Clic droit pour épingler";
+    entry.hint.setAttribute("aria-label", label);
+    entry.hint.title = label;
+  }
 }
 
 function unpin(entry: OpenPanel) {
@@ -191,11 +246,13 @@ function listen() {
     "pointerdown",
     (event) => {
       const target = event.target as Node;
+      // Le clic droit sur le terme ou le clic sur l’indication désépingle.
       if (
-        event.button === 0 &&
         stack.some(
           (e) =>
-            e.pinned && (e.trigger.contains(target) || e.hint.contains(target)),
+            e.pinned &&
+            ((event.button === 2 && e.trigger.contains(target)) ||
+              (event.button === 0 && e.hint.contains(target))),
         )
       )
         return;
@@ -239,7 +296,7 @@ export function attachKeywords(
   let index: Index | undefined;
 
   function show(trigger: HTMLElement, pin = false) {
-    const definition =
+    const definition: Explained | undefined =
       definitions.get(trigger) ??
       index?.find(trigger.dataset.keyword!, chapter);
     if (!index || !definition) return;
@@ -251,6 +308,7 @@ export function attachKeywords(
       closeWhere((e) => !keep.has(e) && !chain.has(e));
       const panel = document.createElement("section");
       panel.className = "keyword-panel";
+      panel.toggleAttribute("data-express", !!definition.express);
       panel.tabIndex = -1;
       panel.popover = "manual";
       panel.id = "keyword-" + ++panelId;
@@ -259,25 +317,47 @@ export function attachKeywords(
       heading.className = "keyword-heading";
       heading.textContent = trigger.dataset.keywordLabel ?? definition.name;
       const body = document.createElement("div");
-      for (const paragraph of definition.paragraphs) {
-        const p = document.createElement("p");
-        p.textContent = paragraph;
-        body.append(p);
-      }
-      const excluded = new Set([...chain].map((e) => e.definition));
-      excluded.add(definition);
-      annotate(
-        body,
-        index,
-        excluded,
-        definition.source.split("/")[2]!.split("#")[0],
+      const disposeBody = render(() => ExplanationBody({ definition }), body);
+      const excluded = new Set<Explanation>(
+        [...chain].map((e) => e.definition),
       );
+      excluded.add(definition);
+      for (const icon of body.querySelectorAll<HTMLElement>("[data-keyword]")) {
+        const target = index.find(icon.dataset.keyword!);
+        if (target && excluded.has(target))
+          icon.removeAttribute("data-keyword");
+      }
+      const source = definition.source.split("/")[2]!.split("#")[0];
+      annotate(body, index, excluded, source);
+      // Le résumé reste à l’appelant : son texte n’est pas réécrit.
+      if (definition.summary) {
+        annotate(definition.summary, index, excluded, source, {
+          automatic: false,
+        });
+        body.prepend(definition.summary);
+      }
       const hint = document.createElement("button");
       hint.type = "button";
       hint.className = "keyword-hint";
-      hint.textContent = "Clic gauche\npour épingler";
+      if (!definition.express) hint.textContent = "Clic droit\npour épingler";
+      const disposePin = definition.express
+        ? render(() => LineIcon({ name: "pin" }), hint)
+        : undefined;
       const header = document.createElement("header");
       header.className = "keyword-header";
+      if (definition.express) {
+        const icon = document.createElement("i");
+        icon.className = "express-art";
+        icon.setAttribute("aria-hidden", "true");
+        const art =
+          definition.express.art ??
+          index.bySource.get(definition.express.related?.source ?? "")?.express
+            ?.art;
+        if (art?.type === "atlas")
+          Object.assign(icon.style, atlasCell(art, art.index));
+        else icon.classList.add("express-art-fallback");
+        header.append(icon);
+      }
       header.append(heading, hint);
       panel.append(header, body);
       bind(panel);
@@ -286,6 +366,9 @@ export function attachKeywords(
       trigger.setAttribute("aria-details", panel.id);
       let revision = 0;
       const stop = autoUpdate(trigger, panel, () => {
+        // Déclencheur retiré de la page (HUD remplacé…) : plus rien à expliquer.
+        if (!trigger.isConnected)
+          return closeWhere((e) => e.trigger === trigger);
         const current = ++revision;
         void computePosition(trigger, panel, {
           strategy: "fixed",
@@ -325,6 +408,8 @@ export function attachKeywords(
         cleanup() {
           revision++;
           stop();
+          disposeBody();
+          disposePin?.();
         },
       };
       const opened = entry;
@@ -368,24 +453,27 @@ export function attachKeywords(
     container.addEventListener("pointerout", leave, options);
     container.addEventListener("focusin", enter, options);
     container.addEventListener("focusout", leave, options);
+    // Le clic droit épingle ou désépingle ; le clic gauche reste au contrôle.
+    const togglePin = (event: Event) => {
+      const trigger = triggerAt(event);
+      if (!trigger) return false;
+      const pinned = stack.find((e) => e.trigger === trigger && e.pinned);
+      if (pinned) unpin(pinned);
+      else if (!show(trigger, true)) return false;
+      event.preventDefault();
+      return true;
+    };
+    container.addEventListener("contextmenu", togglePin, options);
+    // Sans souris, pas de clic droit : l’appui épingle, sauf sur un bouton.
     container.addEventListener(
       "click",
       (event) => {
-        const trigger = triggerAt(event);
-        if (!trigger || event.button !== 0) return;
-        const pinned = stack.find((e) => e.trigger === trigger && e.pinned);
-        if (pinned) unpin(pinned);
-        else if (!show(trigger, true)) return;
-        event.preventDefault();
-        event.stopPropagation();
-      },
-      options,
-    );
-    container.addEventListener(
-      "contextmenu",
-      (event) => {
-        const trigger = triggerAt(event);
-        if (trigger && show(trigger, true)) event.preventDefault();
+        if (
+          matchMedia("(hover: none)").matches &&
+          !triggerAt(event)?.matches("button") &&
+          togglePin(event)
+        )
+          event.stopPropagation();
       },
       options,
     );
@@ -395,7 +483,7 @@ export function attachKeywords(
         const trigger = triggerAt(event);
         if (
           trigger &&
-          !trigger.matches("a[href]") &&
+          !trigger.matches("a[href], button") &&
           ["Enter", " "].includes(event.key)
         ) {
           event.preventDefault();

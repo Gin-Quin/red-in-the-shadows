@@ -1,0 +1,374 @@
+@import "../../scrollbars.css";
+
+:root {
+  color-scheme: dark;
+  background: #141412;
+  color: #f0eee7;
+  font:
+    16px/1.45 "Chakra Petch",
+    system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+input[type="checkbox"],
+input[type="range"] {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid #fff9be;
+  outline-offset: 4px;
+}
+.shell {
+  --accent: #ffb17a;
+  max-width: 1032px;
+  margin: auto;
+  padding: 0 36px 36px;
+}
+.shell[data-game="freedroid"] {
+  --accent: #8edbd7;
+}
+.mast,
+.controls,
+.filters,
+footer,
+.trackhead,
+nav {
+  display: flex;
+  align-items: center;
+}
+.mast,
+footer,
+.trackhead {
+  justify-content: space-between;
+}
+.mast {
+  min-height: 72px;
+  border-bottom: 1px solid #484841;
+  gap: 16px;
+}
+.brand {
+  font:
+    700 19px/1 "Barlow Condensed",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+nav {
+  gap: 5px;
+}
+nav a {
+  font-size: 14px;
+  padding: 7px 12px;
+  color: #bdbdb0;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+nav a[aria-current] {
+  border-color: #616057;
+  color: #fff;
+}
+nav a:hover,
+footer a:hover {
+  color: var(--accent);
+}
+.intro {
+  padding: 37px 0 29px;
+}
+.intro p,
+.trackhead p {
+  margin: 0;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+.filters button {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+}
+h1 {
+  margin: 3px 0 6px;
+  font-size: clamp(54px, 7vw, 80px);
+  line-height: 0.97;
+}
+.intro > span,
+.duration,
+footer,
+.tracktext small {
+  color: #b6b5aa;
+}
+.player {
+  display: grid;
+  grid-template-columns: minmax(150px, 23%) minmax(0, 1fr);
+  overflow: hidden;
+  background: #21211d;
+  border: 1px solid #49483f;
+  border-radius: 7px;
+}
+.cover,
+.thumb {
+  background-color: #282823;
+  background-repeat: no-repeat;
+}
+.cover {
+  min-height: 210px;
+  border-right: 1px solid #49483f;
+}
+.deck {
+  padding: 19px 24px;
+  min-width: 0;
+}
+.trackhead {
+  gap: 12px;
+  align-items: flex-end;
+}
+h2 {
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.04;
+  margin: 4px 0 0;
+}
+.duration,
+output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.wave {
+  position: relative;
+  margin: 15px 0 18px;
+  height: 53px;
+  color: var(--accent);
+  background: linear-gradient(
+    to bottom,
+    transparent 49%,
+    #42423a 50%,
+    transparent 52%
+  );
+  overflow: hidden;
+}
+.wave canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wave i {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: #fff9dd;
+}
+.controls {
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.listen {
+  background: var(--accent);
+  color: #171712;
+  border: 0;
+  border-radius: 4px;
+  min-width: 94px;
+  padding: 8px 13px;
+  font-weight: bold;
+}
+.listen b {
+  font-size: 11px;
+  margin-right: 4px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+input {
+  accent-color: var(--accent);
+}
+.volume {
+  margin-left: auto;
+}
+.volume input {
+  width: clamp(58px, 8vw, 95px);
+}
+.volume output {
+  min-width: 4ch;
+  text-align: right;
+}
+.error:not(:empty) {
+  display: block;
+  color: #ffb1a2;
+  margin-top: 8px;
+}
+.collection {
+  margin-top: 24px;
+}
+.filters {
+  gap: 24px;
+  border-bottom: 1px solid #46463f;
+}
+.filters button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 9px 0 12px;
+  color: #b8b8ab;
+  font-size: 23px;
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: #faf8ee;
+}
+.filters small {
+  font:
+    12px/1.3 "Chakra Petch",
+    sans-serif;
+  color: var(--accent);
+}
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 72px;
+  border: 0;
+  border-bottom: 1px solid #373831;
+  background: transparent;
+  padding: 10px 9px;
+  text-align: left;
+}
+.track:hover,
+.track[data-current] {
+  background: #23231e;
+}
+.track[data-current] .play-icon {
+  color: var(--accent);
+}
+.thumb {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 3px;
+}
+.tracktext {
+  min-width: 0;
+}
+.tracktext strong,
+.tracktext small {
+  display: block;
+  line-height: 1.3;
+}
+.tracktext strong {
+  font-size: 16px;
+}
+.tracktext small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.play-icon {
+  margin-left: auto;
+  color: #afafa1;
+  font-size: 12px;
+}
+footer {
+  gap: 10px;
+  margin-top: 25px;
+  font-size: 12px;
+}
+footer a {
+  text-underline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .shell {
+    padding: 0 16px 27px;
+  }
+  .mast {
+    min-height: 59px;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 10px 0;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  nav a {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  .intro {
+    padding: 23px 0 22px;
+  }
+  .player {
+    display: block;
+    position: relative;
+  }
+  .cover {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    min-height: 0;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #555449;
+    border-radius: 3px;
+  }
+  .deck {
+    padding: 15px;
+  }
+  .trackhead {
+    min-height: 56px;
+    padding-left: 68px;
+  }
+  .trackhead p {
+    font-size: 10px;
+  }
+  h2 {
+    font-size: 25px;
+  }
+  .controls {
+    gap: 9px 13px;
+  }
+  .volume {
+    margin-left: 0;
+  }
+  .tracks {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    gap: 20px;
+  }
+  .collection {
+    margin-top: 17px;
+  }
+  footer {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

@@ -1,9 +1,6 @@
 /* Fiche de PNJ : micro-fiche dense, texte et attaques à gauche du portrait.
    Le panneau à coins coupés vient de styles.css. */
 .npc-sheet {
-  --die-base: #efe6e8;
-  --die-effects: #ffb547;
-  --die-power: #a970ff;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(7rem, 26%, 14rem);
   gap: 0 1.1rem;
@@ -94,7 +91,7 @@
 .npc-profile li > small {
   grid-area: label;
   overflow: hidden;
-  color: var(--muted);
+  color: var(--resource-color, var(--muted));
   font-size: 0.62rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -114,7 +111,7 @@
   grid-area: icon;
   width: 1.2rem;
   height: 1.2rem;
-  color: var(--cyan);
+  color: var(--resource-color, var(--cyan));
   background: currentColor;
   mask: var(--slot-icons) calc(var(--index) * 100% / (var(--count) - 1)) 0 /
     calc(var(--count) * 100%) 100% no-repeat;
@@ -123,12 +120,6 @@
 .npc-glyph--stat {
   --count: 5;
   mask-image: var(--stat-icons);
-}
-.npc-glyph[data-tone="red"] {
-  color: var(--red);
-}
-.npc-glyph[data-tone="violet"] {
-  color: var(--die-power);
 }
 
 /* Compétences, capacités, équipement : libellé au-dessus, les tuiles prennent
@@ -268,6 +259,9 @@
   color: var(--muted);
   font-size: 0.72rem;
 }
+.npc-item--ability > span > small {
+  color: var(--fatigue-color);
+}
 
 /* Attaques : tableau compact. */
 .page .npc-attacks {
@@ -312,44 +306,6 @@
 
 .npc-special {
   margin: 0;
-}
-
-/* Dés : cube en perspective, trois faces de la même couleur. */
-.dice {
-  --die: var(--die-base);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  margin-right: 0.4rem;
-  font: italic 800 1rem/1 var(--display);
-  color: var(--die);
-  vertical-align: middle;
-}
-.dice:last-child {
-  margin-right: 0;
-}
-.dice svg {
-  width: 0.7em;
-  height: 0.78em;
-  overflow: visible;
-}
-.dice--effects {
-  --die: var(--die-effects);
-}
-.dice--power {
-  --die: var(--die-power);
-}
-.die-top {
-  fill: var(--die);
-}
-.die-left {
-  fill: color-mix(in srgb, var(--die) 68%, black);
-}
-.die-right {
-  fill: color-mix(in srgb, var(--die) 45%, black);
-}
-.die-pip {
-  fill: rgb(0 0 0 / 0.55);
 }
 
 .npc-portrait {

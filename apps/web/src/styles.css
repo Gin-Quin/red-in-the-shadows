@@ -1,3 +1,6 @@
+@import "./resource-colors.css";
+@import "./scrollbars.css";
+
 /* Thème : néon rouge et cyan sur noir, panneaux à coins coupés. */
 :root {
   --bg: #08060a;
@@ -106,73 +109,75 @@ h4,
   box-shadow: inset 0 0 28px rgb(255 45 79 / 0.12);
 }
 
-/* Survol en réticule : quatre coins se resserrent sur le bouton, sans fond plein. */
-.button {
-  --corner: var(--red-dim);
-  position: relative;
-  display: inline-block;
-  padding: 0.7rem 1.6rem;
+/* Même verre sombre et même liseré pour les commandes, du menu au HUD.
+   Les boutons illustrés appliquent la surface sur le cadre de leur image. */
+:where(button, .button, .control-face) {
+  --accent: var(--cyan);
+  --rim: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--accent) 38%, #17232c),
+    color-mix(in srgb, var(--accent) 80%, white) 8%,
+    color-mix(in srgb, var(--accent) 28%, #15202a) 18%,
+    #25303b 54%,
+    color-mix(in srgb, var(--accent) 60%, #162a32) 88%,
+    var(--accent)
+  );
+  --glass: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent) 9%, #0c151c),
+    #070d13 46%,
+    #05090e 76%,
+    color-mix(in srgb, var(--accent) 7%, #0c141b)
+  );
+  --surface: var(--glass) padding-box, var(--rim) border-box;
+  --edge-light:
+    inset 0 1px 5px color-mix(in srgb, var(--accent) 10%, transparent),
+    0 0 7px color-mix(in srgb, var(--accent) 9%, transparent);
   border: 1px solid transparent;
-  background: linear-gradient(rgb(255 45 79 / 0.35), rgb(255 45 79 / 0.12));
+  border-radius: 0.55rem 0.22rem;
+  corner-shape: bevel round;
+  background: var(--surface);
+  box-shadow: var(--edge-light);
+  color: var(--text);
+  cursor: pointer;
+}
+:where(button, .button):where(
+    :hover,
+    :focus-visible,
+    [aria-pressed="true"],
+    [aria-expanded="true"]
+  ):not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 10px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.button {
+  --accent: var(--red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.65rem 1.4rem;
   color: var(--text);
   font-size: 1rem;
-  cursor: pointer;
+  text-align: center;
   transition:
-    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
     color 0.15s;
 }
-.button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  --l: 12px;
-  --t: 2px;
-  background:
-    linear-gradient(var(--corner) 0 0) top left / var(--l) var(--t),
-    linear-gradient(var(--corner) 0 0) top left / var(--t) var(--l),
-    linear-gradient(var(--corner) 0 0) top right / var(--l) var(--t),
-    linear-gradient(var(--corner) 0 0) top right / var(--t) var(--l),
-    linear-gradient(var(--corner) 0 0) bottom left / var(--l) var(--t),
-    linear-gradient(var(--corner) 0 0) bottom left / var(--t) var(--l),
-    linear-gradient(var(--corner) 0 0) bottom right / var(--l) var(--t),
-    linear-gradient(var(--corner) 0 0) bottom right / var(--t) var(--l);
-  background-repeat: no-repeat;
-}
-.button:is(:hover, :focus-visible):not(:disabled) {
-  --corner: var(--red);
-  color: #fff;
-  text-shadow: 0 0 8px rgb(255 45 79 / 0.6);
-}
-.button:is(:hover, :focus-visible):not(:disabled)::before {
-  animation: lock-on 0.22s ease-out;
-}
-@keyframes lock-on {
-  from {
-    inset: -10px;
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .button::before {
-    animation: none !important;
-  }
-}
 .button.ghost {
-  background: transparent;
+  --accent: var(--cyan);
   font-size: 0.85rem;
   padding: 0.45rem 1.2rem;
-}
-.button.ghost:is(:hover, :focus-visible):not(:disabled) {
-  background: rgb(255 45 79 / 0.08);
 }
 .button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 .link {
-  border: 0;
-  background: none;
+  padding: 0.25rem 0.65rem;
   color: var(--cyan);
   font: inherit;
   cursor: pointer;
@@ -536,6 +541,7 @@ html:has(.rulebook-modal[open]) {
 .page pre {
   padding: 1rem;
   overflow-x: auto;
+  scrollbar-width: none;
   border-left: 2px solid var(--cyan);
   background: rgb(0 0 0 / 0.5);
   line-height: 1.35;
@@ -607,6 +613,18 @@ html:has(.rulebook-modal[open]) {
   padding: 0.9rem 1rem 1rem;
 }
 /* Emplacement réservé à l’illustration de la carte. */
+/* Éclair : pictogramme des points d’éclair, à la place de l’emoji ⚡. */
+.bolt {
+  display: inline-block;
+  width: 0.81em;
+  height: 1.08em;
+  vertical-align: -0.14em;
+  background: url("./assets/icons/lightning.svg") center / contain no-repeat;
+}
+.bolt + .bolt {
+  margin-left: 0.08em;
+}
+
 .card-art {
   grid-row: span 2;
   width: 3.75rem;
@@ -672,7 +690,7 @@ html:has(.rulebook-modal[open]) {
 .card dt {
   display: inline;
   margin-right: 0.35rem;
-  color: var(--muted);
+  color: var(--resource-color, var(--muted));
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;

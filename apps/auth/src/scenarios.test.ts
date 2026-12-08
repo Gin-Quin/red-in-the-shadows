@@ -2,6 +2,7 @@ import { Database, type SQLQueryBindings } from "bun:sqlite";
 import { expect, test } from "bun:test";
 import {
   decodeScenario,
+  shotDefaults,
   encodeScenario,
   type Scenario,
   type Shot,
@@ -15,6 +16,7 @@ for (const file of [
   "0003_scenario.sql",
   "0004_asset.sql",
   "0005_scenario_banner.sql",
+  "0006_asset_folder.sql",
 ])
   sqlite.exec(
     await Bun.file(`${import.meta.dir}/../migrations/${file}`).text(),
@@ -102,7 +104,7 @@ const create = async (user: string) =>
 test("un scénario n’est visible et modifiable que par son propriétaire", async () => {
   const id = await create("alice");
   const scenario: Scenario = {
-    schemaVersion: 5,
+    schemaVersion: 12,
     title: "Le casse",
     scenes: [
       {
@@ -111,6 +113,9 @@ test("un scénario n’est visible et modifiable que par son propriétaire", asy
         title: "Le quai",
         notes: "Deux gardes.",
         playlist: [],
+        musicAutoplay: true,
+        musicLoop: true,
+        levels: [],
       },
       {
         kind: "map",
@@ -118,6 +123,8 @@ test("un scénario n’est visible et modifiable que par son propriétaire", asy
         title: "Le port",
         notes: "",
         playlist: [],
+        musicAutoplay: true,
+        musicLoop: true,
       },
     ],
   };
@@ -143,7 +150,7 @@ test("un scénario n’est visible et modifiable que par son propriétaire", asy
 
 test("un contenu invalide est refusé avant écriture", async () => {
   const id = await create("alice");
-  const valid = encodeScenario({ schemaVersion: 5, title: "x", scenes: [] });
+  const valid = encodeScenario({ schemaVersion: 12, title: "x", scenes: [] });
   for (const bytes of [
     valid.slice(0, -1),
     new Uint8Array([...valid, 0]),
@@ -157,6 +164,8 @@ test("un contenu invalide est refusé avant écriture", async () => {
     title: "",
     notes: "",
     playlist: [] as string[],
+    musicAutoplay: true,
+    musicLoop: true,
   } as const;
   for (const scenes of [
     [scene, scene],
@@ -164,13 +173,15 @@ test("un contenu invalide est refusé avant écriture", async () => {
     [{ ...scene, kind: "custom" as "free" }],
   ])
     expect(() =>
-      encodeScenario({ schemaVersion: 5, title: "x", scenes }),
+      encodeScenario({ schemaVersion: 12, title: "x", scenes }),
     ).toThrow();
 
   const cinematic = (shots: Shot[]): Scenario => ({
-    schemaVersion: 5,
+    schemaVersion: 12,
     title: "x",
-    scenes: [{ ...scene, kind: "cinematic", shots }],
+    scenes: [
+      { ...scene, kind: "cinematic", shots, autoplay: true, loop: true },
+    ],
   });
   const asset = crypto.randomUUID();
   const framing = { x: 50, y: 50, zoom: 100 };
@@ -181,9 +192,17 @@ test("un contenu invalide est refusé avant écriture", async () => {
       kind: "image",
       id: crypto.randomUUID(),
       asset,
-      camera: { from: framing, to: { ...framing, zoom: 50 }, seconds: 5 },
+      camera: { from: framing, steps: [{ ...framing, zoom: 50, seconds: 5 }] },
     },
-  ] as Shot[])
+    {
+      kind: "image",
+      id: crypto.randomUUID(),
+      asset,
+      camera: { from: framing, steps: [] },
+    },
+    { kind: "image", id: crypto.randomUUID(), asset, seconds: 0 },
+    { kind: "image", id: crypto.randomUUID(), asset, fadeIn: 10_001 },
+  ].map((shot) => ({ ...shotDefaults, seconds: 5, ...shot })) as Shot[])
     expect(() => encodeScenario(cinematic([shot]))).toThrow();
 });
 
@@ -203,7 +222,7 @@ test("le catalogue de médias appartient au scénario et à son propriétaire", 
   expect(response.status).toBe(201);
   const { id: asset } = (await response.json()) as { id: string };
   expect(await (await call("alice", "GET", `/${id}/assets`)).json()).toEqual([
-    { id: asset, name: "Néons.png", type: "image/png", size: 3 },
+    { id: asset, name: "Néons.png", type: "image/png", size: 3, folder: null },
   ]);
   expect((await call("bob", "GET", `/${id}/assets`)).status).toBe(404);
   expect((await call("bob", "GET", `/${id}/assets/${asset}`)).status).toBe(404);
@@ -213,7 +232,7 @@ test("le catalogue de médias appartient au scénario et à son propriétaire", 
 
   // Une scène n’utilise que les médias du catalogue, avec le bon type.
   const scenario = (shots: Shot[], playlist: string[] = []): Scenario => ({
-    schemaVersion: 5,
+    schemaVersion: 12,
     title: "x",
     scenes: [
       {
@@ -223,15 +242,27 @@ test("le catalogue de médias appartient au scénario et à son propriétaire", 
         notes: "",
         shots,
         playlist,
+        musicAutoplay: true,
+        musicLoop: true,
+        autoplay: false,
+        loop: false,
       },
     ],
   });
-  const image: Shot = { kind: "image", id: crypto.randomUUID(), asset };
+  const image: Shot = {
+    kind: "image",
+    id: crypto.randomUUID(),
+    asset,
+    seconds: 5,
+    ...shotDefaults,
+  };
   const put = (value: Scenario) =>
     call("alice", "PUT", `/${id}`, encodeScenario(value));
   for (const invalid of [
     scenario([{ ...image, asset: crypto.randomUUID() }]),
-    scenario([{ kind: "video", id: image.id, asset, sound: true }]),
+    scenario([
+      { ...shotDefaults, kind: "video", id: image.id, asset, sound: true },
+    ]),
     scenario([], [asset]),
     { ...scenario([]), banner: crypto.randomUUID() },
   ])
@@ -242,6 +273,8 @@ test("le catalogue de médias appartient au scénario et à son propriétaire", 
     title: "Quai",
     notes: "",
     playlist: [] as string[],
+    musicAutoplay: true,
+    musicLoop: true,
   };
   const withScene = (scene: Scenario["scenes"][number]): Scenario => ({
     ...scenario([]),
@@ -253,6 +286,42 @@ test("le catalogue de médias appartient au scénario et à son propriétaire", 
   expect((await put(withScene({ ...free, playlist: [asset] }))).status).toBe(
     400,
   );
+  expect((await put(withScene({ ...free, ambience: asset }))).status).toBe(400);
+  expect(
+    (await put(withScene({ ...free, ambience: crypto.randomUUID() }))).status,
+  ).toBe(400);
+  const audio = (await (await upload("alice", "audio/mpeg")).json()) as {
+    id: string;
+  };
+  expect((await put(withScene({ ...free, ambience: audio.id }))).status).toBe(
+    204,
+  );
+  // Ranger un son dans un dossier, puis le sortir.
+  const move = (user: string, folder: unknown) =>
+    call(
+      user,
+      "PATCH",
+      `/${id}/assets/${audio.id}`,
+      new TextEncoder().encode(JSON.stringify({ folder })),
+    );
+  const folderOf = async () =>
+    (
+      (await (await call("alice", "GET", `/${id}/assets`)).json()) as {
+        id: string;
+        folder: string | null;
+      }[]
+    ).find((media) => media.id === audio.id)?.folder;
+  expect((await move("bob", "Combat")).status).toBe(404);
+  expect((await move("alice", 3)).status).toBe(400);
+  expect((await move("alice", " Combat ")).status).toBe(204);
+  expect(await folderOf()).toBe("Combat");
+  expect((await move("alice", null)).status).toBe(204);
+  expect(await folderOf()).toBe(null);
+  const removeAudio = () =>
+    call("alice", "DELETE", `/${id}/assets/${audio.id}`);
+  expect((await removeAudio()).status).toBe(409);
+  expect((await put(withScene(free))).status).toBe(204);
+  expect((await removeAudio()).status).toBe(204);
   expect((await put(withScene({ ...free, cover: asset }))).status).toBe(204);
   expect((await call("alice", "DELETE", `/${id}/assets/${asset}`)).status).toBe(
     409,
@@ -279,4 +348,54 @@ test("le catalogue de médias appartient au scénario et à son propriétaire", 
   await upload("alice");
   expect((await call("alice", "DELETE", `/${id}`)).status).toBe(204);
   expect([...objects.keys()].some((key) => key.includes(id))).toBe(false);
+});
+
+test("le rendu d’une carte n’appelle OpenAI que pour le propriétaire et rejoint ses médias", async () => {
+  const id = await create("alice");
+  // En-tête PNG : signature, puis largeur et hauteur dans IHDR.
+  const png = new Uint8Array(24);
+  png.set([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]);
+  new DataView(png.buffer).setUint32(16, 1536);
+  new DataView(png.buffer).setUint32(20, 1104);
+  const sent: FormData[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (_url: string, init: RequestInit) => {
+    sent.push(init.body as FormData);
+    return Response.json({ data: [{ b64_json: btoa("rendu") }] });
+  }) as unknown as typeof fetch;
+  const render = (user: string, key?: string) => {
+    const form = new FormData();
+    form.set("image", new Blob([png], { type: "image/png" }));
+    form.set("prompt", "Repeindre le schéma");
+    form.set("name", "Rendu Hall.webp");
+    return scenarioApi(
+      new Request(`http://localhost:3000/api/scenarios/${id}/render`, {
+        method: "POST",
+        body: form,
+      }),
+      db,
+      bucket,
+      user,
+      key,
+    );
+  };
+  try {
+    expect((await render("bob", "clé")).status).toBe(404);
+    expect((await render("alice")).status).toBe(503);
+    expect(sent).toEqual([]);
+
+    const response = await render("alice", "clé");
+    expect(response.status).toBe(201);
+    const media = (await response.json()) as { id: string };
+    expect(media).toMatchObject({
+      name: "Rendu Hall.webp",
+      type: "image/webp",
+      size: 5,
+    });
+    expect(sent[0]!.get("size")).toBe("1536x1104");
+    const read = await call("alice", "GET", `/${id}/assets/${media.id}`);
+    expect(await read.text()).toBe("rendu");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });

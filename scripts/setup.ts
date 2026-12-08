@@ -12,10 +12,10 @@ if (!existsSync(secretsPath)) {
     );
   await Bun.write(
     secretsPath,
-    `BETTER_AUTH_SECRET=${secret()}\nPULSIFY_TOKEN_SECRET=${secret()}\n`,
+    `BETTER_AUTH_SECRET=${secret()}\nPULSIFY_TOKEN_SECRET=${secret()}\n# Rendu des cartes de combat : clé de l’API OpenAI.\nOPENAI_API_KEY=\n`,
   );
   console.info(
-    "Secrets locaux créés. Pulsify Cloud reste à configurer avec le secret de ton projet.",
+    "Secrets locaux créés. Pulsify Cloud et OPENAI_API_KEY restent à configurer.",
   );
 }
 const types = Bun.spawn(["bun", "run", "auth:types"], {

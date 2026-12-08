@@ -4,8 +4,6 @@
   container-type: inline-size;
   width: 100%;
   overflow: hidden;
-  /* Violet : le palier « inconscient » de la vie. */
-  --violet: #a970ff;
   color: var(--text);
   background:
     radial-gradient(ellipse at 15% 0%, rgb(255 45 79 / 0.2), transparent 45%),
@@ -133,6 +131,14 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+/* Valeur d’un champ, sur la fiche d’un personnage. */
+.sheet .field > b {
+  display: block;
+  overflow: hidden;
+  font: italic 800 1.25cqw/1.15 var(--display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .sheet-identity {
   display: grid;
   grid-template-columns: 15cqw 9cqw 10cqw 5cqw 7cqw;
@@ -140,33 +146,16 @@
 }
 /* Croix de fermeture de la modale : deux diagonales. */
 .sheet-close {
+  --accent: var(--red);
   --line: calc(50% - 0.06cqw), var(--text) 0 calc(50% + 0.06cqw), transparent 0;
   flex: none;
   width: 3cqw;
   height: 3cqw;
   padding: 0;
-  border: 1px solid var(--red);
   background:
     linear-gradient(45deg, transparent var(--line)) center / 46% 46% no-repeat,
     linear-gradient(-45deg, transparent var(--line)) center / 46% 46% no-repeat,
-    linear-gradient(
-      -45deg,
-      var(--red) calc(0.7cqw * 0.7071 + 0.1cqw),
-      transparent 0
-    ),
-    rgb(7 5 10 / 0.72);
-  cursor: pointer;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 0.7cqw),
-    calc(100% - 0.7cqw) 100%,
-    0 100%
-  );
-  transition: background-color 0.15s;
-}
-.sheet-close:hover {
-  background-color: var(--red);
+    var(--surface);
 }
 
 /* Panneaux et tuiles à coins coupés : un triangle plein redessine la
@@ -273,6 +262,7 @@
   padding: 0;
   border: 1px solid var(--cyan);
   border-radius: 50%;
+  corner-shape: round;
   background: rgb(55 230 240 / 0.08);
   cursor: pointer;
   transition:
@@ -364,23 +354,13 @@
   transition: border-color 0.3s;
 }
 .gauge {
-  --dot: var(--red);
+  --dot: var(--resource-color);
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr;
   align-items: center;
   gap: 0.6cqw 0.5cqw;
   color: var(--dot);
-}
-/* La tuile de vie prend la couleur de l’inconscience, puis s’éteint. */
-.gauge[data-tier="3"] {
-  --edge: var(--violet);
-}
-.gauge[data-tier="4"] {
-  --edge: var(--muted);
-}
-.gauge + .gauge {
-  --dot: var(--cyan);
 }
 .gauge .glyph {
   width: 1.8cqw;
@@ -390,12 +370,8 @@
 .gauge[data-tier] .glyph {
   animation: sheet-pulse 1.6s ease-in-out infinite;
 }
-.gauge[data-tier="3"] .glyph {
-  color: var(--violet);
-  animation: none;
-}
+.gauge[data-tier="3"] .glyph,
 .gauge[data-tier="4"] .glyph {
-  color: var(--muted);
   animation: none;
   filter: none;
 }
@@ -412,7 +388,7 @@
 .group > b {
   font: italic 800 1.05cqw/1.1 var(--display);
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--resource-color, var(--text));
 }
 .sheet .gauge > small {
   font-size: 0.62cqw;
@@ -421,7 +397,7 @@
 .gauge output {
   font: italic 800 1.25cqw/1 var(--display);
   letter-spacing: 0.04em;
-  color: var(--text);
+  color: var(--resource-color);
 }
 .pool {
   grid-column: 1 / -1;
@@ -458,9 +434,6 @@
   grid-template-columns: 4.7cqw 2.2cqw minmax(0, 1fr);
   align-items: center;
 }
-.tier:last-child {
-  --dot: var(--violet);
-}
 .tier b {
   font: italic 800 0.8cqw/1 var(--display);
   letter-spacing: 0.04em;
@@ -474,7 +447,7 @@
   font-size: 0.62cqw;
 }
 .tier.current b {
-  color: var(--text);
+  color: var(--resource-color);
   text-shadow: 0 0 0.6cqw var(--dot);
 }
 .tier.spent b,
@@ -616,6 +589,17 @@
     box-shadow 0.2s,
     transform 0.2s;
 }
+/* Carte posée : son illustration couvre l’emplacement ; sans illustration,
+   l’icône de l’emplacement s’allume. */
+.slot.filled {
+  border-color: var(--tint);
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0.7cqw color-mix(in srgb, var(--tint) 55%, transparent);
+}
+.slot.filled .glyph {
+  opacity: 1;
+  filter: drop-shadow(0 0 0.35cqw currentColor);
+}
 .slot.implant {
   --tint: var(--cyan);
 }
@@ -745,6 +729,11 @@
   height: 2.2cqw;
   border-color: currentColor;
   background: rgb(0 0 0 / 0.6);
+}
+.stat .box {
+  display: grid;
+  place-items: center;
+  font: italic 800 1.35cqw/1 var(--display);
 }
 .stat b {
   font-size: 0.9cqw;

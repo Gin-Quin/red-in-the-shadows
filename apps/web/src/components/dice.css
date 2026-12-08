@@ -1,0 +1,43 @@
+:root {
+  --die-base: #efe6e8;
+  --die-effects: #ffb547;
+  --die-power: #a970ff;
+}
+
+/* Dés : cube en perspective, trois faces de la même couleur. */
+.dice {
+  --die: var(--die-base);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.15rem + 2px);
+  margin-right: 0.4rem;
+  font: italic 800 1rem/1 var(--display);
+  color: var(--die);
+  vertical-align: middle;
+}
+.dice:last-child {
+  margin-right: 0;
+}
+.dice svg {
+  width: 1em;
+  height: 1.125em;
+  overflow: visible;
+}
+.dice--effects {
+  --die: var(--die-effects);
+}
+.dice--power {
+  --die: var(--die-power);
+}
+.die-top {
+  fill: var(--die);
+}
+.die-left {
+  fill: color-mix(in srgb, var(--die) 68%, black);
+}
+.die-right {
+  fill: color-mix(in srgb, var(--die) 45%, black);
+}
+.die-pip {
+  fill: rgb(0 0 0 / 0.55);
+}
