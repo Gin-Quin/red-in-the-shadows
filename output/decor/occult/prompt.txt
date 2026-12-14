@@ -1,0 +1,35 @@
+Use case: style-transfer
+Asset type: single square sprite sheet of 16 separate tactical RPG battle-map props, theme Sanctuaire occulte (occult sanctuary).
+Input images: Image 1 is the authoritative camera, hand-painted rendering, lighting and material reference. Image 2 is the authoritative series layout, scale and detail reference. Create a NEW companion sheet with new subjects; do not reproduce the original props or map environment.
+
+Primary request: A gritty hand-painted near-future cyberpunk city where magic also exists. Worn weathered dark steel, wet concrete, scratched paint, tarnished bronze, aged wood and stone. Match the precise rendering, material detail, object scale, magenta backdrop and 4x4 arrangement of Image 2, using above all the camera of the crates and container in Image 1.
+
+CAMERA, HIGHEST PRIORITY: Orthographic three-quarter view from high above the bottom edge looking toward the top of the image. Top face and front face visible ONLY. Fronts face straight toward the bottom edge. Every vertical structural edge is perfectly vertical and every horizontal structural edge perfectly horizontal. Zero left or right side faces. No rotation/yaw, no isometric diagonal edges, no perspective convergence, no vanishing point, never eye level. Show generous top surfaces as in Image 1. Curved objects follow the same orthographic camera.
+
+BACKGROUND: one perfectly flat uniform pure magenta #FF00FF over the entire square sheet outside object silhouettes. No gradient, floor, ground, ground textures, background cast shadows, or light/glow spilling onto magenta. No pink or magenta anywhere INSIDE objects. Confine emissive effects to the flames, crystals, orb, rune marks and ghostly light themselves; smoke stays compact and within its own cell. Red and cyan neon accents appear only at actual light sources. Warm candle flames allowed as required by subjects.
+
+LAYOUT: exactly 4 columns x 4 rows of equal square invisible cells. Each numbered subject below is a single isolated prop or coherent grouped prop, centered alone in its cell in reading order. Wide empty magenta margins on EVERY side. Nothing touches or crosses a cell boundary. Wide items stay wide but shrink to fit. All props complete and uncropped. Match Image 2's layout and visual scale; no drawn grid, borders or cell frames.
+
+Subjects in exact cell order:
+Row 1:
+1. stone altar with candles, a bowl and a ritual knife
+2. bronze ritual brazier with cyan magical flames
+3. dark stone idol sculpture of a strange horned figure, an inanimate carved statue
+4. hanging incense burner on a stand, smoke rising
+Row 2:
+5. old bookcase with grimoires, skulls and jars
+6. iron cage with abstract engraved runes holding a swirling ghostly light
+7. standing stone engraved with glowing abstract runes
+8. wooden totem pole with animal carvings, feathers and wires
+Row 3:
+9. dense cluster of melted candles, isolated without any floor
+10. pile of skulls and bones
+11. large glowing cyan crystal cluster
+12. alchemy table with potions, herbs and a mortar
+Row 4:
+13. pedestal holding a floating glowing orb
+14. pillar covered in talismans and paper charms
+15. offerings of fruit, coins, incense and small photographs on a low table
+16. stone sarcophagus with lid slightly open
+
+Constraints: no readable text, letters, numbers, logos, labels, watermark, grid lines, frames, characters or creatures. Runes are abstract ornamental marks rather than readable writing. No extra props outside these 16 grouped subjects. Preserve the reference series' visual identity and detailed painterly finish. Deliver one square opaque sprite sheet with a pure magenta background.

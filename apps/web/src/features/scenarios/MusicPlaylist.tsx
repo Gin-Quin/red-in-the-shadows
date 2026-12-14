@@ -45,7 +45,7 @@ export function MusicPlaylist({
   }
 
   return (
-    <section class="panel playlist">
+    <section class="playlist">
       <header class="editor-section-head">
         <h2>
           Musiques de fond <small>{() => scene.playlist.length}</small>

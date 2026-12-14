@@ -7,14 +7,20 @@ import {
   equipmentCatalog,
   spellsCatalog,
   techniquesCatalog,
+  hackingCatalog,
+  cyberwareCatalog,
 } from "../../../content/catalogs";
 import { bestiaryCatalogCodec } from "../../../packages/game/src/catalogs/bestiary";
 import { equipmentCatalogCodec } from "../../../packages/game/src/catalogs/equipment";
 import { spellsCatalogCodec } from "../../../packages/game/src/catalogs/spells";
 import { techniquesCatalogCodec } from "../../../packages/game/src/catalogs/techniques";
+import { hackingCatalogCodec } from "../../../packages/game/src/catalogs/hacking";
+import { cyberwareCatalogCodec } from "../../../packages/game/src/catalogs/cyberware";
 import { buildRulebook, rulebookDir } from "./rulebook";
 
 import { buildGlossary } from "./features/keywords/glossary";
+import { slimDecor } from "./features/map-maker/decor";
+import decorManifest from "../../../docs/art/decor-prop-prompts.json";
 
 const production = process.env.NODE_ENV === "production";
 
@@ -87,6 +93,8 @@ const browserCatalogs = {
   equipment: () => equipmentCatalogCodec.encode(equipmentCatalog),
   spells: () => spellsCatalogCodec.encode(spellsCatalog),
   techniques: () => techniquesCatalogCodec.encode(techniquesCatalog),
+  hacking: () => hackingCatalogCodec.encode(hackingCatalog),
+  cyberware: () => cyberwareCatalogCodec.encode(cyberwareCatalog),
 };
 type BrowserCatalog = keyof typeof browserCatalogs;
 async function packCatalog(type: BrowserCatalog) {
@@ -126,6 +134,28 @@ async function rulebookImage(request: Bun.BunRequest<"/regles/images/:file">) {
   });
 }
 
+// Sprites de décor du créateur de cartes. Les PNG restent dans
+// output/decor/ : ponytail, route de développement, absente du build ; les
+// passer en WebP dans R2 ou dans le dépôt quand le créateur sera retenu.
+const decor = slimDecor(
+  decorManifest as unknown as Parameters<typeof slimDecor>[0],
+);
+const decorDir = join(import.meta.dir, "../../../output/decor");
+async function decorSprite(request: Bun.BunRequest<"/decor/:sheet/:file">) {
+  const file = Bun.file(
+    join(
+      decorDir,
+      basename(request.params.sheet),
+      basename(request.params.file),
+    ),
+  );
+  if (!(await file.exists()))
+    return new Response("Sprite introuvable", { status: 404 });
+  return new Response(file, {
+    headers: { "Cache-Control": "public, max-age=3600" },
+  });
+}
+
 const listeningRoutes: Record<string, Bun.HTMLBundle> = {};
 if (!production) {
   listeningRoutes["/ecoute/flare"] = spellPreview;
@@ -147,6 +177,8 @@ const server = Bun.serve({
     "/fiche": index,
     "/scenarios": index,
     "/scenarios/*": index,
+    "/decor/:sheet/:file": decorSprite,
+    "/api/decor": () => Response.json(decor),
     "/regles/images/:file": rulebookImage,
     "/api/glossary": () =>
       new Response(packedGlossary ?? packGlossary(), {

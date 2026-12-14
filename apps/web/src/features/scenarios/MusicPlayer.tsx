@@ -1,5 +1,6 @@
 import { $, useCleanup, useEffect } from "@gin-quin/voby";
 import { ambienceLoop } from "./ambience-loop";
+import { mediaSeconds, playlistAt } from "./playlist";
 
 let stopAudition: (() => void) | undefined;
 
@@ -11,6 +12,8 @@ export function stopSceneAudition() {
 /**
  * Lit les pistes à la suite ; `repeat` : reprend à la première après la
  * dernière, sinon s’arrête. `autoplay` : démarre seul, par défaut dans l’aperçu.
+ * `clock` : instant de la scène, en secondes ; la playlist s’y place à chaque
+ * démarrage, comme si elle jouait depuis l’instant 0, et le suit avec `follow`.
  */
 export function MusicPlayer({
   tracks,
@@ -18,12 +21,16 @@ export function MusicPlayer({
   ambience = false,
   autoplay = !!blocked,
   repeat = true,
+  clock,
+  follow = false,
 }: {
   tracks: string[];
   blocked?: () => boolean;
   ambience?: boolean;
   autoplay?: boolean;
   repeat?: boolean;
+  clock?: () => number;
+  follow?: boolean;
 }) {
   const loop = ambience ? ambienceLoop(tracks[0]!) : undefined;
   const audio = ambience ? undefined : new Audio();
@@ -47,7 +54,8 @@ export function MusicPlayer({
 
   if (audio) {
     audio.loop = repeat && tracks.length === 1;
-    audio.preload = "metadata";
+    // Suivant une horloge, la piste se charge entière : se recaler est instantané.
+    audio.preload = clock ? "auto" : "metadata";
     audio.src = tracks[0]!;
     audio.ontimeupdate = audio.ondurationchange = () => {
       progress(
@@ -56,6 +64,41 @@ export function MusicPlayer({
           : 0,
       );
     };
+  }
+  const follows = !!clock && follow;
+  const lengths =
+    clock && audio
+      ? Promise.all(
+          tracks.map(async (track) => (await mediaSeconds(track)) ?? 0),
+        )
+      : undefined;
+  /** Avance d’un recalage, apprise : le temps que la piste met à repartir. */
+  let lead = 0;
+  /** Place la playlist à l’horloge ; faux avant son début ou après sa fin. */
+  async function place() {
+    const known = await lengths!;
+    // Un recalage en cours ne se relance pas : il ne rattraperait jamais l’horloge.
+    if (audio!.seeking) return true;
+    const spot = playlistAt(known, clock!(), repeat);
+    if (!spot) return false;
+    const start = (index: number) =>
+      known.slice(0, index).reduce((sum, length) => sum + length, 0);
+    const total = start(known.length);
+    // Retard de la musique ; en boucle, la fin de la dernière piste touche le
+    // début de la première.
+    let late =
+      start(spot.track) + spot.offset - start(track) - audio!.currentTime;
+    if (repeat) late -= Math.round(late / total) * total;
+    // Tolérance : recaler sans cesse ferait bégayer la musique.
+    if (Math.abs(late) < 0.08) return true;
+    // Petit écart en jouant : la latence du dernier recalage, rattrapée au
+    // suivant ; un grand écart vient d’un saut de l’horloge.
+    if (!audio!.paused && Math.abs(late) < 0.5)
+      lead = Math.min(1, Math.max(0, lead + late));
+    const target = playlistAt(known, clock!() + lead, repeat) ?? spot;
+    if (target.track !== track) audio!.src = tracks[(track = target.track)]!;
+    audio!.currentTime = target.offset;
+    return true;
   }
   function togglePlayback() {
     error("");
@@ -74,9 +117,15 @@ export function MusicPlayer({
     }
     const attempt = new AbortController();
     let timer: ReturnType<typeof setInterval> | undefined;
-    async function play() {
+    /** `align` : se place d’abord à l’horloge. */
+    async function play(align = !!clock) {
       try {
         if (loop) await loop.play(attempt.signal);
+        else if (align && !(await place())) {
+          audio!.pause();
+          playing(false);
+          return;
+        } else if (attempt.signal.aborted) return;
         else await audio!.play();
         if (attempt.signal.aborted) return;
         playing(true);
@@ -91,14 +140,17 @@ export function MusicPlayer({
       audio.onended = () => {
         track = (track + 1) % tracks.length;
         audio.src = tracks[track]!;
-        if (track === 0 && !repeat) wanted(false);
-        else void play();
+        // Suivie, la playlist reprend si l’horloge revient en arrière.
+        if (track === 0 && !repeat && !follows) wanted(false);
+        else void play(follows);
       };
     void play();
+    const follower = follows ? setInterval(() => void play(), 250) : undefined;
     return () => {
       attempt.abort();
       if (stopAudition === stop) stopAudition = undefined;
       clearInterval(timer);
+      clearInterval(follower);
       loop?.pause();
       if (audio) {
         audio.onended = null;
@@ -192,6 +244,7 @@ export function MusicPlayer({
           value={progress}
           style={{ "--progress": () => `${progress() * 100}%` }}
           aria-label="Position dans la musique"
+          disabled={follows}
           onInput={(event) => {
             if (Number.isFinite(audio.duration))
               audio.currentTime =

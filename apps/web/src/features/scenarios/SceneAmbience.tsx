@@ -10,7 +10,7 @@ import {
   type Media,
   type OpenMediaPicker,
 } from "./MediaCatalog";
-import { fileIssue } from "./media-drop";
+import { fileIssue, slotFolders } from "./media-drop";
 import { MusicPlayer } from "./MusicPlayer";
 
 const presets = [
@@ -45,13 +45,19 @@ export function SceneAmbience({
     changed();
   }
   async function importSound(file: File, operation: number) {
-    const issue = fileIssue("music", [file]);
+    const issue = fileIssue("ambience", [file]);
     if (issue) {
       status(issue);
       return;
     }
     status("Importation en cours…");
-    const item = await uploadMedia(scenarioId, media, file);
+    const item = await uploadMedia(
+      scenarioId,
+      media,
+      file,
+      slotFolders.ambience,
+      true,
+    );
     if (operation !== revision) return;
     if (item) attach(item.id);
     status(item ? "" : "L’importation a échoué.");
@@ -85,14 +91,14 @@ export function SceneAmbience({
     }
   }
   return (
-    <section class="panel playlist scene-ambience">
+    <section class="playlist scene-ambience">
       <h2>Ambiance sonore</h2>
       <button
         class="button ghost ambience-picker"
         type="button"
         onClick={() =>
           openPicker({
-            slot: "music",
+            slot: "ambience",
             label: "Ambiance sonore",
             choose: (item) => {
               revision++;

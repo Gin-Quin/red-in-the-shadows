@@ -3,6 +3,7 @@ import {
   computePosition,
   flip,
   offset,
+  shift,
   size,
 } from "@floating-ui/dom";
 import { $, $$, For, useEffect, useMemo } from "@gin-quin/voby";
@@ -19,6 +20,8 @@ interface SelectProps {
   options: () => readonly SelectOption[];
   value?: () => string | undefined;
   onSelect: (value: string) => void;
+  /** Couleur du liseré, de la liste et de l’option survolée. */
+  tone?: "cyan" | "red";
 }
 
 export function Select({
@@ -27,6 +30,7 @@ export function Select({
   options,
   value,
   onSelect,
+  tone = "cyan",
 }: SelectProps) {
   const id = `select-${crypto.randomUUID()}`;
   const choices = useMemo(options);
@@ -63,6 +67,8 @@ export function Select({
               list.style.maxHeight = `min(18rem, ${Math.max(0, availableHeight)}px)`;
             },
           }),
+          // Une liste plus large que son bouton reste dans l’écran.
+          shift({ padding: 4 }),
         ],
       }).then(({ x, y }) =>
         Object.assign(list.style, { left: x + "px", top: y + "px" }),
@@ -137,7 +143,7 @@ export function Select({
   }
 
   return (
-    <div class="select">
+    <div class="select" data-tone={tone}>
       <button
         type="button"
         role="combobox"

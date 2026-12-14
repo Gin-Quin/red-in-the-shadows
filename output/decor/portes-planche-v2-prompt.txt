@@ -1,0 +1,7 @@
+Mode: built-in image_gen
+Source: portes-planche-v1.png
+
+FINAL BACKGROUND CORRECTION PROMPT
+
+Use case: precise-object-edit. Change ONLY the magenta background of this sprite sheet to flat exact RGB(255,0,255), hex #FF00FF. This is a technical chroma-key sprite sheet. All empty pixels outside objects, margins, open door gaps, gaps between bars and chain-link mesh must have the SAME exact pure #FF00FF color. No texture, shading, color noise, variation, vignetting or glow on the background. Preserve all 16 door sprites, their geometry, layout, painted surface details, lighting and object colors. Do not redraw or alter the objects. Keep square 4x4 grid layout with no drawn grid, no labels.
+

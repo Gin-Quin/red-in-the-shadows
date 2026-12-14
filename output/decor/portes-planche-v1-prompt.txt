@@ -1,0 +1,34 @@
+Use case: style-transfer
+Asset type: one square sprite sheet of 16 separate modular door building pieces for a tactical RPG map assembled cell by cell.
+Input image 1 is a STYLE, MATERIAL, LIGHTING AND CAMERA REFERENCE. Replace the map composition with the specified sprite sheet. Preserve its gritty painted rendering and strictly aligned orthographic camera.
+
+BACKGROUND AND LAYOUT: Pure flat uniform magenta #FF00FF. A square canvas divided invisibly into 4 columns and 4 rows of equal square cells. Exactly one piece centered in each cell, with magenta margin on every side. Sixteen pieces total, in the reading order below. No visible grid, labels, frames or text. All openings reveal only the identical flat magenta. No floor, ground, cast shadows, glow or gradients on the background. No magenta or pink within the painted objects. Any glass is opaque frosted/tinted, never revealing magenta through glass.
+
+CAMERA AND MODULAR GEOMETRY ARE THE HIGHEST PRIORITY: Orthographic three-quarter view from high above the bottom edge looking toward the top of the image, exactly like reference image 1. No perspective or vanishing point; no isometric diagonal rotation. Every structural vertical edge perfectly vertical on the image; every structural horizontal edge perfectly horizontal. For a wall running left to right, each piece is a 2 m wide cutaway wall block: flat dark top cap visible from above, rectangular projected ratio 4 wide x 3 tall; front face immediately underneath, vertical facing viewer, ratio 4 wide x 5 tall for a full 4 m wall (or 4 x 2.5 for a low 2 m wall). Left/right external side faces never visible. Left and right outer edges straight vertical cuts so neighboring pieces join seamlessly. Door posts cut flat at their tops: NO overhead lintel, NO overhead arch, NO bridge joining their tops.
+For doors in walls running top-to-bottom, the piece is seen EDGE-ON from above: a NARROW VERTICAL STRIP centered in its cell, showing frame and thin top edge of the closed leaf running from top to bottom, with a small front end face at its bottom. Do not depict a second front-facing door or turn the object diagonally. Maintain identical scale, material and orthographic view between each closed/open pair.
+
+STYLE: gritty hand-painted near-future cyberpunk as in the input. Worn metal, rust, scratched paint, distressed wood, dark caps. Small red/cyan neon accents only as actual little light sources. No decorative background illumination. Crisp usable sprite silhouettes.
+
+CELL CONTENTS IN READING ORDER:
+Row 1, sectional garage doors:
+1. Closed sectional garage door FRONT VIEW in a wall running left to right. Two full-wall-height frame posts on the left and right edges, cut flat on top, no lintel. Closed horizontally segmented garage leaf between posts.
+2. Same frame and materials FRONT VIEW, sectional garage door OPEN. Empty magenta opening between posts, no interior, no floor. Raised/retracted door out of passage.
+3. Closed sectional garage door EDGE-ON in wall running top-to-bottom, passage left-to-right: narrow vertical frame/door-edge strip at center, thin top edge of closed leaf runs top-to-bottom, small front face at bottom.
+4. Same EDGE-ON narrow frame strip, door OPEN, gap in the passage is pure magenta.
+Row 2, shipping container double doors:
+5. Closed corrugated shipping container double doors FRONT VIEW in a left-to-right wall, two full-height posts, flat cutaway tops, no lintel, closed double leaves with locking bars between.
+6. Same FRONT VIEW frame, double doors OPEN; leaves swung away from the passage, empty pure-magenta opening.
+7. Same closed shipping container double doors EDGE-ON in a top-to-bottom wall: narrow vertical strip showing frame and thin top edge, small front end face at bottom.
+8. Same EDGE-ON frame, double leaves swung OPEN, pure-magenta passage gap.
+Row 3, ancient wooden doors:
+9. Heavy ancient wooden door with iron bands and carved abstract nonalphabetic rune marks FRONT VIEW in a left-to-right wall, full-height left/right posts cut flat at top, no lintel, closed door between.
+10. Same FRONT VIEW frame and wooden door OPEN, empty pure-magenta opening.
+11. Same heavy ancient wood/iron door CLOSED EDGE-ON in a top-to-bottom wall: narrow vertical strip, thin top edge of leaf runs top-to-bottom, small front face at bottom.
+12. Same EDGE-ON frame, wood/iron door swung OPEN, gap pure magenta.
+Row 4, barricaded doors:
+13. Door barricaded with nailed planks FRONT VIEW in a left-to-right wall: full-height flat-cut left and right posts, no lintel, closed leaf with nailed planks attached to it.
+14. Same FRONT VIEW frame, barricaded door OPEN with planks moving with the leaf, empty pure-magenta opening.
+15. Same barricaded door CLOSED EDGE-ON in top-to-bottom wall: narrow vertical strip showing frame, leaf and nailed plank edges, small front end face at bottom.
+16. Same EDGE-ON narrow frame, barricaded leaf swung OPEN, pure-magenta passage gap.
+
+No extra pieces. No characters, creatures, text, letters, numbers, logos, labels, grid lines, decorative borders. No floors under sprites. Do not copy the full environment from the reference. Exactly 4 by 4 sprite arrangement with consistent margins.

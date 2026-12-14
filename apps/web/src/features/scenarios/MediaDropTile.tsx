@@ -6,15 +6,21 @@ import {
   acceptedTypes,
   catalogDragType,
   fileIssue,
+  slotFolders,
   type MediaSlot,
 } from "./media-drop";
 
-interface TileProps {
-  slot: MediaSlot;
+interface DropProps {
+  /** L’ambiance et le remplacement d’une image ont leur propre commande. */
+  slot: Exclude<MediaSlot, "ambience" | "shotImage">;
   scenarioId: string;
   media: Media[];
   openPicker: OpenMediaPicker;
   onAdd: (item: Media) => void;
+}
+
+interface TileProps extends DropProps {
+  slot: Exclude<DropProps["slot"], "plans">;
   preview?: () => string | undefined;
   current?: () => string | undefined;
   onRemove?: () => void;
@@ -36,34 +42,28 @@ const tileText = {
     action: "Ajouter des musiques",
     detail: "Pistes audio",
   },
-  plans: {
-    title: "Ajouter des plans",
-    action: "Ajouter des plans",
-    detail: "Images et vidéos",
+  reference: {
+    title: "Image de référence",
+    action: "Choisir une image de référence",
+    detail: "PNG, JPEG ou WebP",
   },
-} satisfies Record<MediaSlot, Record<"title" | "action" | "detail", string>>;
+} satisfies Record<
+  TileProps["slot"],
+  Record<"title" | "action" | "detail", string>
+>;
 
-export function MediaDropTile({
+/** Même choix et même dépôt pour les tuiles et les boutons d’insertion. */
+export function mediaDrop({
   slot,
   scenarioId,
   media,
   openPicker,
   onAdd,
-  preview,
-  current,
-  onRemove,
-}: TileProps) {
+}: DropProps) {
   const single = slot === "cover" || slot === "banner";
-  const text = tileText[slot];
   const types = acceptedTypes[slot];
   const catalogType = catalogDragType(scenarioId, slot);
   const choices = () => media.filter((item) => types.includes(item.type));
-  const currentName = () => {
-    const id = current?.();
-    return (
-      id && (media.find((item) => item.id === id)?.name ?? "Média supprimé")
-    );
-  };
   const hover = $<"ready" | "invalid">();
   const feedback = $("");
   const busy = $(false);
@@ -87,7 +87,12 @@ export function MediaDropTile({
       busy(true);
       try {
         for (const file of files) {
-          const item = await uploadMedia(scenarioId, media, file);
+          const item = await uploadMedia(
+            scenarioId,
+            media,
+            file,
+            slotFolders[slot],
+          );
           if (item) onAdd(item);
         }
       } finally {
@@ -98,7 +103,7 @@ export function MediaDropTile({
 
   function dragOver(event: DragEvent) {
     const data = event.dataTransfer;
-    if (!data) return;
+    if (!data || data.types.includes("text/x-reorder")) return;
     event.preventDefault();
     // Certains navigateurs masquent aussi les types MIME des fichiers avant le dépôt.
     const files = Array.from(data.items).filter((item) => item.kind === "file");
@@ -112,15 +117,52 @@ export function MediaDropTile({
   }
 
   function drop(event: DragEvent) {
+    const data = event.dataTransfer;
+    if (!data || data.types.includes("text/x-reorder")) return;
     event.preventDefault();
     hover(undefined);
-    const data = event.dataTransfer;
-    if (!data) return;
     if (data.types.includes(catalogType))
       addCatalogItem(data.getData(catalogType));
     else if (data.files.length) addFiles(Array.from(data.files));
     else feedback("Choisis un média compatible dans ce scénario.");
   }
+
+  return {
+    hover,
+    feedback,
+    busy,
+    pick: (label: string) =>
+      openPicker({
+        slot,
+        label,
+        choose: (item) => addCatalogItem(item.id),
+      }),
+    props: {
+      "data-drop": hover,
+      "aria-busy": busy,
+      onDragOver: dragOver,
+      onDragLeave(event: DragEvent) {
+        if (!(
+          event.relatedTarget instanceof Node &&
+          (event.currentTarget as Node).contains(event.relatedTarget)
+        ))
+          hover(undefined);
+      },
+      onDrop: drop,
+    },
+  };
+}
+
+export function MediaDropTile(props: TileProps) {
+  const { slot, media, preview, current, onRemove } = props;
+  const { hover, feedback, busy, pick, props: dropProps } = mediaDrop(props);
+  const text = tileText[slot];
+  const currentName = () => {
+    const id = current?.();
+    return (
+      id && (media.find((item) => item.id === id)?.name ?? "Média supprimé")
+    );
+  };
 
   async function remove() {
     const name = currentName();
@@ -136,20 +178,7 @@ export function MediaDropTile({
 
   return (
     <div class={`media-action media-action-${slot}`}>
-      <div
-        class={`media-tile media-tile-${slot}`}
-        data-drop={hover}
-        aria-busy={busy}
-        onDragOver={dragOver}
-        onDragLeave={(event) => {
-          if (!(
-            event.relatedTarget instanceof Node &&
-            event.currentTarget.contains(event.relatedTarget)
-          ))
-            hover(undefined);
-        }}
-        onDrop={drop}
-      >
+      <div class={`media-tile media-tile-${slot}`} {...dropProps}>
         <button
           type="button"
           class="media-tile-upload"
@@ -159,13 +188,7 @@ export function MediaDropTile({
               : text.action
           }
           title={text.action}
-          onClick={() =>
-            openPicker({
-              slot,
-              label: text.title,
-              choose: (item) => addCatalogItem(item.id),
-            })
-          }
+          onClick={() => pick(text.title)}
         >
           {() => {
             const src = preview?.();

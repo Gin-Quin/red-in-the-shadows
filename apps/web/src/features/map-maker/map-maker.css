@@ -1,0 +1,393 @@
+/* Créateur de cartes : palette à gauche, carte à droite. */
+.map-maker {
+  display: grid;
+  grid-template-columns: minmax(18rem, 26rem) 1fr;
+  gap: 1.2rem;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0.8rem clamp(0.65rem, 1.2vw, 1.3rem) 1rem;
+}
+.map-maker .line-icon {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  /* La palette défile seule ; la carte reste visible. */
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100vh - 5.5rem);
+  min-height: 0;
+  overflow-y: auto;
+}
+.map-palette .section-title h2 {
+  font-size: 2rem;
+}
+.map-maker .hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Onglets : icône et libellé, l’actif en cyan. */
+.map-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+.map-tabs .tool {
+  justify-content: center;
+  padding: 0.55rem 0.6rem;
+  font-size: 0.95rem;
+}
+.map-tabs .tool[aria-selected="true"],
+.map-add {
+  border-color: var(--cyan);
+  box-shadow:
+    inset 0 0 14px rgb(55 230 240 / 0.25),
+    0 0 10px rgb(55 230 240 / 0.35);
+}
+
+/* Sections du schéma : titre rayé, puis encadré. */
+.map-schema {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.map-heading {
+  /* Gap du parent (0.6rem) + marge = padding : 1.2rem de part et d’autre du trait. */
+  margin: 0.6rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgb(255 45 79 / 0.3);
+  font-size: 1.05rem;
+}
+.map-heading::before {
+  content: "/// ";
+  color: var(--red);
+}
+.map-brushes {
+  display: grid;
+  gap: 0.5rem;
+}
+.map-row {
+  display: grid;
+  grid-template-columns: 1.4rem 7rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.map-row > .line-icon {
+  color: var(--muted);
+}
+.map-brushes .tool {
+  min-width: 2.4rem;
+  justify-content: center;
+}
+
+/* « Sol nu » à droite du libellé, puis une ligne par élément et l’ajout, sur
+   toute la largeur. */
+.map-row > .tool.element {
+  justify-content: flex-start;
+}
+.map-element,
+.map-row > .map-add {
+  grid-column: 1 / -1;
+}
+/* Élément, sur une ligne, sans cadre : couleur, nom, type, référence,
+   retrait. L’élément peint est signalé sur sa pastille. */
+.map-element.element-tool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.map-element[data-active="true"] > .swatch {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.map-element input:not([type="file"]) {
+  flex: 1 1 0;
+  min-width: 6rem;
+  max-width: none;
+  padding: 0.35rem 0.5rem;
+}
+.map-element .swatch,
+.map-swatches .swatch {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0;
+  border-radius: 0.35rem;
+  corner-shape: bevel;
+  background: var(--swatch);
+  box-shadow: none;
+}
+/* Huit couleurs, sous la pastille qui les ouvre. */
+.map-swatches {
+  position-area: bottom span-right;
+  inset: auto;
+  margin: 0.35rem 0 0;
+  padding: 0.4rem;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.35rem;
+  border: 1px solid var(--red-dim);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  box-shadow: 0 0.5rem 1.5rem #000;
+}
+.map-swatches:popover-open {
+  display: grid;
+}
+.map-swatches .swatch[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+.map-element .kind-picker {
+  flex: none;
+  width: 7rem;
+  min-width: 0;
+}
+/* Emprise d’un sprite : à la ligne si le nom manque de place. */
+.map-element .size-picker {
+  width: 5.5rem;
+}
+.map-reference,
+.map-remove {
+  flex: none;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  padding: 0;
+  cursor: pointer;
+}
+/* Retrait discret : petite croix, sans cadre ni lueur. */
+.map-element .map-remove,
+.map-element .map-remove:hover {
+  width: 1.3rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+}
+.map-element .map-remove:hover {
+  color: var(--text);
+}
+.map-remove .line-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.map-reference img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Références du lieu : vignettes paysage, puis l’ajout. */
+.map-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.map-references .map-reference {
+  display: inline-flex;
+  gap: 0.5rem;
+  width: auto;
+  min-width: 6rem;
+  height: 4rem;
+  padding: 0 0.8rem;
+  overflow: hidden;
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.map-references .map-reference.add {
+  flex: 1 1 100%;
+  justify-content: center;
+  height: 2.4rem;
+  border: 1px dashed rgb(255 45 79 / 0.5);
+  border-radius: 0.4rem;
+  color: var(--muted);
+}
+.map-references .map-reference.add:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+.map-references .map-reference:not(.add) {
+  width: 6rem;
+  padding: 0;
+}
+.map-schema .button.map-add {
+  justify-content: center;
+  width: 100%;
+  font-size: 1.15rem;
+}
+
+.map-description {
+  width: 100%;
+}
+
+/* Encadrés cyan : « À savoir » et aide sous la carte. */
+.map-note,
+.map-help {
+  border: 1px solid rgb(55 230 240 / 0.55);
+  border-radius: 0.7rem;
+  corner-shape: bevel;
+  background: rgb(55 230 240 / 0.05);
+  box-shadow: inset 0 0 16px rgb(55 230 240 / 0.12);
+  font-size: 0.85rem;
+}
+.map-note {
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.9rem;
+}
+.map-note h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+.map-note .line-icon {
+  color: var(--cyan);
+}
+.map-note ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: square;
+}
+.map-note li::marker {
+  color: var(--cyan);
+}
+
+/* Sprites des portes et des objets. */
+.map-sprites {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0.35rem;
+  padding-right: 0.2rem;
+}
+.map-sprites button {
+  aspect-ratio: 1;
+  padding: 0.25rem;
+}
+.map-sprites img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Scène : barre d’outils, rendu, carte encadrée, aide. */
+.map-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+/* Une seule ligne dès que la place le permet. */
+.map-toolbar {
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.map-toolbar .button {
+  padding-inline: 0.8rem;
+  font-size: 0.9rem;
+}
+.map-stage .tool {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.95rem;
+}
+.map-separator {
+  align-self: stretch;
+  width: 1px;
+  margin: 0 0.2rem;
+  background: rgb(255 255 255 / 0.2);
+}
+.map-check,
+.map-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+.map-check {
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.map-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--cyan);
+}
+.map-size input {
+  width: 3.4rem;
+  padding-block: 0.45rem;
+}
+.map-render {
+  margin-left: auto;
+}
+.map-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.map-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.4rem;
+  border: 1px solid var(--red);
+  border-radius: 1.4rem;
+  corner-shape: bevel;
+  background: rgb(10 5 8 / 0.8);
+  box-shadow:
+    inset 0 0 26px rgb(255 45 79 / 0.18),
+    0 0 14px rgb(255 45 79 / 0.35);
+}
+.map-canvas {
+  display: block;
+  max-width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.map-help {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0.8rem 1.2rem;
+}
+.map-help .line-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--cyan);
+}
+@media (max-width: 50rem) {
+  .map-maker {
+    grid-template-columns: 1fr;
+  }
+  .map-palette {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* Placement initial : départs et créatures, dans une scène de combat. */
+.map-placement .token-picker {
+  flex: 1 1 100%;
+  min-width: 0;
+}

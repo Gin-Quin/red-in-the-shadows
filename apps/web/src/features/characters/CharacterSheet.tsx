@@ -293,6 +293,51 @@ function Slot(props: { type: SlotType; card?: SheetCard }) {
     </div>
   );
 }
+
+/** Une rangée de seize cartes ; les suivantes restent accessibles par pages. */
+function AbilityDeck({ cards = [] }: { cards?: (SheetCard | undefined)[] }) {
+  const page = $(0);
+  const pages = Math.max(1, Math.ceil(cards.length / 16));
+  return (
+    <section class="sheet-panel deck">
+      <h3>Capacités</h3>
+      <div class="deck-tools">
+        <small>Techniques, sorts, invocations et scripts</small>
+        {pages > 1 && (
+          <div class="deck-pages" role="group" aria-label="Pages des capacités">
+            <button
+              type="button"
+              aria-label="Capacités précédentes"
+              disabled={() => page() === 0}
+              onClick={() => page(page() - 1)}
+            >
+              ‹
+            </button>
+            <span aria-live="polite">{() => `${page() + 1} / ${pages}`}</span>
+            <button
+              type="button"
+              aria-label="Capacités suivantes"
+              disabled={() => page() === pages - 1}
+              onClick={() => page(page() + 1)}
+            >
+              ›
+            </button>
+          </div>
+        )}
+      </div>
+      <div class="slots" role="group" aria-label="Capacités du personnage">
+        {() =>
+          times(16).map((_, i) => (
+            <Slot
+              type={["ability", "Capacité", "ability"]}
+              card={cards[page() * 16 + i]}
+            />
+          ))
+        }
+      </div>
+    </section>
+  );
+}
 type Take = (glyph: SlotType[0]) => SheetCard | undefined;
 
 function Part(props: {
@@ -585,18 +630,7 @@ export function CharacterSheet(props: {
           </div>
         </div>
 
-        <section class="sheet-panel deck">
-          <h3>Capacités</h3>
-          <small>Techniques, sorts, invocations et scripts</small>
-          <div class="slots">
-            {times(16).map(() => (
-              <Slot
-                type={["ability", "Capacité", "ability"]}
-                card={take("ability")}
-              />
-            ))}
-          </div>
-        </section>
+        <AbilityDeck cards={who?.cards.ability} />
       </div>
     </div>
   );

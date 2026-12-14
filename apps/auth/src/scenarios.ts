@@ -1,7 +1,10 @@
 import {
   decodeScenario,
   encodeScenario,
+  maxLevelReferences,
+  maxMapElements,
   mediaUses,
+  referenceTypes,
   type Scenario,
 } from "../../../packages/game/src/scenario";
 
@@ -29,8 +32,15 @@ const MEDIA_TYPES = new Set([
   "audio/flac",
   "audio/webm",
 ]);
+/**
+ * Octets des références d’un rendu, au plus : le Worker les lit en mémoire
+ * (128 Mo) avant de les envoyer à OpenAI.
+ */
+const MAX_REFERENCE_BYTES = 50_000_000;
 /** Modèle d’images d’OpenAI le plus précis en édition ; taille libre. */
 const RENDER_MODEL = "gpt-image-2.6-sunburst";
+/** Planche des quatre vues d’un objet généré : 2 × 2 vues carrées. */
+const SPRITE_SIZE = "1024x1024";
 const noStore = { "Cache-Control": "no-store" };
 const error = (status: number, message: string) =>
   Response.json({ error: message }, { status, headers: noStore });
@@ -91,7 +101,7 @@ export async function scenarioApi(
         id,
         userId,
         title,
-        encodeScenario({ schemaVersion: 12, title, scenes: [] }),
+        encodeScenario({ schemaVersion: 22, title, chapters: [] }),
         now,
         now,
       )
@@ -165,6 +175,85 @@ export async function scenarioApi(
   return error(405, "Méthode non autorisée");
 }
 
+/** Dossier des rendus de carte de combat. */
+const RENDER_FOLDER = "Cartes de combat";
+
+/**
+ * Clé R2 d’un média : famille du type (`image`, `video`, `audio`), puis son
+ * dossier, jamais vide. Déplacer un média déplace donc son objet.
+ */
+export const assetKey = (
+  scenarioId: string,
+  { id, type, folder }: { id: string; type: string; folder: string },
+) => `scenarios/${scenarioId}/${type.split("/")[0]}/${folder}/${id}`;
+
+/** Nom de dossier : un seul segment de clé R2, 100 caractères au plus. */
+function folderName(value: unknown): string | undefined {
+  if (typeof value !== "string") return;
+  const name = value.trim();
+  if (
+    name &&
+    name.length <= 100 &&
+    name !== "." &&
+    name !== ".." &&
+    !/[/\\\p{Cc}]/u.test(name)
+  )
+    return name;
+}
+
+/** Étiquettes d’un média : 20 au plus, 32 caractères chacune, sans doublon. */
+function tagList(value: unknown): string[] | undefined {
+  if (!Array.isArray(value) || value.length > 20) return;
+  const tags = new Map<string, string>();
+  for (const tag of value) {
+    if (typeof tag !== "string") return;
+    const name = tag.trim().replace(/\s+/g, " ");
+    if (!name || name.length > 32 || /\p{Cc}/u.test(name)) return;
+    if (!tags.has(name.toLocaleLowerCase()))
+      tags.set(name.toLocaleLowerCase(), name);
+  }
+  return [...tags.values()];
+}
+
+/**
+ * Champs modifiables d’un média, validés et prêts pour D1 ; `undefined` si le
+ * corps est vide, contient un champ inconnu ou une valeur invalide. `sound`
+ * ne concerne que l’audio.
+ */
+function assetPatch(body: unknown, type: string) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return;
+  const patch: {
+    folder?: string;
+    name?: string;
+    tags?: string;
+    notes?: string;
+    favorite?: number;
+    sound?: number;
+  } = {};
+  for (const [key, value] of Object.entries(body)) {
+    if (key === "folder") {
+      patch.folder = folderName(value);
+      if (!patch.folder) return;
+    } else if (key === "name") {
+      const name = typeof value === "string" ? value.trim() : "";
+      if (!name || name.length > 200 || /\p{Cc}/u.test(name)) return;
+      patch.name = name;
+    } else if (key === "tags") {
+      const tags = tagList(value);
+      if (!tags) return;
+      patch.tags = JSON.stringify(tags);
+    } else if (key === "notes") {
+      if (typeof value !== "string" || value.length > 2000) return;
+      patch.notes = value.trim();
+    } else if (key === "favorite" || key === "sound") {
+      if (typeof value !== "boolean") return;
+      if (key === "sound" && !type.startsWith("audio/")) return;
+      patch[key] = Number(value);
+    } else return;
+  }
+  if (Object.keys(patch).length) return patch;
+}
+
 /** Range un média dans R2 puis dans le catalogue du scénario ; 201 et l’entrée. */
 async function storeAsset(
   db: D1Database,
@@ -174,26 +263,39 @@ async function storeAsset(
     name: string;
     type: string;
     size: number;
+    folder: string;
+    sound?: boolean;
     body: ReadableStream | Uint8Array;
   },
 ): Promise<Response> {
-  const { name, type, size, body } = media;
+  const { name, type, size, folder, body } = media;
+  const sound = !!media.sound && type.startsWith("audio/");
   const id = crypto.randomUUID();
-  const key = `scenarios/${scenarioId}/assets/${id}`;
+  const key = assetKey(scenarioId, { id, type, folder });
   await assets.put(key, body, { httpMetadata: { contentType: type } });
   try {
     await db
       .prepare(
-        `insert into "asset" ("id", "scenarioId", "name", "type", "size", "createdAt") values (?, ?, ?, ?, ?, ?)`,
+        `insert into "asset" ("id", "scenarioId", "name", "type", "size", "folder", "sound", "createdAt") values (?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .bind(id, scenarioId, name, type, size, Date.now())
+      .bind(id, scenarioId, name, type, size, folder, Number(sound), Date.now())
       .run();
   } catch (cause) {
     await assets.delete(key);
     throw cause;
   }
   return Response.json(
-    { id, name, type, size },
+    {
+      id,
+      name,
+      type,
+      size,
+      folder,
+      tags: [],
+      favorite: false,
+      notes: "",
+      sound,
+    },
     { status: 201, headers: noStore },
   );
 }
@@ -208,9 +310,13 @@ function pngSize(bytes: Uint8Array) {
 }
 
 /**
- * Rendu d’une carte de combat : le navigateur envoie le schéma (PNG) et ses
- * consignes ; OpenAI repeint le schéma à la même taille et l’image rejoint
- * les médias du scénario. L’appelant a vérifié le propriétaire.
+ * Rendu d’une carte de combat : le navigateur envoie le schéma (PNG), sa copie
+ * annotée de même taille, les IDs des images de référence dans l’ordre que
+ * cite le prompt, et ce prompt. Les références sont lues dans le catalogue du
+ * scénario. OpenAI repeint le schéma à la même taille et l’image rejoint les
+ * médias du scénario. Avec `kind=sprite`, ni schéma ni copie : une planche
+ * carrée des quatre vues d’un objet, en PNG sur fond magenta (détouré par le
+ * navigateur). L’appelant a vérifié le propriétaire.
  * ponytail: pas de quota ; en ajouter un si des comptes non fiables y accèdent.
  */
 async function renderMap(
@@ -222,36 +328,115 @@ async function renderMap(
 ): Promise<Response> {
   if (!key) return error(503, "Rendu indisponible : OPENAI_API_KEY manque");
   const form = await request.formData().catch(() => undefined);
+  const sprite = form?.get("kind") === "sprite";
   const image = form?.get("image");
+  const labels = form?.get("labels");
   const prompt = form?.get("prompt");
   const name = form?.get("name");
-  if (
-    !(image instanceof Blob) ||
-    typeof prompt !== "string" ||
-    typeof name !== "string"
-  )
-    return error(400, "Schéma ou consignes manquants");
-  if (image.size > 10_000_000 || prompt.length > 20_000)
-    return error(413, "Schéma trop volumineux");
-  const bytes = new Uint8Array(await image.arrayBuffer());
-  const size = pngSize(bytes);
-  if (!size) return error(400, "Le schéma doit être un PNG");
+  const references = form?.getAll("reference") ?? [];
+  if (typeof prompt !== "string" || typeof name !== "string")
+    return error(400, "Consignes manquantes");
+  if (prompt.length > 20_000) return error(413, "Consignes trop longues");
+  const schema: File[] = [];
+  let size = SPRITE_SIZE;
+  if (!sprite) {
+    if (!(image instanceof Blob) || !(labels instanceof Blob))
+      return error(400, "Schéma ou consignes manquants");
+    if (image.size > 10_000_000 || labels.size > 10_000_000)
+      return error(413, "Schéma trop volumineux");
+    const bytes = new Uint8Array(await image.arrayBuffer());
+    const labelBytes = new Uint8Array(await labels.arrayBuffer());
+    const found = pngSize(bytes);
+    const labelSize = pngSize(labelBytes);
+    if (
+      !found ||
+      labelSize?.width !== found.width ||
+      labelSize.height !== found.height
+    )
+      return error(
+        400,
+        "Le schéma et sa copie annotée : deux PNG de même taille",
+      );
+    size = `${found.width}x${found.height}`;
+    schema.push(
+      new File([bytes], "schema.png", { type: "image/png" }),
+      new File([labelBytes], "labels.png", { type: "image/png" }),
+    );
+  }
 
-  const body = new FormData();
-  body.set("model", RENDER_MODEL);
-  body.set("image", new File([bytes], "schema.png", { type: "image/png" }));
-  body.set("prompt", prompt);
-  body.set("size", `${size.width}x${size.height}`);
-  body.set("quality", "high");
-  body.set("output_format", "webp");
-  body.set("output_compression", "85");
+  // Références : images du catalogue de ce scénario, dans un format accepté.
+  if (
+    references.length > maxLevelReferences + maxMapElements ||
+    references.some(
+      (id) => typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id),
+    )
+  )
+    return error(400, "Références invalides");
+  const ids = [...new Set(references as string[])];
+  const { results: found } = ids.length
+    ? await db
+        .prepare(
+          `select "id", "type", "size", "folder" from "asset" where "scenarioId" = ? and "id" in (${ids.map(() => "?").join(", ")})`,
+        )
+        .bind(scenarioId, ...ids)
+        .all<{ id: string; type: string; size: number; folder: string }>()
+    : { results: [] };
+  const catalog = new Map(found.map((asset) => [asset.id, asset]));
+  if (ids.some((id) => !referenceTypes.includes(catalog.get(id)?.type ?? "")))
+    return error(400, "Référence inconnue ou dans un format refusé");
+  if (
+    found.reduce((total, asset) => total + asset.size, 0) > MAX_REFERENCE_BYTES
+  )
+    return error(413, "Références trop volumineuses");
+  const files = new Map<string, File>();
+  for (const asset of found) {
+    const { id, type } = asset;
+    const object = await assets.get(assetKey(scenarioId, asset));
+    if (!object) return error(400, "Référence introuvable");
+    const extension = type.split("/")[1];
+    files.set(
+      id,
+      new File([await object.arrayBuffer()], `${id}.${extension}`, { type }),
+    );
+  }
+
+  // Ordre des images : schéma, copie annotée, puis références, comme le
+  // prompt. Sans image, une génération simple.
+  const images = [
+    ...schema,
+    ...(references as string[]).map((id) => files.get(id)!),
+  ];
+  const format = sprite ? "png" : "webp";
+  const options = {
+    model: RENDER_MODEL,
+    prompt,
+    size,
+    quality: "high",
+    output_format: format,
+    ...(sprite ? {} : { output_compression: "85" }),
+  };
+  let body: FormData | string;
+  if (images.length) {
+    body = new FormData();
+    for (const [field, value] of Object.entries(options))
+      body.set(field, value);
+    for (const file of images) body.append("image[]", file);
+  } else body = JSON.stringify(options);
   let reason: string;
   try {
-    const response = await fetch("https://api.openai.com/v1/images/edits", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}` },
-      body,
-    });
+    const response = await fetch(
+      `https://api.openai.com/v1/images/${images.length ? "edits" : "generations"}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${key}`,
+          ...(typeof body === "string"
+            ? { "Content-Type": "application/json" }
+            : {}),
+        },
+        body,
+      },
+    );
     const result = (await response.json().catch(() => ({}))) as {
       data?: { b64_json?: string }[];
       error?: { message?: string };
@@ -262,9 +447,10 @@ async function renderMap(
         char.charCodeAt(0),
       );
       return storeAsset(db, assets, scenarioId, {
-        name: name.trim().slice(0, 200) || "Rendu.webp",
-        type: "image/webp",
+        name: name.trim().slice(0, 200) || `Rendu.${format}`,
+        type: `image/${format}`,
         size: file.length,
+        folder: RENDER_FOLDER,
         body: file,
       });
     }
@@ -278,11 +464,13 @@ async function renderMap(
 
 /**
  * Catalogue des médias d’un scénario : une ligne D1 par média, fichier dans R2
- * sous `scenarios/<id>/assets/`. L’appelant a vérifié le propriétaire et
- * fournit le contenu enregistré du scénario. Un média est immuable : le
- * remplacer, c’est en envoyer un nouveau. Le corps de POST est le fichier
- * brut, typé par `Content-Type` et nommé par `X-File-Name` (encodé URI).
- * PATCH range le média : `{ "folder": "Combat" }`, ou `null` pour la racine.
+ * sous `scenarios/<id>/<famille>/<dossier>/` (voir `assetKey`). L’appelant a
+ * vérifié le propriétaire et fournit le contenu enregistré du scénario. Un
+ * média est immuable : le remplacer, c’est en envoyer un nouveau. Le corps de
+ * POST est le fichier brut, typé par `Content-Type`, nommé par `X-File-Name`
+ * et rangé par `X-Folder` (encodés URI) ; `X-Sound: 1` range un fichier audio
+ * parmi les sons. PATCH modifie sa fiche (`folder`, `name`, `tags`, `notes`,
+ * `favorite`, `sound`, voir `assetPatch`) ; changer de dossier déplace l’objet.
  */
 async function assetApi(
   request: Request,
@@ -293,15 +481,22 @@ async function assetApi(
   content: ArrayBuffer | number[],
 ): Promise<Response> {
   const { method } = request;
-  const prefix = `scenarios/${scenarioId}/assets/`;
   if (!assetId && method === "GET") {
     const { results } = await db
       .prepare(
-        `select "id", "name", "type", "size", "folder" from "asset" where "scenarioId" = ? order by "createdAt"`,
+        `select "id", "name", "type", "size", "folder", "tags", "favorite", "notes", "sound" from "asset" where "scenarioId" = ? order by "createdAt"`,
       )
       .bind(scenarioId)
-      .all();
-    return Response.json(results, { headers: noStore });
+      .all<{ tags: string; favorite: number; sound: number }>();
+    return Response.json(
+      results.map((asset) => ({
+        ...asset,
+        tags: JSON.parse(asset.tags) as string[],
+        favorite: !!asset.favorite,
+        sound: !!asset.sound,
+      })),
+      { headers: noStore },
+    );
   }
   if (!assetId && method === "POST") {
     const type = request.headers.get("Content-Type") ?? "";
@@ -311,38 +506,73 @@ async function assetApi(
       return error(411, "Taille du média requise");
     if (size > MAX_ASSET_BYTES) return error(413, "Média trop volumineux");
     let name = "Média";
+    let folder: string | undefined;
     try {
       name =
         decodeURIComponent(request.headers.get("X-File-Name") ?? "")
           .trim()
           .slice(0, 200) || name;
+      folder = folderName(
+        decodeURIComponent(request.headers.get("X-Folder") ?? ""),
+      );
     } catch {}
+    if (!folder) return error(400, "Dossier requis");
     // Taille imposée : un envoi interrompu ou plus long échoue sans créer
     // d’objet, même si le corps arrive découpé par le proxy.
     return storeAsset(db, assets, scenarioId, {
       name,
       type,
       size,
+      folder,
+      sound: request.headers.get("X-Sound") === "1",
       body: request.body.pipeThrough(new FixedLengthStream(size)),
     });
   }
   if (!assetId || !/^[0-9a-f-]{36}$/.test(assetId))
     return error(404, "Média introuvable");
+  const asset = await db
+    .prepare(
+      `select "id", "type", "folder" from "asset" where "id" = ? and "scenarioId" = ?`,
+    )
+    .bind(assetId, scenarioId)
+    .first<{ id: string; type: string; folder: string }>();
+  if (!asset) return error(404, "Média introuvable");
+  const key = assetKey(scenarioId, asset);
   if (method === "PATCH") {
-    const { folder } = ((await request.json().catch(() => ({}))) ?? {}) as {
-      folder?: unknown;
-    };
-    if (folder !== null && typeof folder !== "string")
-      return error(400, "Dossier invalide");
-    const { meta } = await db
-      .prepare(
-        `update "asset" set "folder" = ? where "id" = ? and "scenarioId" = ?`,
-      )
-      .bind(folder?.trim().slice(0, 100) || null, assetId, scenarioId)
-      .run();
-    return meta.changes
-      ? new Response(null, { status: 204, headers: noStore })
-      : error(404, "Média introuvable");
+    const patch = assetPatch(
+      await request.json().catch(() => undefined),
+      asset.type,
+    );
+    if (!patch) return error(400, "Modification invalide");
+    const columns = Object.keys(patch);
+    const update = () =>
+      db
+        .prepare(
+          `update "asset" set ${columns.map((column) => `"${column}" = ?`).join(", ")} where "id" = ? and "scenarioId" = ?`,
+        )
+        .bind(...Object.values(patch), assetId, scenarioId)
+        .run();
+    if (patch.folder === undefined || patch.folder === asset.folder) {
+      await update();
+      return new Response(null, { status: 204, headers: noStore });
+    }
+    // R2 ne renomme pas : copie, catalogue, puis effacement de l’ancien objet.
+    const object = await assets.get(key);
+    if (!object) return error(404, "Média introuvable");
+    const target = assetKey(scenarioId, { ...asset, folder: patch.folder });
+    await assets.put(
+      target,
+      object.body.pipeThrough(new FixedLengthStream(object.size)),
+      { httpMetadata: { contentType: asset.type } },
+    );
+    try {
+      await update();
+    } catch (cause) {
+      await assets.delete(target);
+      throw cause;
+    }
+    await assets.delete(key);
+    return new Response(null, { status: 204, headers: noStore });
   }
   if (method === "DELETE") {
     // L’éditeur retire d’abord le média des scènes et enregistre.
@@ -355,12 +585,12 @@ async function assetApi(
       .bind(assetId, scenarioId)
       .run();
     if (!meta.changes) return error(404, "Média introuvable");
-    await assets.delete(prefix + assetId);
+    await assets.delete(key);
     return new Response(null, { status: 204, headers: noStore });
   }
   if (method !== "GET") return error(405, "Méthode non autorisée");
   // Range : les navigateurs lisent une vidéo par morceaux.
-  const object = await assets.get(prefix + assetId, {
+  const object = await assets.get(key, {
     range: request.headers,
     onlyIf: request.headers,
   });

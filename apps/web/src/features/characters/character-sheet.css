@@ -895,6 +895,30 @@
 .sheet .deck small {
   text-align: right;
 }
+.deck-tools,
+.deck-pages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6cqw;
+}
+.deck-pages button {
+  padding: 0 0.45cqw;
+  border: 1px solid var(--cyan);
+  background: var(--surface);
+  color: var(--cyan);
+  font: inherit;
+  cursor: pointer;
+}
+.deck-pages button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.deck-pages span {
+  min-width: 2.4cqw;
+  text-align: center;
+  font-size: 0.8cqw;
+}
 .deck .slots {
   grid-column: 1 / -1;
   display: grid;

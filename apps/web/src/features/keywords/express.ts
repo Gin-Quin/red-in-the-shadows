@@ -1,5 +1,6 @@
 import { basicActionArt } from "./basic-actions";
 import { spellCopy, techniqueCopy, type AbilityCopy } from "./ability-copy";
+import type { CombatPreviewCatalogs } from "../../lib/catalogs";
 import type {
   AttackProfile,
   BaseDefinition,
@@ -10,7 +11,7 @@ import type { EquipmentDefinition } from "../../../../../packages/game/src/catal
 import type { VehicleDefinition } from "../../../../../packages/game/src/catalogs/vehicles";
 import type { SpellDefinition } from "../../../../../packages/game/src/catalogs/spells";
 import type { TechniqueDefinition } from "../../../../../packages/game/src/catalogs/techniques";
-import type { Catalogs, Option } from "../../../../../packages/game/src/combat";
+import type { Option } from "../../../../../packages/game/src/combat";
 
 type Definition =
   | EquipmentDefinition
@@ -242,7 +243,13 @@ export function catalogExpress(def: Definition): ExpressCard | undefined {
   };
 }
 
-export function optionExpress(o: Option, catalogs: Catalogs): ExpressCard {
+export function optionExpress(
+  o: Option,
+  catalogs: Pick<
+    CombatPreviewCatalogs,
+    "equipment" | "spells" | "techniques" | "cyberware"
+  >,
+): ExpressCard {
   const def = o.source ? catalogs[o.source.family][o.source.id] : undefined;
   const fromCard = def && catalogExpress(def);
   let card: ExpressCard;
@@ -276,6 +283,9 @@ export function optionExpress(o: Option, catalogs: Catalogs): ExpressCard {
     def?.illustration ??
     catalogs.equipment[o.id]?.illustration ??
     catalogs.spells[o.id]?.illustration ??
+    (o.kind === "attack" && o.weapon
+      ? catalogs.cyberware[o.weapon]?.illustration
+      : undefined) ??
     (o.kind === "attack" && o.unarmed
       ? basicActionArt("Mains nues")
       : undefined);

@@ -1,0 +1,36 @@
+Use case: stylized-concept, reference-guided generation.
+Asset type: one square sprite sheet of 16 separate props for a tactical RPG battle map, theme "Usine et chantier".
+
+Input images: Image 1 is the finished battle-map reference for painting style, materials, lighting and especially exact camera projection. Image 2 is the existing sheet in this same series: match its rendering, detail level, object scale, pure magenta background and 4×4 layout exactly, replacing its subjects with the 16 new objects listed below. Both images are references, not content to reproduce.
+
+Style: gritty hand-painted near-future cyberpunk city where magic also exists. Worn and weathered materials, dark steel, wet concrete, scratched paint. Small red and cyan neon accents only on real light sources. Never use magenta or pink inside the objects.
+
+CAMERA — HIGHEST PRIORITY: orthographic three-quarter view from high above the bottom edge looking towards the top of the image, EXACTLY like the crates and blue container in Image 1. Only top face and front face visible on each object. Every vertical edge perfectly vertical, every horizontal edge perfectly horizontal. Zero perspective, zero vanishing point, zero left/right side faces, zero diagonal rotation of objects. Never eye-level. Rectangular objects have a perfectly axis-aligned rectangular top face above a perfectly axis-aligned front face. Use this same projection consistently for all 16 objects, including vehicles and machines. Non-box geometry may retain its natural curves and mechanical angles.
+
+Backdrop: perfectly flat, uniform pure magenta (#FF00FF) everywhere around the objects and through their openings, no gradient, no floor, no ground texture, no cast shadows on the background, no glow spill on background.
+
+Layout: square canvas, invisible grid of 4 columns × 4 rows of equal square cells, same layout as Image 2. Exactly 16 props, in reading order left-to-right then top-to-bottom. Each listed prop or listed grouped assembly is centered ALONE in its cell with generous empty magenta margins on every side. Nothing touches or crosses a cell border. Wide objects stay wide but shrink to fit their cell. Every object is complete and uncropped. Effects such as steam or welding sparks also fit inside their cell.
+
+Objects in exact cell order:
+Row 1:
+1. Heavy hydraulic press machine with warning stripes.
+2. Orange industrial robot arm on a pedestal.
+3. Industrial furnace with a glowing orange opening.
+4. Open vat of bubbling chemicals with a catwalk rail.
+Row 2:
+5. Industrial control panel with levers, buttons and gauges.
+6. Stack of steel I-beams, lengthwise across the image.
+7. Cement mixer with bags of cement.
+8. Small yellow excavator.
+Row 3:
+9. Stack of large concrete pipes.
+10. Pallet of concrete blocks.
+11. Prefab site office cabin, lengthwise across the image.
+12. Blue portable toilet cabin.
+Row 4:
+13. Welding station with gas bottles and sparks.
+14. Small cooling unit with a large fan and steam.
+15. Heap of scrap metal and machine parts.
+16. Electrical transformer with insulators and fence.
+
+Constraints: No text, letters, numbers, logos, labels, grid lines, frames, characters or creatures. No workers or welders. Preserve the reference series' visual identity and painting style. This is a new sheet containing exactly the requested new subjects.

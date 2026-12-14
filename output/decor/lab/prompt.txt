@@ -1,0 +1,34 @@
+Use case: style-transfer
+Asset type: single square 4 × 4 sprite sheet of 16 separate laboratory props for a tactical RPG battle map.
+Input images: Image 1 is the finished battle-map reference for painting style, materials, lighting and especially camera. Image 2 is the earlier sprite-sheet reference for rendering, detail level, scale, background and exact layout. Create a NEW laboratory sheet, preserving the visual identity of the series, replacing the earlier sheet's subjects with the laboratory subjects below.
+
+PRIMARY CAMERA REQUIREMENT: Copy exactly the orthographic elevated three-quarter camera of the crates and blue shipping container in Image 1. View from high above the bottom edge looking toward the top of the image. Only TOP and FRONT faces visible. Every upright structural edge perfectly vertical, every horizontal structural edge perfectly horizontal. Depth goes straight upward in the image. NO visible left or right side faces. NO perspective, NO vanishing point, NO isometric diagonal rotation, NO eye-level views. All 16 props have the SAME camera and are squarely aligned to the image.
+
+Backdrop: perfectly flat uniform pure magenta #FF00FF everywhere around and between the objects, including gaps and holes. No gradient, floor, ground texture, cast shadows on background, or glow spilling onto background. No magenta or pink inside objects.
+Layout: match Image 2 exactly: invisible 4 columns × 4 rows of equal square cells, one complete prop or requested prop group centered alone in each cell, reading order left to right then top to bottom. Wide generous empty magenta margin on ALL sides of EACH cell. Nothing touches or crosses cell borders. Wide props stay wide but shrink to fit their own square. Every prop complete and uncropped. Square canvas.
+Style: gritty hand-painted near-future cyberpunk city where magic also exists. Match Image 1's painting, weathered worn materials, dark steel, wet concrete, scratched paint. Match Image 2's crisp, detailed, isolated game-prop rendering and object scale. Small red and cyan neon accents ONLY at real light sources. Green luminous liquid only in the specified culture tanks. No background illumination spill.
+
+Exactly these subjects in this order:
+Row 1:
+1. White laboratory bench, lengthwise horizontally, with glassware, a microscope and screens.
+2. Chemical fume hood with glass sash and vials inside.
+3. Tall glass culture tank with green glowing liquid and bubbles.
+4. Tall glass tank holding a dark floating humanoid silhouette submerged in liquid; silhouette stays entirely inside the tank.
+Row 2:
+5. Shattered culture tank leaking green liquid, glass shards; all liquid and shards contained within its own cell, no floor patch beneath.
+6. Large industrial centrifuge with control panel.
+7. Cryogenic freezer with frost and cold vapour; restrained vapour contained within the prop's cell.
+8. Examination table with restraints and an overhead scanner arm.
+Row 3:
+9. Medical scanner ring with sliding bed, lengthwise.
+10. Glass-front cabinet of chemical bottles with hazard-symbol SHAPES only, no text.
+11. Decontamination shower cabin with yellow frame.
+12. Red and yellow biohazard waste bins together as one centered prop group.
+Row 4:
+13. Rack of transparent laboratory animal cages containing small rats; rats confined inside cages.
+14. Industrial robot arm on a base holding a vial.
+15. Steel cart with racks of sample tubes and a tablet.
+16. Containment pod with abstract runic engravings and a faint cyan magical glow confined to its surface.
+
+Constraints: NO text, letters, numbers, logos, labels, grid lines, frames, or standalone characters/creatures. The enclosed humanoid silhouette in cell 4 and enclosed rats in cell 13 are the only requested subject exceptions. Runic engravings are abstract decorative non-alphabetic marks, not readable letters. No extra props outside these 16 cells. Do not copy the old crates or barrels into the new sheet.
+

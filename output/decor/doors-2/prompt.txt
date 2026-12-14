@@ -1,0 +1,38 @@
+Mode: built-in image_gen
+Reference: /Users/madmat/code/red-in-the-shadows/output/cartes/essai-grille/peinte-v2.png
+
+INITIAL PROMPT
+
+Use case: style-transfer
+Asset type: one square sprite sheet of 16 modular door building pieces for a tactical RPG map assembled cell by cell.
+Input image 1: reference for painting style, materials, lighting and especially camera, not an image whose map layout should be reproduced. Replace the map scene with the requested isolated sprite sheet.
+
+Background: perfectly flat uniform pure magenta RGB(255,0,255), #FF00FF. It fills every pixel around the pieces and all empty door openings. No floor, ground, cast shadows, glow or gradients on the background. Never use magenta or pink within solid materials; frosted/tinted opaque glass never reveals the background.
+
+Layout: square canvas, invisible 4 columns by 4 rows of equal square cells. Exactly 16 pieces, reading order. Every piece centered alone in its cell with generous magenta margin on ALL sides. Consistent scale across closed/open pairs. No visible grid, labels or frames.
+
+Camera and geometry are the highest priority: match image 1's orthographic high three-quarter camera, viewed from above the bottom edge toward the top of the image. No perspective convergence, no isometric diagonal rotation. Vertical edges stay perfectly vertical, horizontal edges perfectly horizontal. Cutaway walls: each piece is a 2m wide wall block with a flat dark top cap visible from above, rectangular projected ratio 4 wide x 3 tall; directly below it the front vertical face has projected ratio 4 wide x 5 tall for the full 4m wall (4 x 2.5 for any low 2m wall). For front views, NO visible left/right side faces, only top caps and front faces. The outer left/right boundaries are perfectly straight vertical cuts so neighboring pieces can join seamlessly. No overhead lintel: two independent full-height frame posts cut flat at their tops.
+
+Orientation patterns repeat identically in all four rows:
+Column 1: front-view door CLOSED, wall runs left to right, passage front to back, two edge posts and closed door between them.
+Column 2: matching front-view door OPEN, same posts, empty opening is pure magenta. The swung/retracted leaf remains attached to its frame and inside its cell.
+Column 3: CLOSED door in a wall running from top to bottom of the map, passage left to right. Seen from the same high camera looking DOWN ON THE EDGE: narrow vertical strip centered in the cell, frame and thin top edge of the closed door run straight top to bottom; small front face only at the bottom. This is a true overhead edge view, NOT another broad frontal door, NOT a diagonally rotated door, and NOT a broad side elevation.
+Column 4: same narrow top-to-bottom frame strip but door OPEN, leaf swung away so the gap is pure magenta, same high camera and small bottom front face.
+
+Row 1, cells 1–4: massive ROUND VAULT DOOR, worn heavy dark industrial metal, bolts and locking hardware. Cell 1 closed front round vault door between cutaway frame posts; cell 2 same front vault open; cell 3 vault closed seen from above its thin edge running vertically; cell 4 same edge view vault open.
+Row 2, cells 5–8: SECURITY DOOR with small real illuminated badge reader. Cell 5 closed front; cell 6 same front open; cell 7 closed top-to-bottom wall edge view; cell 8 same edge view open.
+Row 3, cells 9–12: WHITE LAB AIRLOCK DOOR with YELLOW STRIPES, worn white painted metal. Cell 9 closed front; cell 10 same front open; cell 11 closed top-to-bottom wall edge view; cell 12 same edge view open.
+Row 4, cells 13–16: RUSTY BARRED SEWER GATE. Cell 13 closed front between cutaway posts, pure magenta visible between the bars; cell 14 same front gate swung open with pure magenta opening; cell 15 closed top-to-bottom wall edge view; cell 16 same edge view gate open.
+
+Style/medium: gritty detailed hand-painted near-future cyberpunk matching reference brushwork and distressed materials. Weathered concrete and metal, scratches, grime, rust. Small RED and CYAN neon accents only at actual light sources, confined to the sprite. Preserve clear silhouettes and modular cut boundaries.
+Text: none.
+Avoid: text, letters, numbers, logos, labels, grid lines, frames around cells, characters, creatures, floors, thresholds that cover the empty openings, ground planes, background texture, magenta bounce light, pink metal, cast shadows, diagonal/isometric wall orientations, visible outer side faces, lintels.
+
+FINAL REFINEMENT PROMPT
+
+Use case: precise-object-edit.
+Edit this 16-piece sprite sheet. Keep exactly the same 4x4 arrangement, door identities, paired closed/open states, gritty painted materials, orthographic axis-aligned camera, pure #FF00FF background and generous isolated margins.
+Targeted correction: REMOVE ALL OVERHEAD LINTELS AND ALL HORIZONTAL WALL BRIDGES above door openings. In columns 1 and 2, replace each full-width wall top with TWO SEPARATE upright cutaway wall posts at the left and right edges. Each post has a flat DARK RECTANGULAR TOP CAP visibly seen from high above, extending upward on the image; below it its vertical front face. The cap projection depth must be substantial: 3 units tall relative to the 5-unit front face height, not a shallow bevel. Outer left/right cuts remain perfectly vertical with no side faces. There must be PURE MAGENTA EMPTY SPACE between the two independent post caps above the door leaf/opening: never any lintel, arch, header, crossbeam or wall material connecting their tops. The round vault door leaf stays circular and has its own necessary hardware but no surrounding overhead wall bridge. The barred gate has no overhead arch joining the wall posts.
+In columns 3 and 4 retain the narrow straight top-to-bottom wall alignment and top-down edge view. Apply the same cutaway logic: disconnected front and back jamb sections with the closed door thin edge between them or the empty magenta gap for the open state. No overhead beam across the passage.
+Do not add floors or shadows. Keep the opaque uniform pure magenta background and magenta openings unchanged. No text.
+

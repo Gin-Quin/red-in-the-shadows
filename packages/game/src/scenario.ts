@@ -28,7 +28,10 @@ export interface Framing {
   zoom: number;
 }
 
-/** Étape d’un mouvement de caméra : rejoint ce cadrage en `seconds` secondes. */
+/**
+ * Étape d’un mouvement de caméra : rejoint ce cadrage en `seconds` secondes,
+ * au millième près (1,35 s). Sur le cadre Fin, 0 suit la fin du plan.
+ */
 export interface CameraStep extends Framing {
   seconds: number;
 }
@@ -44,6 +47,12 @@ export const cameraSeconds = (camera: Camera) =>
 
 /** Durée maximale d’un fondu, en millisecondes. */
 export const maxFade = 10_000;
+/** Durées d’un plan en secondes (affichage, étapes de caméra, effets) : au plus. */
+export const maxShotSeconds = 600;
+/** Durée d’affichage ou d’étape de caméra la plus courte, en secondes. */
+export const minShotSeconds = 0.01;
+/** Instant le plus tardif d’un sous-titre, en secondes : trois heures. */
+export const maxCinematicSeconds = 10_800;
 
 /** Transitions d’un plan, en millisecondes ; 0 : coupe franche. */
 export interface Fades {
@@ -63,23 +72,141 @@ export const shotDefaults = {
 };
 
 /**
+ * Texte d’une scène libre, montré en bas de l’écran comme un sous-titre : au
+ * MJ seul, ou aussi aux joueurs avec `players`.
+ */
+export interface Caption {
+  text: string;
+  players: boolean;
+}
+/** Caractères d’un sous-titre, au plus. */
+export const maxCaption = 500;
+
+/**
+ * Sous-titre d’une cinématique, indépendant des plans : il apparaît à `start`
+ * secondes de l’horloge de la cinématique et reste `seconds` secondes, au
+ * millième près. `speaker` : personne qui parle, montrée devant le texte.
+ */
+export interface Subtitle extends Caption {
+  id: string;
+  start: number;
+  seconds: number;
+  speaker?: string;
+}
+/** Sous-titres d’une cinématique, au plus. */
+export const maxSubtitles = 500;
+/** Caractères du nom de la personne qui parle, au plus. */
+export const maxSpeaker = 60;
+
+/**
+ * Effets visuels d’un plan, dessinés dans l’ordre de sa liste. Continus :
+ * tremblement de caméra à l’épaule (`shake`), parasites de télévision (`tv`),
+ * saccades (`steps` : la caméra, ou la vidéo, n’avance que par `rate` sauts
+ * par seconde). Ponctuels, à `at` secondes du début du plan : coup de zoom
+ * (`punch`, répété toutes les `every` secondes, 0 : une fois), flash et éclat
+ * lumineux de couleur (`flash`, `flare`), secousse (`quake`), coupure de signal
+ * (`zap`, changement de chaîne), perte de signal (`signalLoss`, jusqu’au noir),
+ * extinction d’une vieille télé (`tvOff`). Instants et durées en secondes, au
+ * millième près ; intensités et forces en %.
+ */
+export const shotEffectKinds = [
+  "shake",
+  "tv",
+  "steps",
+  "punch",
+  "flash",
+  "flare",
+  "quake",
+  "zap",
+  "signalLoss",
+  "tvOff",
+] as const;
+export type ShotEffectKind = (typeof shotEffectKinds)[number];
+/** Départ depuis le début du plan. Sans durée fixe, l’effet va jusqu’à sa fin. */
+export type ShotEffect = { id: string; at: number; duration?: number } & (
+  | { kind: "shake"; intensity: number; frequency: number }
+  | { kind: "tv"; intensity: number; frequency: number }
+  | { kind: "steps"; rate: number }
+  | { kind: "punch"; every: number; strength: number }
+  | { kind: "flash"; color: string }
+  | { kind: "flare"; color: string }
+  | { kind: "quake"; intensity: number }
+  | { kind: "zap" }
+  | { kind: "signalLoss" }
+  | { kind: "tvOff" }
+);
+/** Réglage numérique d’un effet. */
+export type EffectParam = Exclude<
+  {
+    [K in ShotEffectKind]: keyof Extract<ShotEffect, { kind: K }>;
+  }[ShotEffectKind],
+  "id" | "kind" | "color"
+>;
+/**
+ * Bornes de chaque réglage : intensité et force en %, fréquence en Hz,
+ * saccades par seconde, instants et durées en secondes.
+ */
+export const effectBounds: Record<EffectParam, [number, number]> = {
+  intensity: [1, 100],
+  strength: [1, 100],
+  frequency: [0.1, 30],
+  rate: [0.5, 60],
+  at: [0, maxShotSeconds],
+  every: [0, maxShotSeconds],
+  duration: [minShotSeconds, maxShotSeconds],
+};
+/** Effets d’un plan, au plus. */
+export const maxShotEffects = 8;
+
+/**
  * Plan d’une cinématique. `asset` : identifiant du fichier dans R2, rattaché au
  * scénario. Une vidéo avec `sound` interrompt la musique de fond. `vignette` :
- * bords assombris par-dessus l’image ou la vidéo.
+ * bords assombris par-dessus l’image ou la vidéo. `effects` : effets visuels
+ * empilés, absents si le plan n’en a pas. `seconds` : temps du plan sur
+ * l’horloge de la cinématique, au millième près ; le plan suivant démarre à
+ * sa fin, celle du dernier termine la cinématique. Une caméra plus courte
+ * s’arrête sur son cadre Fin ; une vidéo plus courte, sur sa dernière image.
  */
-export type Shot = Fades & { vignette: boolean } & (
-    | {
-        kind: "image";
-        id: string;
-        asset: string;
-        camera?: Camera;
-        /** Affichage en lecture auto, sans caméra ; sinon, durée de la caméra. */
-        seconds: number;
-      }
+export type Shot = Fades & {
+  vignette: boolean;
+  seconds: number;
+  effects?: ShotEffect[];
+} & (
+    | { kind: "image"; id: string; asset: string; camera?: Camera }
     | { kind: "video"; id: string; asset: string; sound: boolean }
   );
-/** Affichage d’une nouvelle image en lecture auto, en secondes. */
-export const imageSeconds = 5;
+/** Temps d’un nouveau plan, s’il n’a pas de longueur connue, en secondes. */
+export const shotSeconds = 5;
+/**
+ * Début de chaque plan sur l’horloge de la cinématique, en secondes au
+ * millième, puis sa fin.
+ */
+export function shotStarts(shots: readonly Pick<Shot, "seconds">[]): number[] {
+  const starts = [0];
+  for (const { seconds } of shots)
+    starts.push(Math.round((starts.at(-1)! + seconds) * 1000) / 1000);
+  return starts;
+}
+
+/** Temps restant dans un plan, au millième de seconde. */
+export const remainingSeconds = (seconds: number, at: number) =>
+  Math.round((seconds - at) * 1000) / 1000;
+
+/** Un départ laisse toujours au moins la durée minimale d’un effet. */
+export function fitEffect(effect: ShotEffect, seconds: number) {
+  effect.at = Math.min(effect.at, remainingSeconds(seconds, minShotSeconds));
+  if (effect.duration !== undefined)
+    effect.duration = Math.min(
+      effect.duration,
+      remainingSeconds(seconds, effect.at),
+    );
+}
+
+/** Un plan raccourci garde ses effets dans ses nouvelles bornes. */
+export function setShotSeconds(shot: Shot, seconds: number) {
+  shot.seconds = seconds;
+  for (const effect of shot.effects ?? []) fitEffect(effect, seconds);
+}
 
 interface SceneBase {
   id: string;
@@ -101,8 +228,15 @@ interface SceneBase {
 export const maxCellHeight = 2;
 /** Colonnes ou lignes d’un niveau, au plus. */
 export const maxMapSize = 40;
-/** Éléments par niveau, au plus : chacun a sa couleur dans le schéma. */
+/** Éléments par niveau, au plus : chacun a sa couleur dans l’éditeur. */
 export const maxMapElements = 12;
+/**
+ * Références du lieu par niveau, au plus. Avec le schéma, sa copie annotée et
+ * une référence par élément, le rendu reste sous les 16 images de l’API.
+ */
+export const maxLevelReferences = 2;
+/** Formats d’image que l’API d’images accepte en référence. */
+export const referenceTypes = ["image/png", "image/jpeg", "image/webp"];
 
 /** Case d’un niveau de combat. */
 export interface MapCell {
@@ -113,11 +247,78 @@ export interface MapCell {
   /** `MapElement.id` dessiné sur la case ; 0 : sol nu. */
   element: number;
 }
+/**
+ * Type d’un élément, qui règle son dessin dans le schéma et ses consignes de
+ * rendu : objet ou meuble fixe, mur, porte, liquide (bassin en creux),
+ * revêtement de sol (sans volume), ou sprite : objet généré à part, en quatre
+ * vues, posé par-dessus le rendu (`MapPiece`).
+ */
+export const elementKinds = [
+  "object",
+  "wall",
+  "door",
+  "liquid",
+  "floor",
+  "sprite",
+] as const;
+export type ElementKind = (typeof elementKinds)[number];
+
 /** Ce que le rendu dessine sur une case : « plancher », « grosse caisse »… */
 export interface MapElement {
-  /** De 1 à `maxMapElements` ; fixe sa couleur dans le schéma. */
+  /** De 1 à `maxMapElements` ; fixe sa couleur dans l’éditeur. */
   id: number;
   name: string;
+  kind: ElementKind;
+  /** Image de l’objet à dessiner, du catalogue du scénario. */
+  reference?: string;
+  /** Couleur dans le schéma (`#rrggbb`) ; à défaut, celle de son `id`. */
+  color?: string;
+  /** Sprite : emprise vue de face (orienté vers le bas), en cases. */
+  size?: { columns: number; rows: number };
+  /**
+   * Sprite : planche générée, du catalogue du scénario. 2 × 2 vues, dans
+   * l’ordre de `facings`, sur fond magenta.
+   */
+  sprite?: string;
+}
+/** Côté de la carte vers lequel un sprite est tourné ; ordre de sa planche. */
+export const facings = ["down", "right", "up", "left"] as const;
+export type Facing = (typeof facings)[number];
+/** Colonnes ou rangées d’un sprite, au plus. */
+export const maxSpriteSize = 3;
+/**
+ * Exemplaire d’un élément sprite posé par sa case en haut à gauche ; tourné à
+ * droite ou à gauche, il échange colonnes et rangées.
+ */
+export interface MapPiece {
+  element: number;
+  x: number;
+  y: number;
+  facing: Facing;
+}
+/** Emprise d’un sprite posé, selon son orientation. */
+export const pieceSize = (
+  size: { columns: number; rows: number } | undefined,
+  facing: Facing,
+): [number, number] => {
+  const { columns, rows } = size ?? { columns: 1, rows: 1 };
+  return facing === "down" || facing === "up"
+    ? [columns, rows]
+    : [rows, columns];
+};
+/**
+ * Sprite de décor posé par-dessus le rendu (apps/web/src/features/map-maker/
+ * decor.ts) : planche et identifiant du sprite dans la bibliothèque.
+ */
+export interface MapSprite {
+  sheet: string;
+  item: string;
+  x: number;
+  y: number;
+}
+/** Porte, sur une case : `item` sans orientation ni état (`door-service`). */
+export interface MapDoor extends MapSprite {
+  open: boolean;
 }
 /**
  * Jeton posé par le MJ sur une case d’un niveau : départ d’un joueur (le
@@ -144,6 +345,8 @@ export interface MapLevel {
   name: string;
   /** Lieu et ambiance, décrits au rendu. */
   description: string;
+  /** Images du lieu (style, matériaux, ambiance), envoyées au rendu. */
+  references: string[];
   columns: number;
   rows: number;
   elements: MapElement[];
@@ -153,10 +356,18 @@ export interface MapLevel {
   render?: string;
   /** Placement initial, une case chacun. */
   tokens: MapToken[];
+  /** Une porte par case au plus. */
+  doors: MapDoor[];
+  /** Objets, posés par leur case en haut à gauche. */
+  props: MapSprite[];
+  /** Sprites générés pour ce niveau, posés comme les objets. */
+  pieces: MapPiece[];
 }
 
 export type Scene =
-  | (SceneBase & { kind: "free" | "map" })
+  /** Une scène libre se montre comme un seul plan : sa couverture. */
+  | (SceneBase & { kind: "free"; caption?: Caption })
+  | (SceneBase & { kind: "map" })
   | (SceneBase & {
       kind: "combat";
       /** Dans l’ordre choisi par le MJ. */
@@ -166,20 +377,43 @@ export type Scene =
       kind: "cinematic";
       /** Plans que le MJ montre aux joueurs, dans l’ordre de préparation. */
       shots: Shot[];
-      /** Chaque plan passe au suivant à la fin de sa durée ou de sa vidéo. */
+      /** Dans l’ordre de leur début. */
+      subtitles: Subtitle[];
+      /**
+       * Les plans se suivent à l’horloge ; sinon, l’horloge attend la fin de
+       * chaque plan que le MJ passe au suivant.
+       */
       autoplay: boolean;
       /** Après le dernier plan, la cinématique reprend au premier. */
       loop: boolean;
+      /**
+       * Éditeur : saisie depuis le début du plan précédent ou depuis celui
+       * de la cinématique. Les autres plans gardent leur début.
+       */
+      relativeTiming: boolean;
     });
 
-/** Objet JS simple, enregistré en Codec ; scènes dans l’ordre choisi par le MJ. */
+/** Ensemble ordonné de scènes ; le titre peut rester vide. */
+export interface Chapter {
+  id: string;
+  title: string;
+  scenes: Scene[];
+}
+
+/** Objet JS simple, enregistré en Codec ; chapitres et scènes dans l’ordre choisi par le MJ. */
 export interface Scenario {
-  schemaVersion: 12;
+  schemaVersion: 22;
   title: string;
   /** Image de bannière, très large, montrée aussi dans la liste des scénarios. */
   banner?: string;
-  scenes: Scene[];
+  /** Résumé du scénario, pour le MJ. */
+  summary?: string;
+  chapters: Chapter[];
 }
+
+/** Toutes les scènes du scénario, chapitre après chapitre. */
+export const scenesOf = (scenario: Scenario): Scene[] =>
+  scenario.chapters.flatMap(({ scenes }) => scenes);
 
 const sceneFields = { id: "string", title: "string", notes: "string" } as const;
 const framing = object({ x: "uint", y: "uint", zoom: "uint" });
@@ -460,6 +694,385 @@ const scenesV12 = array(
     } satisfies Record<SceneKind, object>,
   }),
 );
+const levelV13Fields = {
+  ...levelV6Fields,
+  references: array("string"),
+  elements: array(
+    object({ id: "uint", name: "string", reference: optional("string") }),
+  ),
+  tokens,
+} as const;
+const scenesV13 = array(
+  union({
+    tagName: "kind",
+    tagType: "string",
+    variants: {
+      free: v12Fields,
+      map: v12Fields,
+      combat: { ...v12Fields, levels: array(object(levelV13Fields)) },
+      cinematic: {
+        ...v12Fields,
+        ...playback,
+        shots: array(
+          union({
+            tagName: "kind",
+            tagType: "string",
+            variants: {
+              image: { ...imageShotV11, ...fades, vignette: "boolean" },
+              video: { ...videoShot, ...fades, vignette: "boolean" },
+            },
+          }),
+        ),
+      },
+    } satisfies Record<SceneKind, object>,
+  }),
+);
+const elementFields = {
+  id: "uint",
+  name: "string",
+  reference: optional("string"),
+} as const;
+const levelV14Fields = {
+  ...levelV13Fields,
+  elements: array(
+    union({
+      tagName: "kind",
+      tagType: "string",
+      variants: {
+        object: elementFields,
+        wall: elementFields,
+        door: elementFields,
+        liquid: elementFields,
+        floor: elementFields,
+      } satisfies Record<Exclude<ElementKind, "sprite">, object>,
+    }),
+  ),
+} as const;
+const scenesV14 = array(
+  union({
+    tagName: "kind",
+    tagType: "string",
+    variants: {
+      free: v12Fields,
+      map: v12Fields,
+      combat: { ...v12Fields, levels: array(object(levelV14Fields)) },
+      cinematic: {
+        ...v12Fields,
+        ...playback,
+        shots: array(
+          union({
+            tagName: "kind",
+            tagType: "string",
+            variants: {
+              image: { ...imageShotV11, ...fades, vignette: "boolean" },
+              video: { ...videoShot, ...fades, vignette: "boolean" },
+            },
+          }),
+        ),
+      },
+    } satisfies Record<SceneKind, object>,
+  }),
+);
+const caption = optional(object({ text: "string", players: "boolean" }));
+const scenesV17 = array(
+  union({
+    tagName: "kind",
+    tagType: "string",
+    variants: {
+      free: { ...v12Fields, caption },
+      map: v12Fields,
+      combat: { ...v12Fields, levels: array(object(levelV14Fields)) },
+      cinematic: {
+        ...v12Fields,
+        ...playback,
+        shots: array(
+          union({
+            tagName: "kind",
+            tagType: "string",
+            variants: {
+              image: {
+                ...imageShotV11,
+                ...fades,
+                vignette: "boolean",
+                caption,
+              },
+              video: { ...videoShot, ...fades, vignette: "boolean", caption },
+            },
+          }),
+        ),
+      },
+    } satisfies Record<SceneKind, object>,
+  }),
+);
+const sprite = {
+  sheet: "string",
+  item: "string",
+  x: "uint",
+  y: "uint",
+} as const;
+const levelV18Fields = {
+  ...levelV13Fields,
+  elements: array(
+    union({
+      tagName: "kind",
+      tagType: "string",
+      variants: {
+        object: { ...elementFields, color: optional("string") },
+        wall: { ...elementFields, color: optional("string") },
+        door: { ...elementFields, color: optional("string") },
+        liquid: { ...elementFields, color: optional("string") },
+        floor: { ...elementFields, color: optional("string") },
+      } satisfies Record<Exclude<ElementKind, "sprite">, object>,
+    }),
+  ),
+  doors: array(object({ ...sprite, open: "boolean" })),
+  props: array(object(sprite)),
+} as const;
+const scenesV18 = array(
+  union({
+    tagName: "kind",
+    tagType: "string",
+    variants: {
+      free: { ...v12Fields, caption },
+      map: v12Fields,
+      combat: { ...v12Fields, levels: array(object(levelV18Fields)) },
+      cinematic: {
+        ...v12Fields,
+        ...playback,
+        shots: array(
+          union({
+            tagName: "kind",
+            tagType: "string",
+            variants: {
+              image: {
+                ...imageShotV11,
+                ...fades,
+                vignette: "boolean",
+                caption,
+              },
+              video: { ...videoShot, ...fades, vignette: "boolean", caption },
+            },
+          }),
+        ),
+      },
+    } satisfies Record<SceneKind, object>,
+  }),
+);
+const elementV19 = {
+  ...elementFields,
+  color: optional("string"),
+  size: optional(object({ columns: "uint", rows: "uint" })),
+  sprite: optional("string"),
+} as const;
+const levelV19Fields = {
+  ...levelV18Fields,
+  elements: array(
+    union({
+      tagName: "kind",
+      tagType: "string",
+      variants: {
+        object: elementV19,
+        wall: elementV19,
+        door: elementV19,
+        liquid: elementV19,
+        floor: elementV19,
+        sprite: elementV19,
+      } satisfies Record<ElementKind, object>,
+    }),
+  ),
+  pieces: array(
+    object({ element: "uint", x: "uint", y: "uint", facing: "string" }),
+  ),
+} as const;
+const scenesV19 = array(
+  union({
+    tagName: "kind",
+    tagType: "string",
+    variants: {
+      free: { ...v12Fields, caption },
+      map: v12Fields,
+      combat: { ...v12Fields, levels: array(object(levelV19Fields)) },
+      cinematic: {
+        ...v12Fields,
+        ...playback,
+        shots: array(
+          union({
+            tagName: "kind",
+            tagType: "string",
+            variants: {
+              image: {
+                ...imageShotV11,
+                ...fades,
+                vignette: "boolean",
+                caption,
+              },
+              video: { ...videoShot, ...fades, vignette: "boolean", caption },
+            },
+          }),
+        ),
+      },
+    } satisfies Record<SceneKind, object>,
+  }),
+);
+const timedEffect = {
+  id: "string",
+  at: "float64",
+  duration: "float64",
+} as const;
+const effects = optional(
+  array(
+    union({
+      tagName: "kind",
+      tagType: "string",
+      variants: {
+        shake: { id: "string", intensity: "uint", frequency: "float64" },
+        tv: { id: "string", intensity: "uint", frequency: "float64" },
+        steps: { id: "string", rate: "float64" },
+        punch: {
+          id: "string",
+          at: "float64",
+          every: "float64",
+          strength: "uint",
+        },
+        flash: { ...timedEffect, color: "string" },
+        flare: { ...timedEffect, color: "string" },
+        quake: { ...timedEffect, intensity: "uint" },
+        zap: timedEffect,
+        signalLoss: timedEffect,
+        tvOff: timedEffect,
+      },
+    }),
+  ),
+);
+// Durées des images et des étapes de caméra au millième : `float64`.
+const imageShotV20 = {
+  id: "string",
+  asset: "string",
+  camera: optional(
+    object({
+      from: framing,
+      steps: array(
+        object({ x: "uint", y: "uint", zoom: "uint", seconds: "float64" }),
+      ),
+    }),
+  ),
+  seconds: "float64",
+} as const;
+const scenesV20 = array(
+  union({
+    tagName: "kind",
+    tagType: "string",
+    variants: {
+      free: { ...v12Fields, caption },
+      map: v12Fields,
+      combat: { ...v12Fields, levels: array(object(levelV19Fields)) },
+      cinematic: {
+        ...v12Fields,
+        ...playback,
+        shots: array(
+          union({
+            tagName: "kind",
+            tagType: "string",
+            variants: {
+              image: {
+                ...imageShotV20,
+                ...fades,
+                vignette: "boolean",
+                caption,
+                effects,
+              },
+              video: {
+                ...videoShot,
+                ...fades,
+                vignette: "boolean",
+                caption,
+                effects,
+              },
+            },
+          }),
+        ),
+      },
+    } satisfies Record<SceneKind, object>,
+  }),
+);
+const timing = { relativeTiming: "boolean" } as const;
+const effectTiming = {
+  id: "string",
+  at: "float64",
+  duration: optional("float64"),
+} as const;
+const effectsV22 = optional(
+  array(
+    union({
+      tagName: "kind",
+      tagType: "string",
+      variants: {
+        shake: { ...effectTiming, intensity: "uint", frequency: "float64" },
+        tv: { ...effectTiming, intensity: "uint", frequency: "float64" },
+        steps: { ...effectTiming, rate: "float64" },
+        punch: { ...effectTiming, every: "float64", strength: "uint" },
+        flash: { ...effectTiming, color: "string" },
+        flare: { ...effectTiming, color: "string" },
+        quake: { ...effectTiming, intensity: "uint" },
+        zap: effectTiming,
+        signalLoss: effectTiming,
+        tvOff: effectTiming,
+      },
+    }),
+  ),
+);
+const scenesWithTiming = <E extends typeof effects | typeof effectsV22>(
+  effects: E,
+) =>
+  array(
+    union({
+      tagName: "kind",
+      tagType: "string",
+      variants: {
+        free: { ...v12Fields, caption },
+        map: v12Fields,
+        combat: { ...v12Fields, levels: array(object(levelV19Fields)) },
+        cinematic: {
+          ...v12Fields,
+          ...playback,
+          ...timing,
+          subtitles: array(
+            object({
+              id: "string",
+              start: "float64",
+              seconds: "float64",
+              speaker: optional("string"),
+              text: "string",
+              players: "boolean",
+            }),
+          ),
+          shots: array(
+            union({
+              tagName: "kind",
+              tagType: "string",
+              variants: {
+                image: {
+                  ...imageShotV20,
+                  ...fades,
+                  vignette: "boolean",
+                  effects,
+                },
+                video: {
+                  ...videoShot,
+                  seconds: "float64",
+                  ...fades,
+                  vignette: "boolean",
+                  effects,
+                },
+              },
+            }),
+          ),
+        },
+      } satisfies Record<SceneKind, object>,
+    }),
+  );
+const scenesV21 = scenesWithTiming(effects);
+const scenesV22 = scenesWithTiming(effectsV22);
 // Un schéma publié ne change plus : une évolution ajoute une variante
 // `schemaVersion` et migre au chargement.
 const scenarioSchema = union({
@@ -492,9 +1105,74 @@ const scenarioSchema = union({
     10: { title: "string", banner: optional("string"), scenes: scenesV10 },
     11: { title: "string", banner: optional("string"), scenes: scenesV11 },
     12: { title: "string", banner: optional("string"), scenes: scenesV12 },
+    13: { title: "string", banner: optional("string"), scenes: scenesV13 },
+    14: { title: "string", banner: optional("string"), scenes: scenesV14 },
+    15: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      scenes: scenesV14,
+    },
+    16: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV14 }),
+      ),
+    },
+    17: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV17 }),
+      ),
+    },
+    18: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV18 }),
+      ),
+    },
+    19: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV19 }),
+      ),
+    },
+    20: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV20 }),
+      ),
+    },
+    21: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV21 }),
+      ),
+    },
+    22: {
+      title: "string",
+      banner: optional("string"),
+      summary: optional("string"),
+      chapters: array(
+        object({ id: "string", title: "string", scenes: scenesV22 }),
+      ),
+    },
   },
 });
-const codec = createCodec(scenarioSchema);
+/** Encode sans valider : `encodeScenario` valide d’abord. Exporté pour les tests. */
+export const scenarioCodec = createCodec(scenarioSchema);
 type Stored = InferType<typeof scenarioSchema>;
 // Les interfaces explicites restent lisibles depuis le projet du Worker.
 true satisfies Scenario extends Stored ? true : never;
@@ -502,6 +1180,7 @@ true satisfies Scenario extends Stored ? true : never;
 const uuid = /^[0-9a-f-]{36}$/;
 // `stableIdPattern` de shared/ids, que le projet du Worker n’inclut pas.
 const stableId = /^[a-z0-9]+(?:[./:-][a-z0-9]+)*$/;
+const spriteId = /^[a-z0-9]+(?:-[a-z0-9]+){0,7}$/;
 const checkId = (id: string, what: string) => {
   if (!uuid.test(id)) throw new Error(`${what} ${id} : identifiant invalide`);
 };
@@ -510,9 +1189,69 @@ const checkRange = (value: number, min: number, max: number, what: string) => {
     throw new Error(`${what} : ${value} hors de ${min}–${max}`);
 };
 
+function checkCaption(caption: Caption | undefined) {
+  if (caption) checkRange(caption.text.length, 1, maxCaption, "Sous-titre");
+}
+
+function validateSubtitles(subtitles: Subtitle[], scene: string) {
+  checkRange(subtitles.length, 0, maxSubtitles, `Sous-titres de ${scene}`);
+  for (const subtitle of subtitles) {
+    checkId(subtitle.id, "Sous-titre");
+    // Vide juste après son ajout : il n’affiche rien.
+    checkRange(subtitle.text.length, 0, maxCaption, "Sous-titre");
+    if (subtitle.speaker !== undefined)
+      checkRange(subtitle.speaker.length, 1, maxSpeaker, "Personne qui parle");
+    checkRange(subtitle.start, 0, maxCinematicSeconds, "Début du sous-titre");
+    checkRange(
+      subtitle.seconds,
+      minShotSeconds,
+      maxShotSeconds,
+      "Durée du sous-titre",
+    );
+  }
+  assertUniqueIds(subtitles, `sous-titres de ${scene}`);
+}
+
+function validateEffects({ effects, id: shot, seconds }: Shot) {
+  if (!effects) return;
+  checkRange(effects.length, 0, maxShotEffects, `Effets du plan ${shot}`);
+  for (const effect of effects) {
+    checkId(effect.id, "Effet");
+    checkRange(
+      effect.at,
+      0,
+      remainingSeconds(seconds, minShotSeconds),
+      "Départ de l’effet",
+    );
+    if (effect.duration !== undefined)
+      checkRange(
+        effect.duration,
+        minShotSeconds,
+        remainingSeconds(seconds, effect.at),
+        "Durée de l’effet",
+      );
+    for (const [key, value] of Object.entries(effect)) {
+      if (key === "id" || key === "kind" || key === "at" || key === "duration")
+        continue;
+      if (key === "color") {
+        if (!/^#[0-9a-f]{6}$/i.test(value as string))
+          throw new Error(`Effet ${effect.id} : couleur invalide`);
+        continue;
+      }
+      const [min, max] = effectBounds[key as EffectParam];
+      checkRange(value as number, min, max, `Effet ${effect.kind} ${key}`);
+    }
+  }
+  assertUniqueIds(effects, `plan ${shot}`);
+}
+
 function validateLevel(level: MapLevel): void {
   checkId(level.id, "Niveau");
   if (level.render !== undefined) checkId(level.render, "Rendu");
+  checkRange(level.references.length, 0, maxLevelReferences, "Références");
+  for (const reference of level.references) checkId(reference, "Référence");
+  if (new Set(level.references).size !== level.references.length)
+    throw new Error(`Niveau ${level.id} : référence en double`);
   checkRange(level.columns, 1, maxMapSize, "Colonnes");
   checkRange(level.rows, 1, maxMapSize, "Lignes");
   if (level.cells.length !== level.columns * level.rows)
@@ -520,8 +1259,16 @@ function validateLevel(level: MapLevel): void {
       `Niveau ${level.id} : ${level.cells.length} cases pour ${level.columns} × ${level.rows}`,
     );
   const elements = new Set<number>();
-  for (const { id } of level.elements) {
+  for (const { id, reference, color, size, sprite } of level.elements) {
     checkRange(id, 1, maxMapElements, "Élément");
+    if (size) {
+      checkRange(size.columns, 1, maxSpriteSize, "Colonnes du sprite");
+      checkRange(size.rows, 1, maxSpriteSize, "Rangées du sprite");
+    }
+    if (sprite !== undefined) checkId(sprite, "Sprite");
+    if (color !== undefined && !/^#[0-9a-f]{6}$/i.test(color))
+      throw new Error(`Élément ${id} : couleur invalide`);
+    if (reference !== undefined) checkId(reference, "Référence");
     if (elements.has(id))
       throw new Error(`Niveau ${level.id} : élément ${id} en double`);
     elements.add(id);
@@ -544,13 +1291,41 @@ function validateLevel(level: MapLevel): void {
       throw new Error(`Jeton ${token.id} : identifiant stable invalide`);
   }
   assertUniqueIds(level.tokens, `niveau ${level.id}`);
+  // Les planches de décor vivent hors du paquet : leur existence n’est pas
+  // vérifiée ici, un sprite inconnu n’est simplement pas dessiné.
+  const doors = new Set<number>();
+  for (const sprite of [...level.doors, ...level.props]) {
+    checkRange(sprite.x, 0, level.columns - 1, "Décor x");
+    checkRange(sprite.y, 0, level.rows - 1, "Décor y");
+    if (!spriteId.test(sprite.sheet) || !spriteId.test(sprite.item))
+      throw new Error(`Niveau ${level.id} : sprite invalide`);
+  }
+  for (const { x, y } of level.doors) {
+    if (doors.has(y * level.columns + x))
+      throw new Error(`Niveau ${level.id} : deux portes sur une case`);
+    doors.add(y * level.columns + x);
+  }
+  checkRange(level.props.length, 0, level.columns * level.rows, "Objets");
+  checkRange(level.pieces.length, 0, level.columns * level.rows, "Sprites");
+  for (const { element, x, y, facing } of level.pieces) {
+    const found = level.elements.find(({ id }) => id === element);
+    if (found?.kind !== "sprite")
+      throw new Error(`Niveau ${level.id} : sprite ${element} inconnu`);
+    if (!facings.includes(facing))
+      throw new Error(`Niveau ${level.id} : orientation ${facing} inconnue`);
+    const [w, h] = pieceSize(found.size, facing);
+    checkRange(x, 0, level.columns - w, "Sprite x");
+    checkRange(y, 0, level.rows - h, "Sprite y");
+  }
 }
 
 export function validateScenario(scenario: Scenario): void {
   validateSchema(scenarioSchema, scenario);
-  if (scenario.schemaVersion !== 12) throw new Error("Version de scénario");
+  if (scenario.schemaVersion !== 22) throw new Error("Version de scénario");
   if (scenario.banner) checkId(scenario.banner, "Bannière");
-  for (const scene of scenario.scenes) {
+  for (const chapter of scenario.chapters) checkId(chapter.id, "Chapitre");
+  assertUniqueIds(scenario.chapters, "chapters");
+  for (const scene of scenesOf(scenario)) {
     checkId(scene.id, "Scène");
     if (scene.cover !== undefined) checkId(scene.cover, "Couverture");
     if (scene.ambience !== undefined) checkId(scene.ambience, "Ambiance");
@@ -561,15 +1336,17 @@ export function validateScenario(scenario: Scenario): void {
       for (const level of scene.levels) validateLevel(level);
       assertUniqueIds(scene.levels, `scène ${scene.id}`);
     }
+    if (scene.kind === "free") checkCaption(scene.caption);
     if (scene.kind !== "cinematic") continue;
+    validateSubtitles(scene.subtitles, scene.id);
     for (const shot of scene.shots) {
       checkId(shot.id, "Plan");
       checkId(shot.asset, "Média");
       checkRange(shot.fadeIn, 0, maxFade, "Fondu d’entrée");
       checkRange(shot.fadeOut, 0, maxFade, "Fondu de sortie");
-      if (shot.kind !== "image") continue;
-      checkRange(shot.seconds, 1, 600, "Durée d’affichage");
-      if (!shot.camera) continue;
+      checkRange(shot.seconds, minShotSeconds, maxShotSeconds, "Durée du plan");
+      validateEffects(shot);
+      if (shot.kind !== "image" || !shot.camera) continue;
       const { from, steps } = shot.camera;
       checkRange(steps.length, 1, maxCameraSteps, "Étapes de caméra");
       for (const { x, y, zoom } of [from, ...steps]) {
@@ -577,12 +1354,14 @@ export function validateScenario(scenario: Scenario): void {
         checkRange(y, 0, 100, "Caméra y");
         checkRange(zoom, 100, 400, "Zoom");
       }
-      for (const { seconds } of steps)
-        checkRange(seconds, 1, 600, "Durée de caméra");
+      for (const [index, { seconds }] of steps.entries()) {
+        if (seconds === 0 && index === steps.length - 1) continue;
+        checkRange(seconds, minShotSeconds, maxShotSeconds, "Durée de caméra");
+      }
     }
     assertUniqueIds(scene.shots, `scène ${scene.id}`);
   }
-  assertUniqueIds(scenario.scenes, "scenes");
+  assertUniqueIds(scenesOf(scenario), "scenes");
 }
 
 export type MediaKind = "image" | "video" | "audio";
@@ -592,22 +1371,32 @@ export function mediaUses(
 ): { asset: string; kind: MediaKind }[] {
   const uses: { asset: string; kind: MediaKind }[] = [];
   if (scenario.banner) uses.push({ asset: scenario.banner, kind: "image" });
-  for (const scene of scenario.scenes) {
+  for (const scene of scenesOf(scenario)) {
     if (scene.cover) uses.push({ asset: scene.cover, kind: "image" });
     if (scene.ambience) uses.push({ asset: scene.ambience, kind: "audio" });
     for (const asset of scene.playlist) uses.push({ asset, kind: "audio" });
     if (scene.kind === "cinematic")
       for (const { asset, kind } of scene.shots) uses.push({ asset, kind });
     if (scene.kind === "combat")
-      for (const { render } of scene.levels)
-        if (render) uses.push({ asset: render, kind: "image" });
+      for (const level of scene.levels) {
+        const images = [
+          level.render,
+          ...level.references,
+          ...level.elements.flatMap(({ reference, sprite }) => [
+            reference,
+            sprite,
+          ]),
+        ];
+        for (const asset of images)
+          if (asset) uses.push({ asset, kind: "image" });
+      }
   }
   return uses;
 }
 
 export function encodeScenario(scenario: Scenario): Uint8Array<ArrayBuffer> {
   validateScenario(scenario);
-  return codec.encode(scenario);
+  return scenarioCodec.encode(scenario);
 }
 
 type StoredV8 = Extract<Stored, { schemaVersion: 8 }>;
@@ -619,7 +1408,13 @@ type StoredV8 = Extract<Stored, { schemaVersion: 8 }>;
  * jetons.
  */
 function toV8(
-  stored: Exclude<Stored, { schemaVersion: 9 | 10 | 11 | 12 }>,
+  stored: Exclude<
+    Stored,
+    {
+      schemaVersion:
+        9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22;
+    }
+  >,
 ): StoredV8 {
   if (stored.schemaVersion === 8) return stored;
   if (stored.schemaVersion === 7) return { ...stored, schemaVersion: 8 };
@@ -668,19 +1463,24 @@ type OldShot = (
  * de `from` à `to` (une étape), une image n’a pas de durée et une cinématique
  * avance au clic, sans boucle.
  */
-function toV11(stored: Exclude<Stored, { schemaVersion: 12 }>): StoredV11 {
+function toV11(
+  stored: Exclude<
+    Stored,
+    { schemaVersion: 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 }
+  >,
+): StoredV11 {
   if (stored.schemaVersion === 11) return stored;
   const old =
     stored.schemaVersion === 9 || stored.schemaVersion === 10
       ? stored
       : toV8(stored);
-  const shot = (old: OldShot): Shot => {
+  const shot = (old: OldShot) => {
     const current = { ...shotDefaults, ...old };
     if (current.kind === "video") return current;
     const { camera, ...image } = current;
     return {
       ...image,
-      seconds: imageSeconds,
+      seconds: shotSeconds,
       ...(camera && {
         camera: {
           from: camera.from,
@@ -705,11 +1505,17 @@ function toV11(stored: Exclude<Stored, { schemaVersion: 12 }>): StoredV11 {
   };
 }
 
+type StoredV12 = Extract<Stored, { schemaVersion: 12 }>;
 /**
  * Avant la v12, la playlist démarre seule et boucle toujours : elle garde ce
  * comportement.
  */
-function migrate(stored: Stored): Scenario {
+function toV12(
+  stored: Exclude<
+    Stored,
+    { schemaVersion: 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 }
+  >,
+): StoredV12 {
   if (stored.schemaVersion === 12) return stored;
   const old = toV11(stored);
   return {
@@ -723,10 +1529,225 @@ function migrate(stored: Stored): Scenario {
   };
 }
 
+type StoredV13 = Extract<Stored, { schemaVersion: 13 }>;
+/** Avant la v13, un niveau de combat n’a pas d’images de référence. */
+function toV13(
+  stored: Exclude<
+    Stored,
+    { schemaVersion: 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 }
+  >,
+): StoredV13 {
+  if (stored.schemaVersion === 13) return stored;
+  const old = toV12(stored);
+  return {
+    ...old,
+    schemaVersion: 13,
+    scenes: old.scenes.map((scene) =>
+      scene.kind === "combat"
+        ? {
+            ...scene,
+            levels: scene.levels.map((level) => ({ ...level, references: [] })),
+          }
+        : scene,
+    ),
+  };
+}
+
+type StoredV14 = Extract<Stored, { schemaVersion: 14 }>;
+/** Avant la v14, un élément n’a pas de type : c’est un objet. */
+function toV14(
+  stored: Exclude<
+    Stored,
+    { schemaVersion: 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 }
+  >,
+): StoredV14 {
+  if (stored.schemaVersion === 14) return stored;
+  const old = toV13(stored);
+  return {
+    ...old,
+    schemaVersion: 14,
+    scenes: old.scenes.map((scene) =>
+      scene.kind === "combat"
+        ? {
+            ...scene,
+            levels: scene.levels.map((level) => ({
+              ...level,
+              elements: level.elements.map((element) => ({
+                ...element,
+                kind: "object" as const,
+              })),
+            })),
+          }
+        : scene,
+    ),
+  };
+}
+
+type StoredV15 = Extract<Stored, { schemaVersion: 15 }>;
+/** Avant la v15, un scénario n’a pas de résumé. */
+function toV15(
+  stored: Exclude<Stored, { schemaVersion: 16 | 17 | 18 | 19 | 20 | 21 | 22 }>,
+): StoredV15 {
+  if (stored.schemaVersion === 15) return stored;
+  return { ...toV14(stored), schemaVersion: 15 };
+}
+
+type StoredV16 = Extract<Stored, { schemaVersion: 16 }>;
+/**
+ * Avant la v16, les scènes ne sont pas groupées : elles forment un chapitre
+ * sans titre, identifié par sa première scène pour que le décodage reste
+ * déterministe.
+ */
+function toV16(
+  stored: Exclude<Stored, { schemaVersion: 17 | 18 | 19 | 20 | 21 | 22 }>,
+): StoredV16 {
+  if (stored.schemaVersion === 16) return stored;
+  const { scenes, ...old } = toV15(stored);
+  return {
+    ...old,
+    schemaVersion: 16,
+    chapters: scenes[0] ? [{ id: scenes[0].id, title: "", scenes }] : [],
+  };
+}
+
+type StoredV17 = Extract<Stored, { schemaVersion: 17 }>;
+/** Avant la v17, ni les plans ni les scènes libres n’ont de sous-titre. */
+function toV17(
+  stored: Exclude<Stored, { schemaVersion: 18 | 19 | 20 | 21 | 22 }>,
+): StoredV17 {
+  if (stored.schemaVersion === 17) return stored;
+  return { ...toV16(stored), schemaVersion: 17 };
+}
+
+type StoredV18 = Extract<Stored, { schemaVersion: 18 }>;
+/** Avant la v18, les niveaux n’ont ni portes ni objets de décor. */
+function toV18(
+  stored: Exclude<Stored, { schemaVersion: 19 | 20 | 21 | 22 }>,
+): StoredV18 {
+  if (stored.schemaVersion === 18) return stored;
+  const old = toV17(stored);
+  return {
+    ...old,
+    schemaVersion: 18,
+    chapters: old.chapters.map((chapter) => ({
+      ...chapter,
+      scenes: chapter.scenes.map((scene) =>
+        scene.kind === "combat"
+          ? {
+              ...scene,
+              levels: scene.levels.map((level) => ({
+                ...level,
+                doors: [],
+                props: [],
+              })),
+            }
+          : scene,
+      ),
+    })),
+  };
+}
+
+type StoredV19 = Extract<Stored, { schemaVersion: 19 }>;
+/** Avant la v19, les niveaux n’ont pas de sprites générés. */
+function toV19(
+  stored: Exclude<Stored, { schemaVersion: 20 | 21 | 22 }>,
+): StoredV19 {
+  if (stored.schemaVersion === 19) return stored;
+  const old = toV18(stored);
+  return {
+    ...old,
+    schemaVersion: 19,
+    chapters: old.chapters.map((chapter) => ({
+      ...chapter,
+      scenes: chapter.scenes.map((scene) =>
+        scene.kind === "combat"
+          ? {
+              ...scene,
+              levels: scene.levels.map((level) => ({ ...level, pieces: [] })),
+            }
+          : scene,
+      ),
+    })),
+  };
+}
+
+type StoredV20 = Extract<Stored, { schemaVersion: 20 }>;
+/**
+ * Avant la v20, un plan n’a pas d’effets, et ses durées d’affichage et de
+ * caméra sont des secondes entières : elles restent les mêmes.
+ */
+function toV20(stored: Exclude<Stored, { schemaVersion: 21 | 22 }>): StoredV20 {
+  if (stored.schemaVersion === 20) return stored;
+  return { ...toV19(stored), schemaVersion: 20 };
+}
+
+type StoredV21 = Extract<Stored, { schemaVersion: 21 }>;
+/**
+ * Avant la v21, une image dure le temps de sa caméra, sinon son affichage ;
+ * une vidéo dure jusqu’à sa fin, inconnue ici : elle reçoit `shotSeconds`. Le
+ * sous-titre d’un plan devient un sous-titre de la cinématique, sur tout le
+ * temps du plan, avec l’ID du plan. Les débuts se saisissent en absolu.
+ */
+function toV21(stored: Exclude<Stored, { schemaVersion: 22 }>): StoredV21 {
+  if (stored.schemaVersion === 21) return stored;
+  const old = toV20(stored);
+  return {
+    ...old,
+    schemaVersion: 21,
+    chapters: old.chapters.map((chapter) => ({
+      ...chapter,
+      scenes: chapter.scenes.map((scene) => {
+        if (scene.kind !== "cinematic") return scene;
+        const { shots: oldShots, ...rest } = scene;
+        const shots = oldShots.map(({ caption, ...shot }) => {
+          const seconds =
+            shot.kind === "video"
+              ? shotSeconds
+              : shot.camera
+                ? Math.round(cameraSeconds(shot.camera) * 1000) / 1000
+                : shot.seconds;
+          return { ...shot, seconds: Math.min(seconds, maxShotSeconds) };
+        });
+        const starts = shotStarts(shots);
+        const subtitles = oldShots.flatMap(({ caption, id }, index) =>
+          caption
+            ? [
+                {
+                  id,
+                  start: Math.min(starts[index]!, maxCinematicSeconds),
+                  seconds: shots[index]!.seconds,
+                  ...caption,
+                },
+              ]
+            : [],
+        );
+        return { ...rest, shots, subtitles, relativeTiming: false };
+      }),
+    })),
+  };
+}
+
+/** Les effets sans durée en v20/v21 vont jusqu’à la fin du plan. */
+function migrate(stored: Stored): Scenario {
+  if (stored.schemaVersion === 22) return stored as Scenario;
+  const old = toV21(stored);
+  for (const chapter of old.chapters)
+    for (const scene of chapter.scenes) {
+      if (scene.kind !== "cinematic") continue;
+      for (const shot of scene.shots)
+        for (const effect of shot.effects ?? []) {
+          const timed =
+            "at" in effect ? effect : Object.assign(effect, { at: 0 });
+          fitEffect(timed, shot.seconds);
+        }
+    }
+  return { ...old, schemaVersion: 22 } as Scenario;
+}
+
 /** Refuse tout contenu tronqué, prolongé ou invalide. */
 export function decodeScenario(bytes: Uint8Array): Scenario {
   const decoder = createDecoder(bytes);
-  const stored = codec.decode(decoder);
+  const stored = scenarioCodec.decode(decoder);
   if (decoder.pos !== bytes.length)
     throw new Error("Octets supplémentaires après le scénario");
   // Le type de scène est vérifié par validateSchema.

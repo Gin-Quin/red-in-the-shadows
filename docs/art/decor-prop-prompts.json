@@ -1,0 +1,2387 @@
+{
+  "note": "Sprites d’objets de décor posés sur les cartes de combat. Une case fait 2 m : un objet occupe une case entière ou plusieurs (size = colonnes × rangées). Planches de 4 × 4, lues de gauche à droite puis de haut en bas.",
+  "style": "Sprite sheet of 16 separate props for a tactical RPG battle map: gritty hand-painted near-future cyberpunk city where magic also exists, worn and weathered materials, dark steel, wet concrete, scratched paint, small red and cyan neon accents only on real light sources. Copy the painting style, materials, lighting and above all the camera of image 1, a finished battle map. Camera, most important: orthographic three-quarter view from high above the bottom edge, looking towards the top of the image, exactly like the crates and container of image 1. Only the top face and the front face of each object are visible; every vertical edge is perfectly vertical, every horizontal edge perfectly horizontal; no perspective, no vanishing point, no left or right side faces, never turned at an angle, never seen from eye level. Background: one perfectly flat, uniform pure magenta (#FF00FF) everywhere around the objects, no gradient, no floor, no ground texture, no cast shadow on the background, no glow spilling onto it. Never use magenta or pink inside the objects. Layout: an invisible grid of 4 columns × 4 rows of equal square cells; object N, in reading order (left to right, then top to bottom), is centered in cell N, alone, with a wide empty magenta margin on every side; nothing touches or crosses a cell border; wide objects stay wide but shrink to fit their cell. Each object is complete and uncropped. No text, letters, numbers, logos, labels, grid lines, frames, characters or creatures.",
+  "sheets": [
+    {
+      "id": "common",
+      "name": "Communs",
+      "items": [
+        {
+          "id": "cargo-crate",
+          "name": "Caisse de fret",
+          "size": [1, 1],
+          "subject": "single large orange steel-reinforced cargo crate with corner plates"
+        },
+        {
+          "id": "crate-stack",
+          "name": "Pile de caisses",
+          "size": [1, 1],
+          "subject": "two cargo crates stacked, the top one smaller and slightly offset"
+        },
+        {
+          "id": "cooler-crate",
+          "name": "Caisse isotherme",
+          "size": [1, 1],
+          "subject": "white insulated cold-storage crate with frost on the lid and a small cyan status light"
+        },
+        {
+          "id": "drum",
+          "name": "Fût métallique",
+          "size": [1, 1],
+          "subject": "one dented blue steel drum with hazard stripes"
+        },
+        {
+          "id": "drum-group",
+          "name": "Fûts groupés",
+          "size": [1, 1],
+          "subject": "cluster of four rusty steel drums standing together"
+        },
+        {
+          "id": "sack-pallet",
+          "name": "Palette de sacs",
+          "size": [1, 1],
+          "subject": "wooden pallet loaded with stacked grey canvas sacks, strapped"
+        },
+        {
+          "id": "dumpster",
+          "name": "Benne à ordures",
+          "size": [1, 1],
+          "subject": "green metal dumpster with lid half open, trash bags spilling"
+        },
+        {
+          "id": "rubble",
+          "name": "Tas de gravats",
+          "size": [1, 1],
+          "subject": "heap of broken concrete slabs with bent rebar sticking out"
+        },
+        {
+          "id": "jersey-barrier",
+          "name": "Barrière en béton",
+          "size": [1, 1],
+          "subject": "concrete jersey road barrier, red and white painted, chipped, seen lengthwise"
+        },
+        {
+          "id": "work-barrier",
+          "name": "Barrière de chantier",
+          "size": [1, 1],
+          "subject": "two yellow plastic work barriers with a small blinking amber light"
+        },
+        {
+          "id": "sandbags",
+          "name": "Sacs de sable",
+          "size": [1, 1],
+          "subject": "low curved wall of piled sandbags"
+        },
+        {
+          "id": "generator",
+          "name": "Groupe électrogène",
+          "size": [1, 1],
+          "subject": "portable diesel generator on a frame with exhaust pipe and cables"
+        },
+        {
+          "id": "electrical-cabinet",
+          "name": "Armoire électrique",
+          "size": [1, 1],
+          "subject": "tall grey electrical cabinet with warning sticker shapes, cable conduit and a red indicator light"
+        },
+        {
+          "id": "cable-reel",
+          "name": "Touret de câble",
+          "size": [1, 1],
+          "subject": "large wooden cable reel lying on its side with black cable wound around"
+        },
+        {
+          "id": "scaffold",
+          "name": "Échafaudage",
+          "size": [1, 1],
+          "subject": "single section of metal scaffolding tower with wooden planks"
+        },
+        {
+          "id": "fire-barrel",
+          "name": "Brasero",
+          "size": [1, 1],
+          "subject": "rusted barrel burning with orange flames and sparks"
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "name": "Rue et ruelle",
+      "items": [
+        {
+          "id": "vending-machine",
+          "name": "Distributeur automatique",
+          "size": [1, 1],
+          "subject": "drink vending machine with a glowing cyan front panel, scratched"
+        },
+        {
+          "id": "charging-post",
+          "name": "Borne de recharge",
+          "size": [1, 1],
+          "subject": "street charging post for electric vehicles with coiled cable and small screen"
+        },
+        {
+          "id": "street-lamp",
+          "name": "Lampadaire",
+          "size": [1, 1],
+          "subject": "tall street lamp post with a neon tube head, seen from above, base and pole visible"
+        },
+        {
+          "id": "bus-shelter",
+          "name": "Abribus",
+          "size": [2, 1],
+          "subject": "bus shelter with glass panels, bench and a lit advertising panel without text"
+        },
+        {
+          "id": "bench",
+          "name": "Banc public",
+          "size": [1, 1],
+          "subject": "metal public bench with anti-homeless armrests"
+        },
+        {
+          "id": "trash-bags",
+          "name": "Sacs-poubelle",
+          "size": [1, 1],
+          "subject": "pile of black and blue trash bags with a broken box"
+        },
+        {
+          "id": "hydrant",
+          "name": "Borne d’incendie",
+          "size": [1, 1],
+          "subject": "red fire hydrant with a small puddle around it, and a short bollard"
+        },
+        {
+          "id": "news-kiosk",
+          "name": "Kiosque",
+          "size": [1, 1],
+          "subject": "small closed street kiosk with metal shutter and holographic screen glow"
+        },
+        {
+          "id": "neon-sign",
+          "name": "Enseigne sur pied",
+          "size": [1, 1],
+          "subject": "free-standing sidewalk sign with red neon glyph shapes, no readable text"
+        },
+        {
+          "id": "parked-car",
+          "name": "Voiture garée",
+          "size": [2, 1],
+          "subject": "compact near-future sedan parked, side view lengthwise from high above, dark paint with rain drops"
+        },
+        {
+          "id": "burnt-car",
+          "name": "Épave brûlée",
+          "size": [2, 1],
+          "subject": "burnt-out car wreck, blackened and rusty, no wheels, lengthwise"
+        },
+        {
+          "id": "motorbike",
+          "name": "Moto",
+          "size": [1, 1],
+          "subject": "sleek motorbike on its kickstand, lengthwise"
+        },
+        {
+          "id": "delivery-scooter",
+          "name": "Scooter de livraison",
+          "size": [1, 1],
+          "subject": "delivery scooter with an insulated box on the back"
+        },
+        {
+          "id": "homeless-camp",
+          "name": "Abri de fortune",
+          "size": [1, 1],
+          "subject": "makeshift shelter of cardboard, tarp and an old mattress"
+        },
+        {
+          "id": "ramen-stall",
+          "name": "Échoppe de nouilles",
+          "size": [2, 1],
+          "subject": "street noodle stall with counter, steaming pots, red lanterns and a small awning"
+        },
+        {
+          "id": "ad-pillar",
+          "name": "Colonne publicitaire",
+          "size": [1, 1],
+          "subject": "cylindrical advertising pillar with glowing screens showing abstract shapes"
+        }
+      ]
+    },
+    {
+      "id": "night-market",
+      "name": "Marché de nuit",
+      "items": [
+        {
+          "id": "fruit-stall",
+          "name": "Étal de fruits",
+          "size": [1, 1],
+          "subject": "market stall with crates of colourful fruit under a tarp"
+        },
+        {
+          "id": "grill-stall",
+          "name": "Étal de grillades",
+          "size": [1, 1],
+          "subject": "street food stall with smoking charcoal grill and skewers"
+        },
+        {
+          "id": "electronics-stall",
+          "name": "Étal d’électronique",
+          "size": [1, 1],
+          "subject": "stall piled with second-hand electronics, screens, cables and circuit boards"
+        },
+        {
+          "id": "cyber-parts-stall",
+          "name": "Étal de pièces cyber",
+          "size": [1, 1],
+          "subject": "stall displaying second-hand cybernetic arms, eyes and implants on cloth"
+        },
+        {
+          "id": "noodle-cart",
+          "name": "Chariot à nouilles",
+          "size": [1, 1],
+          "subject": "mobile noodle cart with a steaming pot and a small lantern"
+        },
+        {
+          "id": "parasol-table",
+          "name": "Table sous parasol",
+          "size": [1, 1],
+          "subject": "plastic table with four stools under a faded parasol"
+        },
+        {
+          "id": "animal-cages",
+          "name": "Cages d’animaux",
+          "size": [1, 1],
+          "subject": "stacked small cages with birds and lizards"
+        },
+        {
+          "id": "spice-stall",
+          "name": "Étal d’épices",
+          "size": [1, 1],
+          "subject": "stall with sacks and bowls of colourful spices"
+        },
+        {
+          "id": "fish-stall",
+          "name": "Étal de poisson",
+          "size": [1, 1],
+          "subject": "fish stall with ice trays and hanging lamp"
+        },
+        {
+          "id": "clothes-rack",
+          "name": "Portant de vêtements",
+          "size": [1, 1],
+          "subject": "rolling clothes rack with jackets and a mirror"
+        },
+        {
+          "id": "talisman-stall",
+          "name": "Étal de talismans",
+          "size": [1, 1],
+          "subject": "stall of charms, crystals, bones and hanging talismans, faint cyan glow"
+        },
+        {
+          "id": "lantern-pole",
+          "name": "Mât à lanternes",
+          "size": [1, 1],
+          "subject": "wooden pole with strings of red paper lanterns"
+        },
+        {
+          "id": "produce-crates",
+          "name": "Cagettes",
+          "size": [1, 1],
+          "subject": "stack of wooden produce crates with vegetables"
+        },
+        {
+          "id": "tea-stand",
+          "name": "Stand de thé",
+          "size": [1, 1],
+          "subject": "small tea stand with kettle, cups and a bench"
+        },
+        {
+          "id": "generator-cart",
+          "name": "Chariot générateur",
+          "size": [1, 1],
+          "subject": "hand cart with a small humming generator and tangled extension cords"
+        },
+        {
+          "id": "awning-stall",
+          "name": "Grand étal bâché",
+          "size": [2, 1],
+          "subject": "long market stall under a striped tarp awning with assorted goods"
+        }
+      ]
+    },
+    {
+      "id": "warehouse",
+      "name": "Entrepôt et docks",
+      "items": [
+        {
+          "id": "container",
+          "name": "Conteneur",
+          "size": [3, 1],
+          "subject": "blue corrugated shipping container, lengthwise"
+        },
+        {
+          "id": "container-open",
+          "name": "Conteneur ouvert",
+          "size": [3, 1],
+          "subject": "red shipping container with front doors open showing dark interior and boxes"
+        },
+        {
+          "id": "forklift",
+          "name": "Chariot élévateur",
+          "size": [1, 1],
+          "subject": "yellow forklift with raised forks"
+        },
+        {
+          "id": "pallet-jack",
+          "name": "Transpalette",
+          "size": [1, 1],
+          "subject": "hand pallet jack carrying a wrapped pallet"
+        },
+        {
+          "id": "pallet-rack",
+          "name": "Rayonnage à palettes",
+          "size": [2, 1],
+          "subject": "tall industrial pallet rack with orange beams loaded with boxes, lengthwise"
+        },
+        {
+          "id": "wrapped-pallet",
+          "name": "Palette filmée",
+          "size": [1, 1],
+          "subject": "pallet of boxes wrapped in shiny plastic film"
+        },
+        {
+          "id": "delivery-drone",
+          "name": "Drone de livraison",
+          "size": [1, 1],
+          "subject": "large cargo drone landed on its skids, four rotors"
+        },
+        {
+          "id": "cargo-net",
+          "name": "Filet de fret",
+          "size": [1, 1],
+          "subject": "bundle of goods held in a cargo net with a crane hook"
+        },
+        {
+          "id": "bollard",
+          "name": "Bitte d’amarrage",
+          "size": [1, 1],
+          "subject": "iron mooring bollard with coiled thick rope"
+        },
+        {
+          "id": "tank",
+          "name": "Citerne",
+          "size": [1, 1],
+          "subject": "vertical steel liquid tank with ladder and valves"
+        },
+        {
+          "id": "conveyor",
+          "name": "Tapis roulant",
+          "size": [2, 1],
+          "subject": "industrial conveyor belt section with boxes, lengthwise"
+        },
+        {
+          "id": "scanner-gate",
+          "name": "Portique scanner",
+          "size": [1, 1],
+          "subject": "cargo scanner arch with cyan scanning light"
+        },
+        {
+          "id": "tool-cart",
+          "name": "Servante d’atelier",
+          "size": [1, 1],
+          "subject": "red rolling tool cart with drawers and tools on top"
+        },
+        {
+          "id": "chain-hoist",
+          "name": "Palan",
+          "size": [1, 1],
+          "subject": "mobile gantry with a chain hoist lifting a crate"
+        },
+        {
+          "id": "crate-row",
+          "name": "Rangée de caisses",
+          "size": [2, 1],
+          "subject": "row of wooden and steel crates of mixed sizes, lengthwise"
+        }
+      ]
+    },
+    {
+      "id": "garage",
+      "name": "Parking et garage",
+      "items": [
+        {
+          "id": "van",
+          "name": "Fourgon",
+          "size": [1, 2],
+          "subject": "boxy delivery van, facing the viewer, scratched white paint"
+        },
+        {
+          "id": "sports-car",
+          "name": "Voiture de sport",
+          "size": [1, 2],
+          "subject": "low sleek sports car with red light strip, lengthwise"
+        },
+        {
+          "id": "suv",
+          "name": "4×4 blindé",
+          "size": [1, 2],
+          "subject": "armoured black SUV with tinted windows, lengthwise"
+        },
+        {
+          "id": "car-lift",
+          "name": "Pont élévateur",
+          "size": [1, 2],
+          "subject": "car lift raising a car with no wheels, lengthwise"
+        },
+        {
+          "id": "workbench",
+          "name": "Établi",
+          "size": [1, 1],
+          "subject": "workbench with a vice, tools and a pegboard"
+        },
+        {
+          "id": "tire-stack",
+          "name": "Pile de pneus",
+          "size": [1, 1],
+          "subject": "stacks of old tyres"
+        },
+        {
+          "id": "oil-drums",
+          "name": "Bidons d’huile",
+          "size": [1, 1],
+          "subject": "oil drums and jerrycans with a dark oil stain"
+        },
+        {
+          "id": "compressor",
+          "name": "Compresseur",
+          "size": [1, 1],
+          "subject": "red air compressor on wheels with coiled hose"
+        },
+        {
+          "id": "engine-stand",
+          "name": "Moteur sur chevalet",
+          "size": [1, 1],
+          "subject": "car engine block mounted on a repair stand"
+        },
+        {
+          "id": "toll-booth",
+          "name": "Guérite de péage",
+          "size": [1, 1],
+          "subject": "small parking toll booth with window and barrier arm"
+        },
+        {
+          "id": "bike-rack",
+          "name": "Motos alignées",
+          "size": [2, 1],
+          "subject": "two motorbikes parked side by side, lengthwise"
+        },
+        {
+          "id": "spray-booth",
+          "name": "Cabine de peinture",
+          "size": [1, 1],
+          "subject": "paint station with spray guns, cans and a car door on a stand"
+        },
+        {
+          "id": "parts-shelf",
+          "name": "Étagère de pièces",
+          "size": [1, 1],
+          "subject": "metal shelf with car parts, boxes and headlights"
+        },
+        {
+          "id": "ev-charger",
+          "name": "Chargeur rapide",
+          "size": [1, 1],
+          "subject": "fast charging station for vehicles with thick cable"
+        },
+        {
+          "id": "chop-pile",
+          "name": "Pièces détachées",
+          "size": [1, 1],
+          "subject": "pile of dismantled car parts: doors, bumpers and wheels"
+        }
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": "Bureaux corpo",
+      "items": [
+        {
+          "id": "desk-terminal",
+          "name": "Bureau et terminal",
+          "size": [1, 1],
+          "subject": "sleek white office desk with a holographic screen and office chair"
+        },
+        {
+          "id": "desk-cluster",
+          "name": "Îlot de bureaux",
+          "size": [2, 1],
+          "subject": "cluster of four connected open-space desks with screens and chairs"
+        },
+        {
+          "id": "executive-desk",
+          "name": "Bureau de direction",
+          "size": [2, 1],
+          "subject": "large dark executive desk with leather chair and a holographic display"
+        },
+        {
+          "id": "meeting-table",
+          "name": "Table de réunion",
+          "size": [2, 1],
+          "subject": "long glass meeting table with chairs and a holographic projector in the centre"
+        },
+        {
+          "id": "printer",
+          "name": "Imprimante",
+          "size": [1, 1],
+          "subject": "large office printer-copier with paper trays"
+        },
+        {
+          "id": "water-cooler",
+          "name": "Fontaine à eau",
+          "size": [1, 1],
+          "subject": "water cooler next to a tall potted plant"
+        },
+        {
+          "id": "potted-plant",
+          "name": "Plante en pot",
+          "size": [1, 1],
+          "subject": "large designer pot with a sculpted tree"
+        },
+        {
+          "id": "lounge-sofa",
+          "name": "Canapé d’attente",
+          "size": [2, 1],
+          "subject": "modern grey waiting sofa with low table"
+        },
+        {
+          "id": "file-cabinets",
+          "name": "Armoires à dossiers",
+          "size": [1, 1],
+          "subject": "row of locked grey filing cabinets"
+        },
+        {
+          "id": "holo-kiosk",
+          "name": "Borne holographique",
+          "size": [1, 1],
+          "subject": "information kiosk projecting an abstract holographic logo shape"
+        },
+        {
+          "id": "security-gate",
+          "name": "Portique de sécurité",
+          "size": [1, 1],
+          "subject": "glass turnstile security gate with badge reader"
+        },
+        {
+          "id": "corporate-sculpture",
+          "name": "Sculpture d’entreprise",
+          "size": [1, 1],
+          "subject": "abstract chrome sculpture on a black plinth"
+        },
+        {
+          "id": "coffee-station",
+          "name": "Machine à café",
+          "size": [1, 1],
+          "subject": "coffee station counter with espresso machine and cups"
+        },
+        {
+          "id": "trophy-cabinet",
+          "name": "Vitrine",
+          "size": [1, 1],
+          "subject": "glass display cabinet with awards and product prototypes"
+        }
+      ]
+    },
+    {
+      "id": "server-room",
+      "name": "Salle serveur",
+      "items": [
+        {
+          "id": "server-rack",
+          "name": "Baie de serveurs",
+          "size": [1, 1],
+          "subject": "black server rack with rows of blinking cyan and green lights"
+        },
+        {
+          "id": "server-row",
+          "name": "Rangée de baies",
+          "size": [2, 1],
+          "subject": "row of three server racks with blinking lights, lengthwise"
+        },
+        {
+          "id": "cooling-unit",
+          "name": "Climatiseur",
+          "size": [1, 1],
+          "subject": "large precision cooling unit with fans and vents"
+        },
+        {
+          "id": "admin-console",
+          "name": "Console d’administration",
+          "size": [1, 1],
+          "subject": "admin console with three monitors, keyboard and chair"
+        },
+        {
+          "id": "network-cabinet",
+          "name": "Armoire réseau",
+          "size": [1, 1],
+          "subject": "open network cabinet overflowing with coloured patch cables"
+        },
+        {
+          "id": "ups",
+          "name": "Onduleur",
+          "size": [1, 1],
+          "subject": "bank of heavy battery units with status lights"
+        },
+        {
+          "id": "data-core",
+          "name": "Cœur de données",
+          "size": [1, 1],
+          "subject": "cylindrical data core with glowing cyan rings and heavy cables"
+        },
+        {
+          "id": "liquid-cooling",
+          "name": "Réservoir de refroidissement",
+          "size": [1, 1],
+          "subject": "transparent liquid-cooling tank with glowing blue coolant and pipes"
+        },
+        {
+          "id": "hacker-rig",
+          "name": "Poste de hacker",
+          "size": [1, 1],
+          "subject": "improvised hacking rig: laptop, deck, tangled cables and energy drink cans on a crate"
+        },
+        {
+          "id": "cable-bundle",
+          "name": "Faisceau de câbles",
+          "size": [1, 1],
+          "subject": "thick bundle of cables coming out of an open floor tile"
+        },
+        {
+          "id": "quantum-unit",
+          "name": "Unité quantique",
+          "size": [1, 1],
+          "subject": "cryogenic quantum computer cylinder with frost and gold tubes"
+        },
+        {
+          "id": "tape-library",
+          "name": "Bibliothèque de bandes",
+          "size": [1, 1],
+          "subject": "archive storage cabinet with robotic arm and data cartridges"
+        },
+        {
+          "id": "fire-suppression",
+          "name": "Bouteilles d’extinction",
+          "size": [1, 1],
+          "subject": "row of red fire suppression gas cylinders with pipes"
+        },
+        {
+          "id": "antenna-mast",
+          "name": "Antenne",
+          "size": [1, 1],
+          "subject": "communications antenna mast with dishes on a base"
+        },
+        {
+          "id": "maintenance-drone",
+          "name": "Drone de maintenance",
+          "size": [1, 1],
+          "subject": "small wheeled maintenance robot with an arm, docked"
+        },
+        {
+          "id": "power-junction",
+          "name": "Boîtier d’alimentation",
+          "size": [1, 1],
+          "subject": "high-voltage junction box with thick cables and warning lights"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "Laboratoire",
+      "items": [
+        {
+          "id": "lab-bench",
+          "name": "Paillasse",
+          "size": [2, 1],
+          "subject": "white lab bench with glassware, a microscope and screens, lengthwise"
+        },
+        {
+          "id": "fume-hood",
+          "name": "Hotte",
+          "size": [1, 1],
+          "subject": "chemical fume hood with glass sash and vials inside"
+        },
+        {
+          "id": "culture-tank",
+          "name": "Cuve de culture",
+          "size": [1, 1],
+          "subject": "tall glass culture tank with green glowing liquid and bubbles"
+        },
+        {
+          "id": "specimen-tank",
+          "name": "Cuve à spécimen",
+          "size": [1, 1],
+          "subject": "tall glass tank holding a dark floating humanoid silhouette in liquid"
+        },
+        {
+          "id": "broken-tank",
+          "name": "Cuve brisée",
+          "size": [1, 1],
+          "subject": "shattered culture tank leaking green liquid, glass shards"
+        },
+        {
+          "id": "centrifuge",
+          "name": "Centrifugeuse",
+          "size": [1, 1],
+          "subject": "large industrial centrifuge with control panel"
+        },
+        {
+          "id": "cryo-freezer",
+          "name": "Congélateur cryogénique",
+          "size": [1, 1],
+          "subject": "cryogenic freezer with frost and cold vapour"
+        },
+        {
+          "id": "exam-table",
+          "name": "Table d’examen",
+          "size": [1, 1],
+          "subject": "examination table with restraints and an overhead scanner arm"
+        },
+        {
+          "id": "mri-scanner",
+          "name": "Scanner",
+          "size": [2, 1],
+          "subject": "medical scanner ring with sliding bed, lengthwise"
+        },
+        {
+          "id": "chemical-cabinet",
+          "name": "Armoire à produits",
+          "size": [1, 1],
+          "subject": "glass-front cabinet of chemical bottles with hazard symbols shapes"
+        },
+        {
+          "id": "decon-shower",
+          "name": "Douche de décontamination",
+          "size": [1, 1],
+          "subject": "decontamination shower cabin with yellow frame"
+        },
+        {
+          "id": "biohazard-bins",
+          "name": "Déchets biologiques",
+          "size": [1, 1],
+          "subject": "red and yellow biohazard waste bins"
+        },
+        {
+          "id": "animal-cages-lab",
+          "name": "Cages de laboratoire",
+          "size": [1, 1],
+          "subject": "rack of transparent lab animal cages with rats"
+        },
+        {
+          "id": "robot-arm",
+          "name": "Bras robotisé",
+          "size": [1, 1],
+          "subject": "industrial robot arm on a base holding a vial"
+        },
+        {
+          "id": "sample-cart",
+          "name": "Chariot à échantillons",
+          "size": [1, 1],
+          "subject": "steel cart with racks of sample tubes and a tablet"
+        },
+        {
+          "id": "mana-containment",
+          "name": "Confinement astral",
+          "size": [1, 1],
+          "subject": "containment pod with runic engravings and a faint cyan magical glow"
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "Clinique clandestine",
+      "items": [
+        {
+          "id": "surgical-chair",
+          "name": "Fauteuil chirurgical",
+          "size": [1, 1],
+          "subject": "reclining surgical chair with straps and articulated lamp"
+        },
+        {
+          "id": "operating-table",
+          "name": "Table d’opération",
+          "size": [1, 1],
+          "subject": "operating table under a round surgical light, slightly bloody sheets"
+        },
+        {
+          "id": "surgery-arms",
+          "name": "Bras chirurgicaux",
+          "size": [1, 1],
+          "subject": "ceiling-mounted surgical robot arms with tools, on a base"
+        },
+        {
+          "id": "cyberlimb-rack",
+          "name": "Présentoir de membres",
+          "size": [1, 1],
+          "subject": "rack displaying cybernetic arms and legs"
+        },
+        {
+          "id": "instrument-tray",
+          "name": "Plateau d’instruments",
+          "size": [1, 1],
+          "subject": "steel trolley with surgical tools, scalpels and an open implant case"
+        },
+        {
+          "id": "vitals-monitor",
+          "name": "Moniteur médical",
+          "size": [1, 1],
+          "subject": "vital signs monitor on a stand with cables"
+        },
+        {
+          "id": "iv-stand",
+          "name": "Perfusion",
+          "size": [1, 1],
+          "subject": "IV stand with blood bags and tubes"
+        },
+        {
+          "id": "organ-fridge",
+          "name": "Frigo à organes",
+          "size": [1, 1],
+          "subject": "glass-door fridge with organ containers and blood bags"
+        },
+        {
+          "id": "hospital-bed",
+          "name": "Lit médicalisé",
+          "size": [1, 1],
+          "subject": "worn hospital bed with stained sheets"
+        },
+        {
+          "id": "privacy-curtain",
+          "name": "Paravent",
+          "size": [1, 1],
+          "subject": "folding medical privacy screen with stained fabric"
+        },
+        {
+          "id": "scrub-sink",
+          "name": "Évier",
+          "size": [1, 1],
+          "subject": "steel scrub sink with soap dispenser and grime"
+        },
+        {
+          "id": "autoclave",
+          "name": "Autoclave",
+          "size": [1, 1],
+          "subject": "autoclave sterilizer box on a cabinet"
+        },
+        {
+          "id": "implant-shelf",
+          "name": "Étagère d’implants",
+          "size": [1, 1],
+          "subject": "shelf with jars of cybernetic eyes and boxed implants"
+        },
+        {
+          "id": "waiting-chairs",
+          "name": "Chaises d’attente",
+          "size": [1, 1],
+          "subject": "row of three cheap plastic waiting chairs, one broken"
+        },
+        {
+          "id": "diagnostic-pod",
+          "name": "Caisson de diagnostic",
+          "size": [1, 1],
+          "subject": "half-open diagnostic pod with a glass cover"
+        },
+        {
+          "id": "medical-waste",
+          "name": "Rebuts médicaux",
+          "size": [1, 1],
+          "subject": "pile of discarded cyberware parts and bandages in a crate"
+        }
+      ]
+    },
+    {
+      "id": "sewer",
+      "name": "Égouts et tunnels",
+      "items": [
+        {
+          "id": "pipe-section",
+          "name": "Canalisation",
+          "size": [2, 1],
+          "subject": "large rusty horizontal pipe on supports, lengthwise"
+        },
+        {
+          "id": "valve-wheel",
+          "name": "Vanne",
+          "size": [1, 1],
+          "subject": "vertical pipe with a big red valve wheel and gauge"
+        },
+        {
+          "id": "junk-pile",
+          "name": "Tas de détritus",
+          "size": [1, 1],
+          "subject": "heap of soaked garbage, plastic and bones"
+        },
+        {
+          "id": "pump",
+          "name": "Pompe",
+          "size": [1, 1],
+          "subject": "old industrial water pump with pipes and a warning light"
+        },
+        {
+          "id": "debris-raft",
+          "name": "Radeau de fortune",
+          "size": [1, 1],
+          "subject": "makeshift raft of pallets and barrels"
+        },
+        {
+          "id": "rat-nest",
+          "name": "Nid de rats",
+          "size": [1, 1],
+          "subject": "nest of rags and debris with rats"
+        },
+        {
+          "id": "squatter-camp",
+          "name": "Campement souterrain",
+          "size": [1, 1],
+          "subject": "underground camp: sleeping bag, candles and a small stove"
+        },
+        {
+          "id": "fungus-cluster",
+          "name": "Champignons phosphorescents",
+          "size": [1, 1],
+          "subject": "cluster of large glowing cyan fungi growing on debris"
+        },
+        {
+          "id": "electrical-box-sewer",
+          "name": "Boîtier de maintenance",
+          "size": [1, 1],
+          "subject": "rusty maintenance box with sparking cables"
+        },
+        {
+          "id": "broken-drone",
+          "name": "Drone épave",
+          "size": [1, 1],
+          "subject": "wrecked inspection drone tangled in cables"
+        },
+        {
+          "id": "toxic-barrels",
+          "name": "Barils toxiques",
+          "size": [1, 1],
+          "subject": "leaking barrels with glowing green ooze"
+        },
+        {
+          "id": "smuggler-cache",
+          "name": "Cache de contrebande",
+          "size": [1, 1],
+          "subject": "hidden stash of wrapped packages and weapon cases under a tarp"
+        }
+      ]
+    },
+    {
+      "id": "dive-bar",
+      "name": "Bar de quartier",
+      "items": [
+        {
+          "id": "bar-table",
+          "name": "Table et chaises",
+          "size": [1, 1],
+          "subject": "small round bar table with three chairs and empty glasses"
+        },
+        {
+          "id": "booth",
+          "name": "Box",
+          "size": [1, 1],
+          "subject": "booth with two cracked red leather benches facing a table"
+        },
+        {
+          "id": "pool-table",
+          "name": "Billard",
+          "size": [2, 1],
+          "subject": "pool table with balls and cues, lengthwise"
+        },
+        {
+          "id": "jukebox",
+          "name": "Juke-box",
+          "size": [1, 1],
+          "subject": "retro-futuristic jukebox glowing red and cyan"
+        },
+        {
+          "id": "arcade-cabinet",
+          "name": "Borne d’arcade",
+          "size": [1, 1],
+          "subject": "two arcade cabinets side by side with glowing screens"
+        },
+        {
+          "id": "pinball",
+          "name": "Flipper",
+          "size": [1, 1],
+          "subject": "pinball machine with lit playfield"
+        },
+        {
+          "id": "beer-kegs",
+          "name": "Fûts de bière",
+          "size": [1, 1],
+          "subject": "stack of steel beer kegs"
+        },
+        {
+          "id": "bar-fridge",
+          "name": "Frigo à boissons",
+          "size": [1, 1],
+          "subject": "glass-door drinks fridge glowing from inside"
+        },
+        {
+          "id": "darts-corner",
+          "name": "Coin fléchettes",
+          "size": [1, 1],
+          "subject": "high table with dart board on a stand"
+        },
+        {
+          "id": "broken-table",
+          "name": "Table renversée",
+          "size": [1, 1],
+          "subject": "overturned table with broken chairs and glass after a brawl"
+        },
+        {
+          "id": "cigarette-machine",
+          "name": "Distributeur de cigarettes",
+          "size": [1, 1],
+          "subject": "old cigarette and stim vending machine"
+        },
+        {
+          "id": "high-table",
+          "name": "Mange-debout",
+          "size": [1, 1],
+          "subject": "standing high table with two tall stools"
+        },
+        {
+          "id": "crate-bottles",
+          "name": "Casiers de bouteilles",
+          "size": [1, 1],
+          "subject": "stacked plastic crates of empty bottles"
+        }
+      ]
+    },
+    {
+      "id": "cocktail-bar",
+      "name": "Bar à cocktails chic",
+      "items": [
+        {
+          "id": "club-armchairs",
+          "name": "Fauteuils club",
+          "size": [1, 1],
+          "subject": "two velvet club armchairs around a small brass table"
+        },
+        {
+          "id": "marble-table",
+          "name": "Table basse en marbre",
+          "size": [1, 1],
+          "subject": "low round marble table with cocktail glasses and a candle"
+        },
+        {
+          "id": "grand-piano",
+          "name": "Piano à queue",
+          "size": [1, 1],
+          "subject": "black grand piano with lid open"
+        },
+        {
+          "id": "aquarium",
+          "name": "Aquarium",
+          "size": [2, 1],
+          "subject": "large wall aquarium with exotic glowing fish, lengthwise"
+        },
+        {
+          "id": "velvet-banquette",
+          "name": "Banquette en velours",
+          "size": [2, 1],
+          "subject": "curved deep-red velvet banquette with small tables, lengthwise"
+        },
+        {
+          "id": "champagne-trolley",
+          "name": "Chariot à champagne",
+          "size": [1, 1],
+          "subject": "brass trolley with champagne bucket and glasses"
+        },
+        {
+          "id": "exotic-plant",
+          "name": "Plante exotique",
+          "size": [1, 1],
+          "subject": "tall exotic palm in a gold planter"
+        },
+        {
+          "id": "folding-screen",
+          "name": "Paravent laqué",
+          "size": [1, 1],
+          "subject": "black lacquered folding screen with gold patterns"
+        },
+        {
+          "id": "statue",
+          "name": "Statue",
+          "size": [1, 1],
+          "subject": "marble statue of an elegant figure on a pedestal"
+        },
+        {
+          "id": "dj-booth",
+          "name": "Platines",
+          "size": [1, 1],
+          "subject": "small elegant DJ booth with vinyl decks and brass details"
+        },
+        {
+          "id": "cigar-lounge",
+          "name": "Coin cigares",
+          "size": [1, 1],
+          "subject": "leather chesterfield and humidor cabinet"
+        },
+        {
+          "id": "bar-cart",
+          "name": "Desserte à alcools",
+          "size": [1, 1],
+          "subject": "glass and gold bar cart with crystal decanters"
+        },
+        {
+          "id": "vip-rope",
+          "name": "Cordon VIP",
+          "size": [1, 1],
+          "subject": "brass stanchions with red velvet rope"
+        },
+        {
+          "id": "chandelier-table",
+          "name": "Table d’honneur",
+          "size": [1, 1],
+          "subject": "round dining table with white cloth, candles and four chairs"
+        }
+      ]
+    },
+    {
+      "id": "nightclub",
+      "name": "Boîte de nuit",
+      "items": [
+        {
+          "id": "speaker-stack",
+          "name": "Enceintes",
+          "size": [1, 1],
+          "subject": "tall stack of black speakers"
+        },
+        {
+          "id": "dance-cage",
+          "name": "Cage de danse",
+          "size": [1, 1],
+          "subject": "metal dance cage with neon bars"
+        },
+        {
+          "id": "vip-sofa",
+          "name": "Carré VIP",
+          "size": [2, 1],
+          "subject": "black leather VIP sofa around a table with bottles in ice, lengthwise"
+        },
+        {
+          "id": "light-truss",
+          "name": "Pied de projecteurs",
+          "size": [1, 1],
+          "subject": "truss tower with moving lights"
+        },
+        {
+          "id": "smoke-machine",
+          "name": "Machine à fumée",
+          "size": [1, 1],
+          "subject": "smoke machine puffing haze"
+        },
+        {
+          "id": "holo-dancer",
+          "name": "Projecteur holographique",
+          "size": [1, 1],
+          "subject": "holographic projector base with an abstract dancing light shape"
+        },
+        {
+          "id": "high-tables",
+          "name": "Mange-debout lumineux",
+          "size": [1, 1],
+          "subject": "two glowing standing tables"
+        },
+        {
+          "id": "coat-check",
+          "name": "Vestiaire",
+          "size": [1, 1],
+          "subject": "coat check counter with hanging jackets"
+        },
+        {
+          "id": "bouncer-desk",
+          "name": "Pupitre de l’entrée",
+          "size": [1, 1],
+          "subject": "entrance stand with scanner and rope"
+        },
+        {
+          "id": "laser-rig",
+          "name": "Laser",
+          "size": [1, 1],
+          "subject": "laser projector on a stand emitting red beams"
+        },
+        {
+          "id": "lounge-pouf",
+          "name": "Poufs",
+          "size": [1, 1],
+          "subject": "cluster of glowing cube seats"
+        },
+        {
+          "id": "bottle-display",
+          "name": "Présentoir à bouteilles",
+          "size": [1, 1],
+          "subject": "backlit display tower of premium bottles"
+        }
+      ]
+    },
+    {
+      "id": "squat",
+      "name": "Squat et planque",
+      "items": [
+        {
+          "id": "mattress",
+          "name": "Matelas",
+          "size": [1, 1],
+          "subject": "dirty mattress on the floor with a blanket and pillow"
+        },
+        {
+          "id": "worn-sofa",
+          "name": "Canapé défoncé",
+          "size": [1, 1],
+          "subject": "torn old sofa with duct tape"
+        },
+        {
+          "id": "folding-table",
+          "name": "Table pliante",
+          "size": [1, 1],
+          "subject": "folding table with maps, a lamp and takeaway boxes, two chairs"
+        },
+        {
+          "id": "camp-stove",
+          "name": "Réchaud",
+          "size": [1, 1],
+          "subject": "camping stove with a pot on a crate"
+        },
+        {
+          "id": "old-tv",
+          "name": "Vieille télé",
+          "size": [1, 1],
+          "subject": "old screen on a crate with antennas and a console"
+        },
+        {
+          "id": "weapon-bench",
+          "name": "Établi d’armurier",
+          "size": [1, 1],
+          "subject": "workbench with disassembled futuristic gun parts and tools"
+        },
+        {
+          "id": "gun-locker",
+          "name": "Armoire forte",
+          "size": [1, 1],
+          "subject": "steel locker, door open, with gear and ammo boxes"
+        },
+        {
+          "id": "surveillance-desk",
+          "name": "Poste de surveillance",
+          "size": [1, 1],
+          "subject": "desk with several monitors showing camera feeds"
+        },
+        {
+          "id": "bookshelf",
+          "name": "Étagère",
+          "size": [1, 1],
+          "subject": "makeshift shelf of planks and bricks with books and junk"
+        },
+        {
+          "id": "laundry-line",
+          "name": "Linge",
+          "size": [1, 1],
+          "subject": "clothes rack with drying laundry"
+        },
+        {
+          "id": "water-jugs",
+          "name": "Bidons d’eau",
+          "size": [1, 1],
+          "subject": "stack of water jugs and canned food"
+        },
+        {
+          "id": "barricade",
+          "name": "Barricade",
+          "size": [1, 1],
+          "subject": "barricade of furniture, doors and planks"
+        },
+        {
+          "id": "bunk-bed",
+          "name": "Lits superposés",
+          "size": [1, 1],
+          "subject": "metal bunk bed with sleeping bags"
+        },
+        {
+          "id": "radio-station",
+          "name": "Poste radio",
+          "size": [1, 1],
+          "subject": "radio equipment with antenna and headphones on a crate"
+        },
+        {
+          "id": "bathtub",
+          "name": "Baignoire",
+          "size": [1, 1],
+          "subject": "old cast-iron bathtub full of ice and bottles"
+        },
+        {
+          "id": "drug-lab",
+          "name": "Labo clandestin",
+          "size": [1, 1],
+          "subject": "table with improvised chemistry glassware and a burner"
+        }
+      ]
+    },
+    {
+      "id": "penthouse",
+      "name": "Appartement de luxe",
+      "items": [
+        {
+          "id": "king-bed",
+          "name": "Grand lit",
+          "size": [2, 1],
+          "subject": "huge designer bed with white sheets and side tables, lengthwise"
+        },
+        {
+          "id": "modular-sofa",
+          "name": "Canapé modulaire",
+          "size": [2, 1],
+          "subject": "large white modular sofa with cushions, lengthwise"
+        },
+        {
+          "id": "dining-table",
+          "name": "Table à manger",
+          "size": [2, 1],
+          "subject": "long dark wood dining table with six chairs, lengthwise"
+        },
+        {
+          "id": "home-cinema",
+          "name": "Écran holographique",
+          "size": [1, 1],
+          "subject": "floating holographic screen on a sleek base"
+        },
+        {
+          "id": "private-bar",
+          "name": "Bar privé",
+          "size": [1, 1],
+          "subject": "small private bar cabinet with decanters"
+        },
+        {
+          "id": "art-piece",
+          "name": "Œuvre d’art",
+          "size": [1, 1],
+          "subject": "abstract red sculpture on a white plinth"
+        },
+        {
+          "id": "grand-plant",
+          "name": "Arbre d’intérieur",
+          "size": [1, 1],
+          "subject": "indoor bonsai-like tree in a stone planter"
+        },
+        {
+          "id": "wardrobe",
+          "name": "Dressing",
+          "size": [1, 1],
+          "subject": "open glass wardrobe with designer clothes"
+        },
+        {
+          "id": "lounge-chair",
+          "name": "Chaise longue",
+          "size": [1, 1],
+          "subject": "designer leather lounge chair with ottoman"
+        },
+        {
+          "id": "piano-white",
+          "name": "Piano blanc",
+          "size": [1, 1],
+          "subject": "white grand piano"
+        },
+        {
+          "id": "safe",
+          "name": "Coffre-fort",
+          "size": [1, 1],
+          "subject": "heavy wall safe on a pedestal with keypad"
+        },
+        {
+          "id": "butler-drone",
+          "name": "Robot domestique",
+          "size": [1, 1],
+          "subject": "elegant domestic service robot on a charging base"
+        },
+        {
+          "id": "desk-study",
+          "name": "Bureau privé",
+          "size": [1, 1],
+          "subject": "luxury desk with a terminal and a leather chair"
+        }
+      ]
+    },
+    {
+      "id": "occult",
+      "name": "Sanctuaire occulte",
+      "items": [
+        {
+          "id": "altar",
+          "name": "Autel",
+          "size": [1, 1],
+          "subject": "stone altar with candles, a bowl and a ritual knife"
+        },
+        {
+          "id": "brazier",
+          "name": "Brasier rituel",
+          "size": [1, 1],
+          "subject": "bronze ritual brazier with cyan magical flames"
+        },
+        {
+          "id": "idol-statue",
+          "name": "Idole",
+          "size": [1, 1],
+          "subject": "dark stone idol of a strange horned figure"
+        },
+        {
+          "id": "censer",
+          "name": "Encensoir",
+          "size": [1, 1],
+          "subject": "hanging incense burner on a stand, smoke rising"
+        },
+        {
+          "id": "grimoire-shelf",
+          "name": "Bibliothèque de grimoires",
+          "size": [1, 1],
+          "subject": "old bookcase with grimoires, skulls and jars"
+        },
+        {
+          "id": "spirit-cage",
+          "name": "Cage à esprit",
+          "size": [1, 1],
+          "subject": "iron cage with runes holding a swirling ghostly light"
+        },
+        {
+          "id": "standing-stone",
+          "name": "Pierre levée",
+          "size": [1, 1],
+          "subject": "standing stone engraved with glowing runes"
+        },
+        {
+          "id": "totem",
+          "name": "Totem",
+          "size": [1, 1],
+          "subject": "wooden totem pole with animal carvings, feathers and wires"
+        },
+        {
+          "id": "candle-cluster",
+          "name": "Bougies",
+          "size": [1, 1],
+          "subject": "dense cluster of melted candles on the floor"
+        },
+        {
+          "id": "bone-pile",
+          "name": "Ossements",
+          "size": [1, 1],
+          "subject": "pile of skulls and bones"
+        },
+        {
+          "id": "crystal-cluster",
+          "name": "Cristaux",
+          "size": [1, 1],
+          "subject": "large glowing cyan crystal cluster"
+        },
+        {
+          "id": "ritual-table",
+          "name": "Table d’alchimie",
+          "size": [1, 1],
+          "subject": "alchemy table with potions, herbs and a mortar"
+        },
+        {
+          "id": "summoning-pedestal",
+          "name": "Piédestal d’invocation",
+          "size": [1, 1],
+          "subject": "pedestal holding a floating glowing orb"
+        },
+        {
+          "id": "ward-pillar",
+          "name": "Pilier de garde",
+          "size": [1, 1],
+          "subject": "pillar covered in talismans and paper charms"
+        },
+        {
+          "id": "offering-bowl",
+          "name": "Offrandes",
+          "size": [1, 1],
+          "subject": "offerings of fruit, coins, incense and photos on a low table"
+        },
+        {
+          "id": "sarcophagus",
+          "name": "Sarcophage",
+          "size": [1, 1],
+          "subject": "stone sarcophagus with lid slightly open"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Poste de sécurité",
+      "items": [
+        {
+          "id": "guard-booth",
+          "name": "Guérite",
+          "size": [1, 1],
+          "subject": "armoured guard booth with tinted windows"
+        },
+        {
+          "id": "barrier-arm",
+          "name": "Barrière levante",
+          "size": [1, 1],
+          "subject": "boom barrier with red and white arm and a card reader"
+        },
+        {
+          "id": "body-scanner",
+          "name": "Scanner corporel",
+          "size": [1, 1],
+          "subject": "walk-through body scanner arch with red light"
+        },
+        {
+          "id": "xray-belt",
+          "name": "Tapis à rayons X",
+          "size": [2, 1],
+          "subject": "baggage x-ray scanner with conveyor, lengthwise"
+        },
+        {
+          "id": "weapon-locker",
+          "name": "Râtelier d’armes",
+          "size": [1, 1],
+          "subject": "locked weapon rack with futuristic rifles behind bars"
+        },
+        {
+          "id": "monitor-wall",
+          "name": "Mur d’écrans",
+          "size": [2, 1],
+          "subject": "security desk with a wall of camera monitors, lengthwise"
+        },
+        {
+          "id": "drone-dock",
+          "name": "Base de drones",
+          "size": [1, 1],
+          "subject": "dock with two small security drones charging"
+        },
+        {
+          "id": "riot-shields",
+          "name": "Boucliers anti-émeute",
+          "size": [1, 1],
+          "subject": "rack of riot shields and helmets"
+        },
+        {
+          "id": "holding-cell-bench",
+          "name": "Banc de détention",
+          "size": [1, 1],
+          "subject": "steel bench with handcuff rings"
+        },
+        {
+          "id": "spike-strip",
+          "name": "Herse",
+          "size": [1, 1],
+          "subject": "deployed spike strip on a small reel"
+        },
+        {
+          "id": "concrete-block",
+          "name": "Plot anti-bélier",
+          "size": [1, 1],
+          "subject": "heavy concrete anti-ram planter block"
+        },
+        {
+          "id": "evidence-shelf",
+          "name": "Étagère à scellés",
+          "size": [1, 1],
+          "subject": "shelf of sealed evidence boxes and bags"
+        },
+        {
+          "id": "interrogation-table",
+          "name": "Table d’interrogatoire",
+          "size": [1, 1],
+          "subject": "metal table with two chairs and a lamp"
+        },
+        {
+          "id": "server-terminal",
+          "name": "Terminal de contrôle",
+          "size": [1, 1],
+          "subject": "standing access control terminal with screen"
+        },
+        {
+          "id": "searchlight",
+          "name": "Projecteur",
+          "size": [1, 1],
+          "subject": "large searchlight on a tripod"
+        },
+        {
+          "id": "razor-wire",
+          "name": "Barbelés",
+          "size": [1, 1],
+          "subject": "coil of razor wire on posts"
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "Usine et chantier",
+      "items": [
+        {
+          "id": "hydraulic-press",
+          "name": "Presse hydraulique",
+          "size": [1, 1],
+          "subject": "heavy hydraulic press machine with warning stripes"
+        },
+        {
+          "id": "assembly-robot",
+          "name": "Robot d’assemblage",
+          "size": [1, 1],
+          "subject": "orange industrial robot arm on a pedestal"
+        },
+        {
+          "id": "furnace",
+          "name": "Four",
+          "size": [1, 1],
+          "subject": "industrial furnace with glowing orange opening"
+        },
+        {
+          "id": "chemical-vat",
+          "name": "Cuve chimique",
+          "size": [1, 1],
+          "subject": "open vat of bubbling chemicals with a catwalk rail"
+        },
+        {
+          "id": "control-panel",
+          "name": "Pupitre de commande",
+          "size": [1, 1],
+          "subject": "industrial control panel with levers, buttons and gauges"
+        },
+        {
+          "id": "steel-beams",
+          "name": "Poutrelles",
+          "size": [2, 1],
+          "subject": "stack of steel I-beams, lengthwise"
+        },
+        {
+          "id": "cement-mixer",
+          "name": "Bétonnière",
+          "size": [1, 1],
+          "subject": "cement mixer with bags of cement"
+        },
+        {
+          "id": "mini-excavator",
+          "name": "Mini-pelle",
+          "size": [1, 1],
+          "subject": "small yellow excavator"
+        },
+        {
+          "id": "pipe-stack",
+          "name": "Tuyaux empilés",
+          "size": [1, 1],
+          "subject": "stack of large concrete pipes"
+        },
+        {
+          "id": "brick-pallet",
+          "name": "Palette de parpaings",
+          "size": [1, 1],
+          "subject": "pallet of concrete blocks"
+        },
+        {
+          "id": "portable-toilet",
+          "name": "Toilettes de chantier",
+          "size": [1, 1],
+          "subject": "blue portable toilet cabin"
+        },
+        {
+          "id": "welding-station",
+          "name": "Poste de soudure",
+          "size": [1, 1],
+          "subject": "welding station with gas bottles and sparks"
+        },
+        {
+          "id": "scrap-pile",
+          "name": "Ferraille",
+          "size": [1, 1],
+          "subject": "heap of scrap metal and machine parts"
+        },
+        {
+          "id": "power-transformer",
+          "name": "Transformateur",
+          "size": [1, 1],
+          "subject": "electrical transformer with insulators and fence"
+        }
+      ]
+    },
+    {
+      "id": "metro",
+      "name": "Métro",
+      "items": [
+        {
+          "id": "metro-bench",
+          "name": "Banc de quai",
+          "size": [1, 1],
+          "subject": "plastic platform bench seats in a row"
+        },
+        {
+          "id": "ticket-machine",
+          "name": "Distributeur de titres",
+          "size": [1, 1],
+          "subject": "ticket machine with touch screen"
+        },
+        {
+          "id": "turnstiles",
+          "name": "Portillons",
+          "size": [1, 1],
+          "subject": "metro ticket turnstiles with green and red lights"
+        },
+        {
+          "id": "metro-map-panel",
+          "name": "Panneau d’information",
+          "size": [1, 1],
+          "subject": "free-standing glowing information panel with abstract line diagram"
+        },
+        {
+          "id": "metro-car",
+          "name": "Rame de métro",
+          "size": [3, 1],
+          "subject": "metro train car with doors open, lengthwise"
+        },
+        {
+          "id": "platform-trash",
+          "name": "Poubelle de quai",
+          "size": [1, 1],
+          "subject": "metal bin with recycling slots"
+        },
+        {
+          "id": "snack-kiosk",
+          "name": "Kiosque à snacks",
+          "size": [1, 1],
+          "subject": "small snack kiosk with shutters half open"
+        },
+        {
+          "id": "maintenance-trolley",
+          "name": "Draisine",
+          "size": [1, 1],
+          "subject": "small rail maintenance trolley with tools"
+        },
+        {
+          "id": "busker-spot",
+          "name": "Musicien de rue",
+          "size": [1, 1],
+          "subject": "open instrument case, amplifier and a stool, no person"
+        },
+        {
+          "id": "emergency-cabinet",
+          "name": "Armoire de secours",
+          "size": [1, 1],
+          "subject": "red emergency cabinet with extinguisher"
+        },
+        {
+          "id": "photo-booth",
+          "name": "Photomaton",
+          "size": [1, 1],
+          "subject": "photo booth with curtain"
+        },
+        {
+          "id": "luggage-pile",
+          "name": "Bagages",
+          "size": [1, 1],
+          "subject": "abandoned suitcases and bags"
+        },
+        {
+          "id": "signal-box",
+          "name": "Boîtier de signalisation",
+          "size": [1, 1],
+          "subject": "track signal box with lights"
+        },
+        {
+          "id": "graffiti-panel",
+          "name": "Panneau tagué",
+          "size": [1, 1],
+          "subject": "free-standing advertising panel covered in colourful graffiti shapes without letters"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Cuisine et restaurant",
+      "items": [
+        {
+          "id": "stove",
+          "name": "Piano de cuisson",
+          "size": [2, 1],
+          "subject": "professional steel stove with pans and flames, lengthwise"
+        },
+        {
+          "id": "prep-table",
+          "name": "Plan de travail",
+          "size": [1, 1],
+          "subject": "steel prep table with chopping boards and knives"
+        },
+        {
+          "id": "dish-sink",
+          "name": "Plonge",
+          "size": [1, 1],
+          "subject": "steel sink with stacks of dirty dishes"
+        },
+        {
+          "id": "pot-rack",
+          "name": "Étagère à casseroles",
+          "size": [1, 1],
+          "subject": "steel shelf with pots, pans and ingredients"
+        },
+        {
+          "id": "food-trolley",
+          "name": "Chariot de service",
+          "size": [1, 1],
+          "subject": "steel service trolley with covered dishes"
+        },
+        {
+          "id": "restaurant-table",
+          "name": "Table de restaurant",
+          "size": [1, 1],
+          "subject": "square table with tablecloth and four chairs"
+        },
+        {
+          "id": "fish-tank-live",
+          "name": "Vivier",
+          "size": [1, 1],
+          "subject": "tank with live crabs and fish"
+        },
+        {
+          "id": "rice-sacks",
+          "name": "Sacs de riz",
+          "size": [1, 1],
+          "subject": "stacked rice sacks and crates of vegetables"
+        },
+        {
+          "id": "deep-fryer",
+          "name": "Friteuse",
+          "size": [1, 1],
+          "subject": "industrial deep fryer with oil baskets"
+        },
+        {
+          "id": "hostess-stand",
+          "name": "Pupitre d’accueil",
+          "size": [1, 1],
+          "subject": "small host stand with a lamp and tablet"
+        },
+        {
+          "id": "hanging-meat",
+          "name": "Carcasses suspendues",
+          "size": [1, 1],
+          "subject": "rail stand with hanging meat carcasses"
+        },
+        {
+          "id": "noodle-machine",
+          "name": "Machine à nouilles",
+          "size": [1, 1],
+          "subject": "noodle making machine with flour"
+        },
+        {
+          "id": "trash-bins-kitchen",
+          "name": "Poubelles de cuisine",
+          "size": [1, 1],
+          "subject": "two large grey bins with food waste"
+        },
+        {
+          "id": "service-robot",
+          "name": "Robot serveur",
+          "size": [1, 1],
+          "subject": "small round serving robot with trays"
+        }
+      ]
+    },
+    {
+      "id": "rooftop",
+      "name": "Toits",
+      "items": [
+        {
+          "id": "ac-unit",
+          "name": "Climatiseur de toit",
+          "size": [1, 1],
+          "subject": "large rooftop air conditioning unit with fan grille"
+        },
+        {
+          "id": "water-tank",
+          "name": "Château d’eau",
+          "size": [1, 1],
+          "subject": "rooftop water tank on short legs"
+        },
+        {
+          "id": "vent-stack",
+          "name": "Bouches d’aération",
+          "size": [1, 1],
+          "subject": "cluster of ventilation pipes and turbine vents"
+        },
+        {
+          "id": "satellite-dish",
+          "name": "Parabole",
+          "size": [1, 1],
+          "subject": "large satellite dish on a frame"
+        },
+        {
+          "id": "solar-panels",
+          "name": "Panneaux solaires",
+          "size": [2, 1],
+          "subject": "row of tilted solar panels, lengthwise"
+        },
+        {
+          "id": "billboard",
+          "name": "Panneau publicitaire",
+          "size": [2, 1],
+          "subject": "rooftop billboard frame with glowing abstract image, lengthwise"
+        },
+        {
+          "id": "helipad-light",
+          "name": "Balise d’héliport",
+          "size": [1, 1],
+          "subject": "helipad landing light and windsock"
+        },
+        {
+          "id": "rooftop-garden",
+          "name": "Potager de toit",
+          "size": [1, 1],
+          "subject": "raised planter boxes with vegetables"
+        },
+        {
+          "id": "pigeon-coop",
+          "name": "Pigeonnier",
+          "size": [1, 1],
+          "subject": "wooden pigeon coop with birds"
+        },
+        {
+          "id": "radio-antenna",
+          "name": "Antenne relais",
+          "size": [1, 1],
+          "subject": "cell antenna mast with blinking red light"
+        },
+        {
+          "id": "lounge-chairs-roof",
+          "name": "Transats",
+          "size": [1, 1],
+          "subject": "two worn deck chairs and a cooler"
+        },
+        {
+          "id": "gargoyle",
+          "name": "Gargouille",
+          "size": [1, 1],
+          "subject": "stone gargoyle on a ledge block"
+        },
+        {
+          "id": "cable-spool-roof",
+          "name": "Câbles pirates",
+          "size": [1, 1],
+          "subject": "tangle of pirated power cables on a post with a junction box"
+        }
+      ]
+    },
+    {
+      "id": "doors-1",
+      "name": "Portes",
+      "kind": "structure",
+      "items": [
+        {
+          "id": "door-service-front-closed",
+          "name": "Porte de service, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the grey steel service door with a push bar, closed, seen from the front"
+        },
+        {
+          "id": "door-service-front-open",
+          "name": "Porte de service, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the grey steel service door with a push bar open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-service-side-closed",
+          "name": "Porte de service, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the grey steel service door with a push bar frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-service-side-open",
+          "name": "Porte de service, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the grey steel service door with a push bar leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-apartment-front-closed",
+          "name": "Porte d’appartement, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the worn wooden apartment door, closed, seen from the front"
+        },
+        {
+          "id": "door-apartment-front-open",
+          "name": "Porte d’appartement, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the worn wooden apartment door open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-apartment-side-closed",
+          "name": "Porte d’appartement, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the worn wooden apartment door frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-apartment-side-open",
+          "name": "Porte d’appartement, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the worn wooden apartment door leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-glass-sliding-front-closed",
+          "name": "Porte vitrée coulissante, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the corporate frosted glass sliding door, closed, seen from the front"
+        },
+        {
+          "id": "door-glass-sliding-front-open",
+          "name": "Porte vitrée coulissante, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the corporate frosted glass sliding door open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-glass-sliding-side-closed",
+          "name": "Porte vitrée coulissante, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the corporate frosted glass sliding door frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-glass-sliding-side-open",
+          "name": "Porte vitrée coulissante, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the corporate frosted glass sliding door leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-shutter-front-closed",
+          "name": "Rideau métallique, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the rolling metal shop shutter, closed, seen from the front"
+        },
+        {
+          "id": "door-shutter-front-open",
+          "name": "Rideau métallique, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the rolling metal shop shutter open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-shutter-side-closed",
+          "name": "Rideau métallique, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the rolling metal shop shutter frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-shutter-side-open",
+          "name": "Rideau métallique, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the rolling metal shop shutter leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        }
+      ]
+    },
+    {
+      "id": "doors-2",
+      "name": "Portes",
+      "kind": "structure",
+      "items": [
+        {
+          "id": "door-vault-front-closed",
+          "name": "Porte blindée, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the massive round vault door, closed, seen from the front"
+        },
+        {
+          "id": "door-vault-front-open",
+          "name": "Porte blindée, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the massive round vault door open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-vault-side-closed",
+          "name": "Porte blindée, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the massive round vault door frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-vault-side-open",
+          "name": "Porte blindée, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the massive round vault door leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-badge-front-closed",
+          "name": "Porte à badge, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the security door with a badge reader light, closed, seen from the front"
+        },
+        {
+          "id": "door-badge-front-open",
+          "name": "Porte à badge, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the security door with a badge reader light open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-badge-side-closed",
+          "name": "Porte à badge, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the security door with a badge reader light frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-badge-side-open",
+          "name": "Porte à badge, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the security door with a badge reader light leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-airlock-front-closed",
+          "name": "Sas de labo, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the white lab airlock door with yellow stripes, closed, seen from the front"
+        },
+        {
+          "id": "door-airlock-front-open",
+          "name": "Sas de labo, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the white lab airlock door with yellow stripes open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-airlock-side-closed",
+          "name": "Sas de labo, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the white lab airlock door with yellow stripes frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-airlock-side-open",
+          "name": "Sas de labo, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the white lab airlock door with yellow stripes leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-sewer-gate-front-closed",
+          "name": "Grille d’égout, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the rusty barred sewer gate, closed, seen from the front"
+        },
+        {
+          "id": "door-sewer-gate-front-open",
+          "name": "Grille d’égout, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the rusty barred sewer gate open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-sewer-gate-side-closed",
+          "name": "Grille d’égout, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the rusty barred sewer gate frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-sewer-gate-side-open",
+          "name": "Grille d’égout, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the rusty barred sewer gate leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        }
+      ]
+    },
+    {
+      "id": "doors-3",
+      "name": "Portes",
+      "kind": "structure",
+      "items": [
+        {
+          "id": "door-swing-front-closed",
+          "name": "Portes battantes, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the pair of swinging bar or kitchen doors with round windows, closed, seen from the front"
+        },
+        {
+          "id": "door-swing-front-open",
+          "name": "Portes battantes, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the pair of swinging bar or kitchen doors with round windows open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-swing-side-closed",
+          "name": "Portes battantes, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the pair of swinging bar or kitchen doors with round windows frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-swing-side-open",
+          "name": "Portes battantes, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the pair of swinging bar or kitchen doors with round windows leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-elevator-front-closed",
+          "name": "Ascenseur, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the brushed steel elevator doors, closed, seen from the front"
+        },
+        {
+          "id": "door-elevator-front-open",
+          "name": "Ascenseur, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the brushed steel elevator doors open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-elevator-side-closed",
+          "name": "Ascenseur, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the brushed steel elevator doors frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-elevator-side-open",
+          "name": "Ascenseur, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the brushed steel elevator doors leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-cell-front-closed",
+          "name": "Porte de cellule, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the cell door of steel bars, closed, seen from the front"
+        },
+        {
+          "id": "door-cell-front-open",
+          "name": "Porte de cellule, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the cell door of steel bars open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-cell-side-closed",
+          "name": "Porte de cellule, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the cell door of steel bars frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-cell-side-open",
+          "name": "Porte de cellule, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the cell door of steel bars leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-fence-gate-front-closed",
+          "name": "Portail grillagé, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the chain-link fence gate, closed, seen from the front"
+        },
+        {
+          "id": "door-fence-gate-front-open",
+          "name": "Portail grillagé, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the chain-link fence gate open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-fence-gate-side-closed",
+          "name": "Portail grillagé, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the chain-link fence gate frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-fence-gate-side-open",
+          "name": "Portail grillagé, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the chain-link fence gate leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        }
+      ]
+    },
+    {
+      "id": "doors-4",
+      "name": "Portes",
+      "kind": "structure",
+      "items": [
+        {
+          "id": "door-garage-front-closed",
+          "name": "Porte de garage, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the sectional garage door, closed, seen from the front"
+        },
+        {
+          "id": "door-garage-front-open",
+          "name": "Porte de garage, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the sectional garage door open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-garage-side-closed",
+          "name": "Porte de garage, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the sectional garage door frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-garage-side-open",
+          "name": "Porte de garage, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the sectional garage door leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-container-front-closed",
+          "name": "Porte de conteneur, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the shipping container double doors, closed, seen from the front"
+        },
+        {
+          "id": "door-container-front-open",
+          "name": "Porte de conteneur, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the shipping container double doors open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-container-side-closed",
+          "name": "Porte de conteneur, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the shipping container double doors frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-container-side-open",
+          "name": "Porte de conteneur, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the shipping container double doors leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-ancient-front-closed",
+          "name": "Porte ancienne, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the heavy ancient wooden door with iron bands and runes, closed, seen from the front"
+        },
+        {
+          "id": "door-ancient-front-open",
+          "name": "Porte ancienne, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the heavy ancient wooden door with iron bands and runes open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-ancient-side-closed",
+          "name": "Porte ancienne, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the heavy ancient wooden door with iron bands and runes frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-ancient-side-open",
+          "name": "Porte ancienne, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the heavy ancient wooden door with iron bands and runes leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        },
+        {
+          "id": "door-barricaded-front-closed",
+          "name": "Porte barricadée, de face, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running left to right, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): a narrow frame post at the left edge and one at the right edge, each topped by the same dark cap as the walls (cutaway, no lintel), and between them the door barricaded with nailed planks, closed, seen from the front"
+        },
+        {
+          "id": "door-barricaded-front-open",
+          "name": "Porte barricadée, de face, ouverte",
+          "size": [1, 1],
+          "subject": "the same door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its caps at the same height): same posts and caps, the door barricaded with nailed planks open; the opening it leaves is filled with the flat magenta background, so the floor will show through"
+        },
+        {
+          "id": "door-barricaded-side-closed",
+          "name": "Porte barricadée, de profil, fermée",
+          "size": [1, 1],
+          "subject": "door piece for a wall running from the top to the bottom of the map (passage from left to right), exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height). Its top face, where the walls have their dark cap, shows the door seen straight from above like a floor plan: the dark cap stops at the top and bottom ends, and between them the door barricaded with nailed planks frame holds the closed leaf, a bar running from the top to the bottom of the top face, with a narrow dark gap on each side. Its front face, below, is a plain wall face with the edge of the door frame"
+        },
+        {
+          "id": "door-barricaded-side-open",
+          "name": "Porte barricadée, de profil, ouverte",
+          "size": [1, 1],
+          "subject": "the same top-to-bottom door piece, exactly the outer size of one full wall piece of image 2 (same width, same total height, its top face at the same height): on the top face, seen straight from above like a floor plan, the door barricaded with nailed planks leaf is swung open 90° and lies against the top end of the opening, leaving a dark open passage across the top face from left to right; the front face is the same plain wall face"
+        }
+      ]
+    }
+  ],
+  "structureStyle": "Sprite sheet of 16 separate building pieces for a tactical RPG battle map assembled cell by cell, in the painting style, materials, lighting and above all the camera of image 1: orthographic three-quarter view from high above the bottom edge, looking towards the top of the image, no perspective, every vertical edge perfectly vertical, every horizontal edge perfectly horizontal, never turned at an angle. Walls are drawn as a cutaway, like the walls of image 1: each piece is one 2 m wide block whose top face is a flat dark cap seen from above (a rectangle 4 wide × 3 tall), with directly below it its front face, vertical and facing the viewer (4 wide × 5 tall for a full 4 m wall, 4 wide × 2.5 tall for a low 2 m wall). Left and right sides are never visible: the left and right edges of every piece are perfectly straight vertical cuts, so identical pieces placed side by side join seamlessly into one continuous wall. Gritty hand-painted near-future cyberpunk materials, small red and cyan neon accents only on real light sources. Background: one perfectly flat, uniform pure magenta (#FF00FF) everywhere around the pieces, no floor, no cast shadow, no glow on it; never use magenta or pink inside the pieces, and glass is drawn frosted or tinted, never showing the background through it. Layout: an invisible grid of 4 columns × 4 rows of equal square cells; piece N, in reading order, is centered in cell N, alone, with a magenta margin on every side. No text, letters, numbers, logos, labels, grid lines, frames, characters or creatures."
+}

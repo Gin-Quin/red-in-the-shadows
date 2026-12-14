@@ -1,0 +1,48 @@
+/* Champ d’entier : « + » et « − » empilés dans le bord droit du champ. */
+.stepper {
+  position: relative;
+  display: inline-flex;
+}
+.stepper input {
+  padding-right: 1.7rem;
+  appearance: textfield;
+}
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.stepper-buttons {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stepper-buttons button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0.2rem;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font: 700 0.8rem/1 var(--body);
+}
+/* Rapproche les signes du centre du champ. */
+.stepper-buttons button:first-child {
+  translate: 0 1px;
+}
+.stepper-buttons button:last-child {
+  translate: 0 -2px;
+}
+.stepper-buttons button:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--text);
+}

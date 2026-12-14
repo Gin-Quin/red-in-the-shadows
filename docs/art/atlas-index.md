@@ -52,7 +52,7 @@ La [planche des actions de base](../../content/rulebook/images/basic-actions.web
 | [cyberware-head.webp](../../content/rulebook/images/cyberware-head.webp)       | Coprocesseur logique, Double conscience, Déclencheur réflexe, Réflexes câblés, Affinage synaptique, Nœud d’anticipation                        |
 | [cyberware-eyes.webp](../../content/rulebook/images/cyberware-eyes.webp)       | Optiques à zoom, Œil enregistreur, Yeux à spectre large, Yeux à balayage profond                                                               |
 | [cyberware-torso.webp](../../content/rulebook/images/cyberware-torso.webp)     | Filtre à toxines, Pompe à coagulant, Cœur auxiliaire, Noyau de stase, Peau chromatique, Derme tressé, Glandes à phéromones, Derme d’effacement |
-| [cyberware-arms.webp](../../content/rulebook/images/cyberware-arms.webp)       | Lame rétractable, Poigne asservie, Pistolet d’avant-bras, Bras renforcés, Bras à câble, Poing-bélier                                           |
+| [cyberware-arms-v2.webp](../../content/rulebook/images/cyberware-arms-v2.webp) | Lame rétractable, Poigne asservie, Pistolet d’avant-bras, Bras renforcés, Bras à câble, Poing-bélier                                           |
 | [cyberware-legs.webp](../../content/rulebook/images/cyberware-legs.webp)       | Talons à ressort, Pistons de course, Jambes fulgurantes                                                                                        |
 
 ## Sorts et invocations

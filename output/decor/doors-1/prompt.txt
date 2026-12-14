@@ -1,0 +1,56 @@
+# Door sprite sheet prompts
+
+Mode: built-in image_gen
+
+## Initial generation
+
+Use case: style-transfer
+Asset type: one square sprite sheet of 16 separate modular door building pieces for a tactical RPG battle map assembled cell by cell.
+Input image 1 is a STYLE AND CAMERA REFERENCE. Create a NEW sprite sheet replacing the map composition with the specified 16 isolated door modules. Preserve its gritty hand-painted near-future cyberpunk materials, lighting character, and above all its axis-aligned orthographic camera.
+
+Scene/backdrop: one perfectly flat uniform pure magenta (#FF00FF) everywhere around the pieces. No floor, no cast shadows, no glow or gradients on the background. Never use magenta or pink inside pieces. Glass must be opaque frosted or tinted, never showing magenta through it.
+Layout: square canvas, invisible 4 columns × 4 rows grid of equal square cells. Exactly 16 pieces, reading order, each centered alone in its cell with generous magenta margins on EVERY side. No piece touches another cell. No visible grid, frames, labels, letters, numbers, logos, text, characters or creatures.
+
+CAMERA AND GEOMETRY ARE CRITICAL: orthographic three-quarter view from high above the bottom edge looking towards the top of the image. No perspective, no isometric diagonal view, no yaw, no turning entire pieces at an angle. Every vertical architectural edge is perfectly vertical; every horizontal architectural edge perfectly horizontal. Cutaway walls as in the reference: a full module represents one 2m wide block. Top cap is a flat dark rectangle seen from above, proportions 4 wide × 3 tall; directly beneath it is a vertical viewer-facing front surface, proportions 4 wide × 5 tall for a full 4m wall (or 4 × 2.5 for a low 2m wall). Left and right side faces NEVER visible. Outer left/right boundaries are perfectly straight vertical cuts so side-by-side copies join seamlessly. Door frames are CUTAWAY: only two upright jambs with dark flat rectangular top caps, NO LINTEL, NO connecting overhead frame bar, NO arch.
+
+Column logic:
+Column 1: closed door, broad front view in an east-west wall running left to right.
+Column 2: matching open door in identical east-west cutaway frame, dark empty passage.
+Column 3: matching closed door in north-south wall running top to bottom, passage left to right. Viewed down along the door edge: a NARROW VERTICAL STRIP centered in the cell, with frame and thin top edge of the closed door running TOP TO BOTTOM, and small front face only at the bottom. It MUST NOT be a broad front-facing doorway.
+Column 4: same narrow north-south frame, OPEN state, leaf clear of passage. Keep camera fixed; the change of orientation is in map geometry.
+
+Row 1 grey steel service doors with push bars:
+Cell 1 closed broad front door between left/right full-height cutaway posts, cut flat on top, no lintel.
+Cell 2 same frame and steel door open, dark empty passage.
+Cell 3 closed narrow north-south strip viewed from high above along thin door edge, small front face at bottom.
+Cell 4 same narrow strip, door swung open leaving passage free.
+
+Row 2 worn wooden apartment doors:
+Cell 5 closed broad front wooden door between cutaway posts, no lintel.
+Cell 6 same frame, wooden door open, dark empty passage.
+Cell 7 closed narrow north-south strip, high view of thin top door edge and small bottom front face.
+Cell 8 same narrow frame strip, wooden door swung open, passage free.
+
+Row 3 corporate frosted glass sliding doors:
+Cell 9 closed broad front opaque frosted/tinted glass sliding door between cutaway posts, no lintel.
+Cell 10 same frame, glass door slid open, dark empty passage.
+Cell 11 closed narrow north-south strip viewed down on thin top edge, small front face at bottom.
+Cell 12 same narrow north-south frame, glass door retracted clear of passage, open state.
+
+Row 4 rolling metal shop shutters:
+Cell 13 closed broad front rolling shutter between cutaway posts, no lintel.
+Cell 14 same frame, shutter rolled up, dark empty passage.
+Cell 15 closed narrow north-south strip, looking down along thin top edge, small front face at bottom.
+Cell 16 same narrow north-south frame strip, shutter raised open leaving passage free.
+
+Style: painted industrial wear, chipped grey steel, aged wood, grimy metal slats, opaque frosted glass. Small red and cyan neon accents ONLY at real light sources. Detailed tactile painted surfaces matching reference. Maintain consistent physical scale, camera, cutaway geometry, alignment, frame shape, and lighting across all closed/open pairs.
+Avoid: architectural perspective renderings, visible side faces of east-west walls, angled module silhouettes, building facades, full rooms, ground tiles, floor slabs, extra props, overhead lintels, text, watermark.
+
+## Geometry correction
+
+Use case: precise-object-edit. Image 1 is the sprite sheet EDIT TARGET. Image 2 is the correct HIGH CAMERA reference.
+Correct ONLY the cutaway geometry/camera of all door modules on image 1, preserving its 4x4 grid, cell ordering, 16 door identities, closed/open states, textures, pure #FF00FF background and margins.
+CRITICAL: delete ALL horizontal overhead lintels/crossbars/beams above the door openings in columns 1 and 2, including their red overhead light. These must be open-top cutaway modules, not complete architectural doorframes. There must be NO connection whatsoever between the two tall frame posts over the door. Each post has a flat DARK RECTANGULAR TOP SURFACE distinctly visible from high above. The top cap depth must be substantial like the concrete barrier in Image 2, not a shallow trim. Overall projection is 4 units front width, 3 units TOP DEPTH in image, 5 units vertical FRONT HEIGHT; no side faces, all major edges axis-aligned. For open doors the dark empty passage rises freely between the two unconnected post caps.
+CRITICAL columns 3 and 4: these are NORTH-SOUTH doors seen from HIGH ABOVE DOWN ON THEIR TOP EDGES, NOT front doors squeezed horizontally. Door panel FRONT hardware like peepholes, front handles and long front shutter slats must NOT be drawn running down a thin compressed front elevation. Render an actual long thin top surface/door edge running vertically top-to-bottom, the frame tops at its two ends, with only a short viewer-facing end face at the bottom. Closed leaf top is a long narrow vertical line between the ends; open leaf is swung or retracted clear to allow horizontal passage. Same four materials by row: grey service steel with push bar; worn apartment wood; corporate opaque frosted sliding glass; metal rolling shutter. Each cell remains one isolated module with magenta margins.
+Keep painted gritty cyberpunk material identity and small cyan/red light sources only on posts. No floor, shadow, background glow, magenta inside objects, text, labels, grid lines.
+

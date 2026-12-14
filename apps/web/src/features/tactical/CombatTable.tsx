@@ -1,4 +1,5 @@
 import { orderedHudOptions } from "./hud-options";
+import { combatView } from "./combat-view";
 import {
   basicAction,
   basicActionArt,
@@ -10,6 +11,7 @@ import {
   For,
   If,
   store,
+  tick,
   untrack,
   useCleanup,
   useEffect,
@@ -32,7 +34,12 @@ import type {
 import type { Scene } from "../../../../../packages/game/src/scenario";
 import { statuses } from "../../../../../packages/game/src/shared/registry";
 import { Select } from "../../components/Select";
-import { loadCombatCatalogs } from "../../lib/catalogs";
+import { Stepper } from "../../components/Stepper";
+import { confirmAction } from "../../components/confirm";
+import {
+  loadCombatCatalogs,
+  type CombatPreviewCatalogs,
+} from "../../lib/catalogs";
 import { showSheet, type SheetCharacter } from "../characters/CharacterSheet";
 import { atlasCell } from "../../components/atlas";
 import { LineIcon } from "../../components/LineIcon";
@@ -114,7 +121,7 @@ type Mode =
 export interface Table {
   scenarioId: string;
   scene: CombatScene;
-  catalogs?: Catalogs;
+  catalogs?: CombatPreviewCatalogs;
   combat: Observable<Combat | undefined>;
   failed: Observable<boolean>;
   /** Personnage dont le HUD est ouvert. */
@@ -435,13 +442,10 @@ function Arena({
     const level = c.levels.find((l) => l.id === levelId);
     return level ? (2 * x + 1) / level.columns - 1 : 0;
   };
-  const shown = () => {
-    const player = viewer();
-    const own = player ? engine.find(c, player)?.level : level();
-    return c.levels.some(({ id }) => id === own) ? own! : c.levels[0]!.id;
-  };
-  // Le MJ suit le personnage dont c’est le tour ; son contrôleur commence
-  // son tour avec le déplacement déjà choisi. Un outil du MJ reste armé.
+  const view = useMemo(() => combatView(c, viewer(), level()));
+  // Ne remonter le plateau (et le recentrer) que si le niveau change.
+  const shown = useMemo(() => view().shown);
+  // Le HUD suit le tour, la carte reste sur le niveau choisi par le MJ.
   const actor = useMemo(() => engine.current(c)?.id);
   useEffect(() => {
     const id = actor();
@@ -455,8 +459,10 @@ function Arena({
         return;
       }
       table.selected(x.id);
-      if (!seat) level(x.level);
-      if (aiming) table.mode(canMove(c, x) ? { kind: "move" } : undefined);
+      if (aiming)
+        table.mode(
+          x.level === shown() && canMove(c, x) ? { kind: "move" } : undefined,
+        );
     });
   });
   // Le journal anime la carte : attaques, PV gagnés ou perdus sur les jetons.
@@ -635,6 +641,24 @@ function Arena({
         <span>
           <LineIcon name="next" /> {() => table.scene.title || "Rencontre"}
         </span>
+        {() => {
+          const x = view().elsewhere;
+          if (!x) return;
+          const floor = table.scene.levels.find(({ id }) => id === x.level);
+          return (
+            <button
+              type="button"
+              onClick={() => {
+                level(x.level);
+                table.hovered(undefined);
+                table.selected(x.id);
+                table.mode(canMove(c, x) ? { kind: "move" } : undefined);
+              }}
+            >
+              Voir le tour · {floor?.name || "Sans nom"}
+            </button>
+          );
+        }}
       </div>
       <Initiative table={table} c={c} viewer={viewer} />
       <div class="arena-board">
@@ -684,7 +708,7 @@ function Arena({
       <aside class="arena-side">
         <Analysis table={table} c={c} viewer={viewer} />
       </aside>
-      <Hud table={table} c={c} viewer={viewer} />
+      <Hud table={table} c={c} viewer={viewer} shown={shown} />
     </div>
   );
 }
@@ -821,6 +845,11 @@ function select(
 
 // ── Plateau ─────────────────────────────────────────────────────────────────
 
+/** Zoom du plateau : 1 montre toute la carte, au-delà elle défile. */
+const zoomRange = { min: 1, max: 3, step: 1.25 };
+/** Gardé d’un niveau et d’un aperçu à l’autre. */
+const zoom = $(1.3);
+
 /** Réticule sur la case visée : libre, sur une cible, sur un allié à soigner, hors d’atteinte. */
 type Aim = "free" | "foe" | "ally" | "none";
 
@@ -842,7 +871,7 @@ function Board({
   const image = () => {
     if (level.render) return mediaUrl(table.scenarioId, level.render);
     const canvas = document.createElement("canvas");
-    drawGuide(canvas, raw, layout);
+    drawGuide(canvas, raw, layout, true);
     return canvas.toDataURL();
   };
   const hover = $<{ x: number; y: number }>();
@@ -960,154 +989,262 @@ function Board({
     );
   }
 
+  let scroller: HTMLDivElement | undefined;
+  let board: HTMLDivElement | undefined;
+  /**
+   * Zoom en gardant le point (x, y) de l’écran sur le même endroit de la carte.
+   * Le plateau change de taille, sans `transform` : images et traits sont
+   * redessinés à la résolution affichée.
+   */
+  function zoomTo(value: number, x?: number, y?: number) {
+    const next = Math.min(zoomRange.max, Math.max(zoomRange.min, value));
+    if (!scroller || !board || next === zoom()) return;
+    const view = scroller.getBoundingClientRect();
+    x ??= view.left + view.width / 2;
+    y ??= view.top + view.height / 2;
+    const before = board.getBoundingClientRect();
+    const fx = (x - before.left) / before.width;
+    const fy = (y - before.top) / before.height;
+    zoom(next);
+    tick(); // Appliquer la nouvelle taille avant de la mesurer.
+    const after = board.getBoundingClientRect();
+    scroller.scrollLeft += after.left + fx * after.width - x;
+    scroller.scrollTop += after.top + fy * after.height - y;
+  }
+
   return (
     <div class="board-frame">
       <div
-        class="board"
-        data-mode={() => table.mode()?.kind}
-        data-attack={on(() => attacking(table, viewer))}
-        style={() => {
-          // Pointeur du joueur dont le HUD est ouvert (ou de son invocation).
-          const x = owner(table, viewer);
-          const id = x?.source.kind === "player" ? x.source.id : x?.player;
-          const player = fakePlayers.find((p) => p.id === id);
-          return {
-            aspectRatio: `${layout.width} / ${layout.height}`,
-            "--ratio": String(layout.width / layout.height),
-            "--cursor": cursorCss(player?.cursor),
-          };
-        }}
-        onPointerMove={(event) => {
-          const at = locate(event);
-          const was = hover();
-          if (at?.x !== was?.x || at?.y !== was?.y) hover(at);
-        }}
-        onPointerLeave={() => hover(undefined)}
-        onClick={(event) => {
-          const at = locate(event);
-          if (at) click(table, c, levelId, at.x, at.y, viewer());
+        class="board-scroll"
+        ref={(element) => {
+          scroller = element;
+          // Pincement du pavé tactile ou Ctrl/⌘ + molette ; la molette seule
+          // fait défiler. Écouteur non passif pour bloquer le zoom de la page.
+          element.addEventListener(
+            "wheel",
+            (event) => {
+              if (!event.ctrlKey && !event.metaKey) return;
+              event.preventDefault();
+              zoomTo(
+                zoom() * Math.exp(-event.deltaY * 0.01),
+                event.clientX,
+                event.clientY,
+              );
+            },
+            { passive: false },
+          );
+          // Clic milieu maintenu : la carte suit la souris. Bloquer le
+          // défilement automatique du navigateur (Windows, Linux).
+          element.addEventListener("pointerdown", (event) => {
+            if (event.button !== 1) return;
+            event.preventDefault();
+            element.setPointerCapture(event.pointerId);
+            element.dataset.panning = "";
+            let [x, y] = [event.clientX, event.clientY];
+            const move = (next: PointerEvent) => {
+              element.scrollLeft -= next.clientX - x;
+              element.scrollTop -= next.clientY - y;
+              [x, y] = [next.clientX, next.clientY];
+            };
+            const stop = () => {
+              delete element.dataset.panning;
+              element.removeEventListener("pointermove", move);
+            };
+            element.addEventListener("pointermove", move);
+            element.addEventListener("lostpointercapture", stop, {
+              once: true,
+            });
+          });
+          // Ouvrir au centre de la carte.
+          requestAnimationFrame(() => {
+            element.scrollLeft =
+              (element.scrollWidth - element.clientWidth) / 2;
+            element.scrollTop =
+              (element.scrollHeight - element.clientHeight) / 2;
+          });
         }}
       >
-        <img src={image()} alt="" draggable={false} />
-        <svg
-          viewBox={`0 0 ${layout.width} ${layout.height}`}
-          preserveAspectRatio="none"
-          aria-hidden="true"
+        <div
+          ref={(element) => {
+            board = element;
+          }}
+          class="board"
+          data-mode={() => table.mode()?.kind}
+          data-attack={on(() => attacking(table, viewer))}
+          style={() => {
+            // Pointeur du joueur dont le HUD est ouvert (ou de son invocation).
+            const x = owner(table, viewer);
+            const id = x?.source.kind === "player" ? x.source.id : x?.player;
+            const player = fakePlayers.find((p) => p.id === id);
+            return {
+              aspectRatio: `${layout.width} / ${layout.height}`,
+              "--ratio": String(layout.width / layout.height),
+              "--zoom": String(zoom()),
+              "--cursor": cursorCss(player?.cursor),
+            };
+          }}
+          onPointerMove={(event) => {
+            const at = locate(event);
+            const was = hover();
+            if (at?.x !== was?.x || at?.y !== was?.y) hover(at);
+          }}
+          onPointerLeave={() => hover(undefined)}
+          onClick={(event) => {
+            const at = locate(event);
+            if (at) click(table, c, levelId, at.x, at.y, viewer());
+          }}
         >
-          <defs>
-            <pattern
-              id={hatch}
-              patternUnits="userSpaceOnUse"
-              width="14"
-              height="14"
-            >
-              <rect width="14" height="14" fill="rgb(255 42 100 / 0.1)" />
-              <path
-                d="M-1 1l2-2M0 14 14 0m-1 15 2-2"
-                stroke="rgb(255 61 108 / 0.55)"
-              />
-            </pattern>
-          </defs>
-          <path
-            class="map-blocked"
-            d={paths.blocked}
-            style={{ fill: `url(#${hatch})` }}
-          />
-          <path class="map-grid" d={paths.walkable} />
-          <path class="mark-far" d={() => range().far} />
-          <path class="mark-near" d={() => range().near} />
-          <path class="mark-zone" d={() => marks().zone} />
-          <path
-            class="mark-lift"
-            d={() => {
-              const at = table.mode() && hover();
-              return at ? cellLift(raw, layout, at.x, at.y) : "";
-            }}
-          />
-          <polyline class="mark-path-glow" points={() => marks().path} />
-          <polyline class="mark-path" points={() => marks().path} />
-        </svg>
-        <For values={() => c.combatants.filter((x) => x.level === levelId)}>
-          {(x) => (
-            <Token
-              table={table}
-              c={c}
-              x={x}
-              viewer={viewer}
-              center={center}
-              place={() => {
-                const [cx, cy] = center(x.x, x.y);
-                return {
-                  left: percent(cx, layout.width),
-                  top: percent(cy, layout.height),
-                  width: percent(layout.cell * 0.85, layout.width),
-                  // Les rangées de devant recouvrent celles du fond.
-                  zIndex: String(10 + x.y),
-                };
-              }}
-              onHover={() => hover({ x: x.x, y: x.y })}
+          <img src={image()} alt="" draggable={false} />
+          <svg
+            viewBox={`0 0 ${layout.width} ${layout.height}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id={hatch}
+                patternUnits="userSpaceOnUse"
+                width="14"
+                height="14"
+              >
+                <rect width="14" height="14" fill="rgb(255 42 100 / 0.1)" />
+                <path
+                  d="M-1 1l2-2M0 14 14 0m-1 15 2-2"
+                  stroke="rgb(255 61 108 / 0.55)"
+                />
+              </pattern>
+            </defs>
+            <path
+              class="map-blocked"
+              d={paths.blocked}
+              style={{ fill: `url(#${hatch})` }}
             />
-          )}
-        </For>
-        <For
-          values={() =>
-            table.effects.filter((fx) => fx.level === levelId && fx.text)
-          }
-        >
-          {(fx) => {
-            const top = cellTop(raw, layout, fx.x, fx.y);
-            return (
-              <span
-                class={`fx fx-${fx.kind}`}
-                style={{
+            <path class="map-grid" d={paths.walkable} />
+            <path class="mark-far" d={() => range().far} />
+            <path class="mark-near" d={() => range().near} />
+            <path class="mark-zone" d={() => marks().zone} />
+            <path
+              class="mark-lift"
+              d={() => {
+                const at = table.mode() && hover();
+                return at ? cellLift(raw, layout, at.x, at.y) : "";
+              }}
+            />
+            <polyline class="mark-path-glow" points={() => marks().path} />
+            <polyline class="mark-path" points={() => marks().path} />
+          </svg>
+          <For values={() => c.combatants.filter((x) => x.level === levelId)}>
+            {(x) => (
+              <Token
+                table={table}
+                c={c}
+                x={x}
+                viewer={viewer}
+                center={center}
+                place={() => {
+                  const [cx, cy] = center(x.x, x.y);
+                  return {
+                    left: percent(cx, layout.width),
+                    top: percent(cy, layout.height),
+                    width: percent(layout.cell * 0.85, layout.width),
+                    // Les rangées de devant recouvrent celles du fond.
+                    zIndex: String(10 + x.y),
+                  };
+                }}
+                onHover={() => hover({ x: x.x, y: x.y })}
+              />
+            )}
+          </For>
+          <For
+            values={() =>
+              table.effects.filter((fx) => fx.level === levelId && fx.text)
+            }
+          >
+            {(fx) => {
+              const top = cellTop(raw, layout, fx.x, fx.y);
+              return (
+                <span
+                  class={`fx fx-${fx.kind}`}
+                  style={{
+                    left: percent(top.left + layout.cell / 2, layout.width),
+                    top: percent(top.top + layout.depth / 2, layout.height),
+                    width: percent(layout.cell, layout.width),
+                  }}
+                  onAnimationEnd={(event) => {
+                    if (event.target === event.currentTarget)
+                      drop(table, fx.id);
+                  }}
+                >
+                  {fx.text}
+                </span>
+              );
+            }}
+          </For>
+          <BoardEffects
+            table={table}
+            levelId={levelId}
+            width={layout.width}
+            height={layout.height}
+            unit={layout.cell}
+            center={center}
+          />
+          {/* Le réticule encadre la case visée, sous le vrai pointeur. */}
+          <If when={() => !!table.mode() && !!hover()}>
+            <span
+              class="reticle"
+              data-aim={() => marks().aim}
+              style={() => {
+                const at = hover()!;
+                const top = cellTop(raw, layout, at.x, at.y);
+                return {
                   left: percent(top.left + layout.cell / 2, layout.width),
                   top: percent(top.top + layout.depth / 2, layout.height),
-                  width: percent(layout.cell, layout.width),
-                }}
-                onAnimationEnd={(event) => {
-                  if (event.target === event.currentTarget) drop(table, fx.id);
-                }}
-              >
-                {fx.text}
-              </span>
-            );
-          }}
-        </For>
-        <BoardEffects
-          table={table}
-          levelId={levelId}
-          width={layout.width}
-          height={layout.height}
-          unit={layout.cell}
-          center={center}
-        />
-        {/* Le réticule encadre la case visée, sous le vrai pointeur. */}
-        <If when={() => !!table.mode() && !!hover()}>
-          <span
-            class="reticle"
-            data-aim={() => marks().aim}
-            style={() => {
-              const at = hover()!;
-              const top = cellTop(raw, layout, at.x, at.y);
-              return {
-                left: percent(top.left + layout.cell / 2, layout.width),
-                top: percent(top.top + layout.depth / 2, layout.height),
-                width: percent(layout.cell * 0.9, layout.width),
-                aspectRatio: `${layout.cell} / ${layout.depth}`,
-              };
-            }}
-          >
-            <LineIcon name="select" />
-            <If when={() => table.mode()?.kind === "option"}>
-              <LineIcon name="range" />
-            </If>
-            {() =>
-              marks().actions !== undefined && (
-                <small>{marks().actions} PA</small>
-              )
-            }
-          </span>
-        </If>
+                  width: percent(layout.cell * 0.9, layout.width),
+                  aspectRatio: `${layout.cell} / ${layout.depth}`,
+                };
+              }}
+            >
+              <LineIcon name="select" />
+              <If when={() => table.mode()?.kind === "option"}>
+                <LineIcon name="range" />
+              </If>
+              {() =>
+                marks().actions !== undefined && (
+                  <small>{marks().actions} PA</small>
+                )
+              }
+            </span>
+          </If>
+        </div>
+      </div>
+      <div class="board-zoom" role="group" aria-label="Zoom de la carte">
+        <button
+          type="button"
+          aria-label="Dézoomer"
+          title="Dézoomer (Ctrl/⌘ + molette)"
+          disabled={() => zoom() <= zoomRange.min}
+          onClick={() => zoomTo(zoom() / zoomRange.step)}
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label="Voir toute la carte"
+          title="Voir toute la carte"
+          disabled={() => zoom() <= zoomRange.min}
+          onClick={() => zoomTo(zoomRange.min)}
+        >
+          <LineIcon name="reset" />
+        </button>
+        <button
+          type="button"
+          aria-label="Zoomer"
+          title="Zoomer (Ctrl/⌘ + molette)"
+          disabled={() => zoom() >= zoomRange.max}
+          onClick={() => zoomTo(zoom() * zoomRange.step)}
+        >
+          +
+        </button>
       </div>
     </div>
   );
@@ -1144,7 +1281,12 @@ function BoardEffects({
       c.resetTransform();
       c.clearRect(0, 0, canvas.width, canvas.height);
       if (!events.length) return;
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      // Plateau zoomé : au plus ~16 Mpx, limite sûre de tous les navigateurs.
+      const ratio = Math.min(
+        2,
+        window.devicePixelRatio || 1,
+        Math.sqrt(16e6 / (canvas.clientWidth * canvas.clientHeight || 1)),
+      );
       const w = Math.round(canvas.clientWidth * ratio),
         h = Math.round(canvas.clientHeight * ratio);
       if (canvas.width !== w || canvas.height !== h) {
@@ -1796,7 +1938,9 @@ function sheetOf(table: Table, player: FakePlayer): SheetCharacter {
   };
   const gear = player.equipment.flatMap((id) => catalogs?.equipment[id] ?? []);
   const owned = (id: string) =>
-    !x || x.options.some((o) => o.kind === "attack" && o.weapon === id);
+    catalogs?.equipment[id]?.type === "shield" ||
+    !x ||
+    x.options.some((o) => o.kind === "attack" && o.weapon === id);
   const weapons = x?.loadout
     ? x.loadout.sets.flatMap((set) =>
         [0, 1].map((i) => {
@@ -1829,9 +1973,18 @@ function sheetOf(table: Table, player: FakePlayer): SheetCharacter {
     cards: {
       weapon: weapons,
       armor: gear.filter(({ type }) => type === "armor").flatMap(card),
+      module: player.implants.flatMap((id) => {
+        const implant = catalogs?.cyberware[id];
+        return implant?.slot.id === "hacking-module" ? card(implant) : [];
+      }),
+      arm: player.implants.flatMap((id) => {
+        const implant = catalogs?.cyberware[id];
+        return implant?.slot.id === "arms" ? card(implant) : [];
+      }),
       ability: [
         ...player.techniques.map((id) => catalogs?.techniques[id]),
         ...player.spells.map((id) => catalogs?.spells[id]),
+        ...player.scripts.map((id) => catalogs?.hacking[id]),
       ].flatMap(card),
     },
   };
@@ -1853,10 +2006,12 @@ function Hud({
   table,
   c,
   viewer,
+  shown,
 }: {
   table: Table;
   c: Combat;
   viewer: () => string | undefined;
+  shown: () => string;
 }) {
   return () => {
     const x = owner(table, viewer);
@@ -1871,7 +2026,9 @@ function Hud({
         </div>
       );
     }
-    return untrack(() => <HudOf table={table} c={c} x={x} viewer={viewer} />);
+    return untrack(() => (
+      <HudOf table={table} c={c} x={x} viewer={viewer} shown={shown} />
+    ));
   };
 }
 
@@ -1945,13 +2102,16 @@ function HudOf({
   c,
   x,
   viewer,
+  shown,
 }: {
   table: Table;
   c: Combat;
   x: Combatant;
   viewer: () => string | undefined;
+  shown: () => string;
 }) {
   const can = () => engine.canAct(c, x.id) && controls(x, viewer());
+  const canTarget = () => can() && x.level === shown();
   const spare = () => can() && x.actions > 0;
   const toggle = (mode: Mode) =>
     table.mode(
@@ -1971,7 +2131,7 @@ function HudOf({
   const party = () =>
     viewer() ? c.combatants.filter((o) => o.player === viewer()) : [];
   const affordable = (o: Option) => () =>
-    can() &&
+    canTarget() &&
     x.actions >= o.actions &&
     (o.spell || x.maxFatigue === undefined || x.fatigue >= o.fatigue) &&
     (o.kind === "heal" || !(x.powerful || (o.powerful && x.offensive))) &&
@@ -2040,7 +2200,7 @@ function HudOf({
         <ActionTile
           name="Se déplacer"
           actor={x}
-          enabled={() => can() && canMove(c, x)}
+          enabled={() => canTarget() && canMove(c, x)}
           pressed={active({ kind: "move" })}
           onClick={() => toggle({ kind: "move" })}
         />
@@ -2050,7 +2210,19 @@ function HudOf({
             actions={1}
             actor={x}
             enabled={spare}
-            onClick={act(engine.switchWeaponSet)}
+            onClick={async () => {
+              const next = engine
+                .otherSet(x)
+                .map((o) => o.name)
+                .join(" et ");
+              if (
+                await confirmAction(
+                  `Passer au set ${x.loadout!.active === 0 ? 2 : 1} (${next}) ? Cela coûte 1 point d’action.`,
+                  "Changer de set",
+                )
+              )
+                act(engine.switchWeaponSet)();
+            }}
           />
         </If>
         <ActionTile
@@ -2307,20 +2479,22 @@ export function GodPanel({ table }: { table: Table }) {
             <If when={kind === "damage" || kind === "heal"}>
               <label class="god-amount" data-resource="health">
                 PV
-                <input
-                  type="number"
-                  min={1}
-                  max={99}
-                  value={table.amount()}
-                  onInput={(event) =>
-                    table.amount(
-                      Math.max(
-                        1,
-                        Math.round(event.currentTarget.valueAsNumber) || 1,
-                      ),
-                    )
-                  }
-                />
+                <Stepper>
+                  <input
+                    type="number"
+                    min={1}
+                    max={99}
+                    value={table.amount()}
+                    onInput={(event) =>
+                      table.amount(
+                        Math.max(
+                          1,
+                          Math.round(event.currentTarget.valueAsNumber) || 1,
+                        ),
+                      )
+                    }
+                  />
+                </Stepper>
               </label>
             </If>
             <If when={kind === "effect"}>

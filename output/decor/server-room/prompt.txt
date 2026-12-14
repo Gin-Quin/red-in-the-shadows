@@ -1,0 +1,31 @@
+Use case: stylized-concept
+Asset type: one square sprite sheet of 16 separate props for a tactical RPG battle map, theme: Salle serveur / server room.
+Input images: Image 1 is the reference for painting style, materials, lighting and especially camera. Image 2 is the existing series reference for rendering, detail level, scale, flat magenta background and 4 by 4 layout. Create a NEW sheet with the following new objects; do not reproduce the objects of the reference sheet.
+Style: gritty hand-painted near-future cyberpunk city where magic also exists; worn and weathered materials, dark steel, scratched paint, damp concrete where relevant. Match the references' richly painted, sharp game-asset rendering. Small red and cyan neon accents only on real light sources; the expressly requested cyan/green status lights and blue coolant also apply.
+CAMERA — highest priority: orthographic three-quarter view from high above the bottom edge looking towards the top, exactly like the crates and blue container of Image 1. Only top face and front face visible. Every vertical structural edge is perfectly vertical; every horizontal structural edge perfectly horizontal. No perspective, no vanishing points, no left or right side faces. All objects face squarely toward the bottom edge, never angled, never eye level. Show a substantial top face like the reference crates; avoid frontal elevation.
+Background: perfectly flat uniform pure magenta #FF00FF everywhere around objects and through gaps. No gradient, floor, ground texture, cast shadow, glow spill, vignette. Never magenta or pink within objects.
+Layout: square canvas, invisible grid of 4 columns by 4 rows of equal square cells. Center one complete prop or specified grouped prop in each cell, reading order left to right then top to bottom. Match reference Image 2 scale and spacing. Wide empty magenta margins on EVERY side of every cell. Each whole prop including pipes, cables, chair, arm and antenna fits entirely inside its cell without touching its borders. Wide objects stay wide and shrink to fit. No cropping, overlap, extra objects, text, letters, numbers, logos, labels, grid lines, frames, characters or creatures. Maintenance robot is the explicitly requested inanimate wheeled machine.
+
+Exact cell contents:
+ROW 1
+1. black server rack with rows of blinking cyan and green lights.
+2. row of three server racks with blinking lights, arranged side by side lengthwise as one wide prop.
+3. large precision cooling unit with fans and vents.
+4. admin console with three monitors, keyboard and chair, all forming one compact prop.
+ROW 2
+5. open network cabinet overflowing with coloured patch cables; opening faces front and door must not reveal a side face.
+6. bank of heavy battery units with status lights.
+7. cylindrical data core with glowing cyan rings and heavy cables.
+8. transparent liquid-cooling tank with glowing blue coolant and pipes.
+ROW 3
+9. improvised hacking rig: laptop, deck, tangled cables and energy drink cans on a crate; no writing or logos on the cans or screens.
+10. thick bundle of cables coming out of an open floor tile, isolated tile only, no surrounding floor.
+11. cryogenic quantum computer cylinder with frost and gold tubes.
+12. archive storage cabinet with robotic arm and data cartridges.
+ROW 4
+13. row of red fire suppression gas cylinders with pipes.
+14. communications antenna mast with dishes on a base.
+15. small wheeled maintenance robot with an arm, docked.
+16. high-voltage junction box with thick cables and warning lights.
+
+Match the orthographic top-and-front camera consistently for all 16 cells. Do not copy any magenta reflection into the materials. Render only this single finished sheet.

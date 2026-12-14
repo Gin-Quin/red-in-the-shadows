@@ -1,0 +1,34 @@
+Mode: built-in image_gen
+Reference 1: /Users/madmat/code/red-in-the-shadows/output/cartes/essai-grille/peinte-v2.png
+Reference 2: /Users/madmat/code/red-in-the-shadows/output/decor/common/sheet.png
+
+Use case: stylized-concept
+Asset type: one square sprite sheet of 16 separate props for a tactical RPG battle map, theme Égouts et tunnels (sewers and tunnels).
+Input images: Image 1 is the authoritative camera, painting style, material and lighting reference, a finished battle map. Image 2 is the earlier sheet in the same series: match its rendering, detail level, relative object scale, flat magenta background, and 4 by 4 layout exactly, using the new objects below. These are references, not objects to reproduce.
+Primary request: Gritty hand-painted near-future cyberpunk city where magic also exists; worn weathered materials, dark steel, wet concrete, scratched paint. Small red and cyan neon accents only on actual light sources. Cyan fungi and green leaking ooze are the explicitly requested bioluminescent exceptions.
+CAMERA — HIGHEST PRIORITY: copy exactly the crates and container in Image 1. Orthographic three-quarter view from high above the bottom edge looking toward the top of the image. Only TOP and FRONT faces of objects visible. Every upright structural edge perfectly vertical, every horizontal width edge perfectly horizontal. Zero left or right side faces. No perspective, no vanishing points, no diagonal isometric rotation, no eye-level view. Keep all props consistently aligned front-on, even platforms, raft, drone and cases.
+Background: perfectly flat uniform pure magenta #FF00FF everywhere around and between objects, including openings. No gradient, floor, ground texture, cast shadows on background, glow spilling onto background. Never use magenta or pink inside objects.
+Layout: invisible grid of 4 columns by 4 rows of equal square cells. Reading order left to right then top to bottom. Each numbered prop group centered alone in its cell with generous empty magenta margins on ALL sides. Nothing touches or crosses a cell border. Wide props stay wide but shrink to fit their cell. Complete uncropped objects. Match the size and spacing of Image 2.
+Objects in exact cell order:
+Row 1:
+1. Large rusty horizontal pipe on supports, lengthwise across the cell.
+2. Vertical pipe with a big red valve wheel and gauge; gauge contains no letters or numerals.
+3. Heap of soaked garbage, plastic and bones.
+4. Small metal grating platform with railings.
+Row 2:
+5. Old industrial water pump with pipes and a warning light.
+6. Round access shaft with a metal ladder going up.
+7. Makeshift raft of pallets and barrels.
+8. Nest of rags and debris with rats. These small rats in this cell are the sole exception to the no-creatures rule.
+Row 3:
+9. Underground camp: sleeping bag, candles and a small stove, no person.
+10. Cluster of large glowing cyan fungi growing on debris.
+11. Rusty maintenance box with sparking cables.
+12. Small sluice gate mechanism with crank.
+Row 4:
+13. Wrecked inspection drone tangled in cables.
+14. Leaking barrels with glowing green ooze, leakage contained entirely within this cell and isolated from magenta background.
+15. Brick support pillar with moss and a hanging lamp.
+16. Hidden stash of wrapped packages and weapon cases under a tarp.
+Constraints: Exactly 16 distinct prop groups, one per cell. No text, letters, numbers, logos, labels, grid lines, frames, characters or creatures except the explicitly requested small rats in cell 8. No extra scene or decorations. Preserve the reference series' visual identity while making these new props.
+

@@ -1570,7 +1570,7 @@ export const cyberwareCatalog: CyberwareCatalog = {
       "Arme intégrée : Blades, contact, 1 dé d’effet ; Dissimulable ; ⚡ +1 dégât ; ⚡ Saignement 1",
       {
         type: "atlas",
-        file: "cyberware-arms.webp",
+        file: "cyberware-arms-v2.webp",
         columns: 3,
         rows: 2,
         index: 0,
@@ -1588,7 +1588,7 @@ export const cyberwareCatalog: CyberwareCatalog = {
       "+2 dés au test pour résister à un Désarmement",
       {
         type: "atlas",
-        file: "cyberware-arms.webp",
+        file: "cyberware-arms-v2.webp",
         columns: 3,
         rows: 2,
         index: 1,
@@ -1606,7 +1606,7 @@ export const cyberwareCatalog: CyberwareCatalog = {
       "Arme intégrée : Pistols, portée 8, 2 dés d’effets ; Dissimulable ; ⚡ +1 dégât",
       {
         type: "atlas",
-        file: "cyberware-arms.webp",
+        file: "cyberware-arms-v2.webp",
         columns: 3,
         rows: 2,
         index: 2,
@@ -1624,7 +1624,7 @@ export const cyberwareCatalog: CyberwareCatalog = {
       "Muscle +1",
       {
         type: "atlas",
-        file: "cyberware-arms.webp",
+        file: "cyberware-arms-v2.webp",
         columns: 3,
         rows: 2,
         index: 3,
@@ -1642,7 +1642,7 @@ export const cyberwareCatalog: CyberwareCatalog = {
       "1 action, 2 fatigue, au choix : le porteur se hisse jusqu’à un point d’ancrage en ligne de vue à 8 cases ou moins, sans provoquer d’attaque d’opportunité ; ou il fait une attaque sans dégâts (Whips, portée 8) : 2 réussites, la cible est tirée sur une case adjacente au porteur",
       {
         type: "atlas",
-        file: "cyberware-arms.webp",
+        file: "cyberware-arms-v2.webp",
         columns: 3,
         rows: 2,
         index: 4,
@@ -1660,7 +1660,7 @@ export const cyberwareCatalog: CyberwareCatalog = {
       "Arme intégrée : Unarmed, contact, 5 dés d’effets ; Lourde ; Perforant 1 ; ⚡ +3 dégâts ; ⚡⚡ À terre ; 1 action, 2 fatigue : défonce une porte, une cloison ou une serrure non blindée adjacente, sans test",
       {
         type: "atlas",
-        file: "cyberware-arms.webp",
+        file: "cyberware-arms-v2.webp",
         columns: 3,
         rows: 2,
         index: 5,

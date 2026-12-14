@@ -1,0 +1,60 @@
+Mode: built-in image_gen
+Reference: /Users/madmat/code/red-in-the-shadows/output/cartes/essai-grille/peinte-v2.png
+
+INITIAL PROMPT
+
+Use case: style-transfer
+Asset type: one square sprite sheet of 16 modular door building pieces for a tactical RPG battle map assembled cell by cell.
+Input image 1: reference for painting style, materials, lighting and especially orthographic camera only. Replace the map composition with the specified sprite sheet.
+Primary request: Theme: Portes. Exactly 16 separate pieces, arranged in an invisible grid of 4 columns by 4 rows of equal square cells, reading order. Center each piece in its cell, alone, with generous pure magenta margin on all four sides. No visible grid.
+
+Camera and geometry: match reference image 1: orthographic three-quarter view from high above the bottom edge looking towards the top of the image. No perspective, no isometric diagonal rotation. Vertical edges perfectly vertical and horizontal edges perfectly horizontal. Each piece represents one 2 m wide building block. Cutaway walls: flat dark top cap visible from above, rectangle 4 wide x 3 tall; directly below, front face vertical and facing the viewer, 4 wide x 5 tall for a full 4 m wall (4 wide x 2.5 tall for low 2 m wall, if applicable). Never show left or right side faces. Left and right outer edges are straight vertical cuts so neighboring pieces join seamlessly. Door posts cut flat at top; no lintels or overhead connecting bars.
+Columns 1 and 2 have front-facing doors in walls running left-right, with left and right full-height posts. Column 1 closed, column 2 same frame open. Columns 3 and 4 have doors in walls running top-bottom (passage left-right); seen from above almost edge-on, as a narrow vertical strip centered in the cell with frame and thin top edge running top-bottom and a small front end face at its bottom. Column 3 closed, column 4 same strip frame open. These are perpendicular wall orientations in the SAME fixed camera, not rotated front elevations.
+
+Row 1:
+Cell 1: pair of swinging bar or kitchen doors with round frosted/tinted windows, front-facing closed between full-height left/right posts.
+Cell 2: identical pair of swinging bar/kitchen doors and frame, front-facing OPEN; doors swung away and opening empty pure magenta, floor absent.
+Cell 3: pair of swinging bar/kitchen doors with round windows, top-bottom wall orientation, CLOSED, narrow vertical edge-on strip as defined above.
+Cell 4: same top-bottom narrow frame, swinging doors OPEN, empty gap pure magenta.
+Row 2:
+Cell 5: brushed steel elevator doors, front-facing CLOSED between full-height left/right posts.
+Cell 6: identical brushed steel elevator doors/frame front-facing OPEN, empty opening pure magenta.
+Cell 7: brushed steel elevator doors, top-bottom wall orientation, CLOSED, narrow vertical edge-on strip.
+Cell 8: same top-bottom narrow frame, doors OPEN, gap pure magenta.
+Row 3:
+Cell 9: steel-bar cell door, front-facing CLOSED between full-height left/right posts; background visible between bars.
+Cell 10: identical steel-bar cell door/frame front-facing OPEN, empty opening pure magenta.
+Cell 11: steel-bar cell door, top-bottom wall orientation, CLOSED, narrow vertical edge-on strip.
+Cell 12: same top-bottom narrow frame, door OPEN, gap pure magenta.
+Row 4:
+Cell 13: chain-link fence gate, front-facing CLOSED between full-height left/right posts; background visible through mesh.
+Cell 14: identical chain-link gate/frame front-facing OPEN, empty opening pure magenta.
+Cell 15: chain-link fence gate, top-bottom wall orientation, CLOSED, narrow vertical edge-on strip.
+Cell 16: same top-bottom narrow frame, gate OPEN, gap pure magenta.
+
+Style: gritty hand-painted near-future cyberpunk matching reference, weathered metal, concrete, rust, detailed painted textures. Small red and cyan neon accents only at actual light sources.
+Background: exactly flat uniform pure magenta #FF00FF everywhere around pieces and through all empty door gaps, bar spaces and mesh. No floor tiles, bases, plinths, cast shadows, ambient background texture or glow on background. No magenta or pink used in the material of pieces. Glass opaque frosted/tinted, never revealing magenta through glass.
+Avoid: text, letters, numbers, logos, labels, grid lines, frames around cells, characters, creatures, perspective vanishing points, diagonal/isometric whole-object rotation, lintels, visible side faces of front-facing posts, extra pieces, duplicates replacing specified variants, any floor or background variation.
+The 4x4 sheet layout explicitly replaces reference framing; preserve reference's orthographic projection and surface-painting identity.
+
+GEOMETRY CORRECTION
+
+Use case: precise-object-edit
+Edit target: Image 1, the generated 4x4 door sprite sheet. Image 2: original battlemap, strict camera reference.
+Correct ONLY projection and frame geometry across the entire sheet. Keep exactly the same 16 subjects, ordering, materials, magenta background and cell layout. Maintain the open/closed state in every cell.
+Critical correction: NO LINTELS. Delete the connecting horizontal wall across the top of every opening. Front-facing sprites in columns 1 and 2 have TWO SEPARATE vertical posts, left and right, with EMPTY MAGENTA between them above the door. Each post has a flat DARK RECTANGULAR TOP SURFACE visible from above, then a long front vertical face directly below. The wall top cap depth / wall face height ratio is 3/5. This must look like the orthographic raised concrete blocks in image 2; no overhead bridging frame. Left/right side surfaces are never visible.
+Critical correction: columns 3 and 4 are NOT narrow squeezed front elevations. Rebuild as actual walls running NORTH-SOUTH in the map. The camera looks down from the south. Their visible geometry is a narrow long rectangular horizontal TOP SURFACE extending vertically on the page, between NORTH and SOUTH cutaway posts, followed by the SOUTH post's front vertical end face at its bottom. The closed door is seen EDGE-ON as a thin line extending north-south across the passage, with NO full frontal door artwork visible. Round windows cannot be fully seen in this edge-on orientation. When open, door leaves pivot away to left/right, leaving pure magenta gap between north and south posts. Elevator doors retract for the open state. All top surfaces axis-aligned rectangular, no isometric diagonal camera, no perspective.
+Grid subject mapping MUST remain:
+row 1 swinging double kitchen/bar doors with round frosted windows;
+row 2 brushed-steel elevator;
+row 3 steel-bar cell gate;
+row 4 chain-link gate.
+columns: front closed, front open, north-south edge-on closed, north-south edge-on open.
+Pure uniform #FF00FF background, also inside empty openings and bar/mesh spaces. NO magenta in opaque door material, no floor, no shadow or glow on background, no text, no labels, no grid outlines. Gritty cyberpunk painted metal/concrete with small red and cyan light fittings only. Square 4x4 sprite sheet, magenta margins around every piece.
+
+FINAL CORRECTION
+
+Use case: precise-object-edit. Edit the attached 4x4 sprite sheet ONLY in columns 3 and 4 (the right half). Keep columns 1 and 2 pixel-faithful, and preserve the 16-cell layout and uniform pure #FF00FF background.
+The north-south door sprites currently have long solid concrete strips alongside the door edge; this is incorrect. In each right-hand cell, make two short separate solid frame posts aligned NORTH and SOUTH (one at the TOP of the piece, one at the BOTTOM). There is NO concrete, wall, floor or solid material between these two posts. Only the door connects them when closed. For column 3, show the closed door as a thin metal line directly between the posts, viewed from above edge-on, with pure magenta on BOTH sides of that line. For column 4, show the empty gap between posts as pure magenta and show door leaves OPEN, extending horizontally left or right from their hinges, seen as top edges, not frontal elevations. Row 1: the two round-window kitchen door leaves pivot out sideways from north and south hinges. Row 2 elevator panels retract fully into short end posts. Row 3 barred cell door leaf pivots sideways from a hinge on one post. Row 4 chain-link gate leaf pivots sideways from a hinge on one post.
+NORTH post is primarily a dark rectangular top face seen from high above. SOUTH post has the same dark rectangular top face, followed immediately below by its small front vertical end face. No front-facing neon fittings on the north post: front wall faces are only visible on south-facing end surfaces. All geometry is orthographic and axis aligned, no perspective or diagonal isometric rotation. No lintels. Maintain gritty hand-painted worn cyberpunk materials. No floor, shadow, glow on background, text, numbers, labels, grid or additional objects.
+

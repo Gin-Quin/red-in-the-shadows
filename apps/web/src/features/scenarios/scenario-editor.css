@@ -5,52 +5,6 @@
   margin: 0 auto;
   padding: 0.65rem var(--editor-pad) 1rem;
 }
-/* Bandeau : la bannière occupe toute la largeur, titre et actions par-dessus. */
-.scenario-head {
-  position: relative;
-  display: flex;
-  align-items: center;
-  align-content: flex-start;
-  gap: 0.7rem;
-  flex-wrap: wrap;
-  min-height: clamp(9rem, 15vw, 15rem);
-  margin: -0.65rem calc(-1 * var(--editor-pad)) 0.65rem;
-  padding: 0.65rem var(--editor-pad);
-}
-.scenario-head > * {
-  position: relative;
-  z-index: 1;
-}
-.scenario-head > .media-action-banner {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  grid-template-rows: minmax(0, 1fr);
-}
-.scenario-head .back,
-.scenario-title,
-.save-status {
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
-}
-.scenario-head .back {
-  font: italic 800 0.95rem/1 var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-.scenario-title {
-  flex: 1 1 10rem;
-  min-width: 0;
-  padding: 0.25rem 0.4rem;
-  border-color: transparent;
-  background: transparent;
-  font: italic 800 1.8rem/1.1 var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.scenario-title:hover {
-  border-color: var(--red-dim);
-}
 .save-status {
   color: var(--muted);
   font-size: 0.85rem;
@@ -62,7 +16,8 @@
 
 .scenario-body {
   display: grid;
-  grid-template-columns: clamp(12rem, 18vw, 18rem) minmax(0, 1fr);
+  /* Assez large pour que chaque bouton « + Scène » tienne sur une ligne. */
+  grid-template-columns: clamp(18.5rem, 20vw, 21rem) minmax(0, 1fr);
   gap: 0.65rem;
   align-items: start;
 }
@@ -70,17 +25,13 @@
 @media (min-width: 68.01rem) {
   .scenario-editor:has(> .media-library) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(16rem, 22vw, 23rem);
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 22vw, 24rem);
     column-gap: 0.65rem;
     align-items: start;
   }
   .scenario-editor > .media-library {
     grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .scenario-editor:has(> .media-library) > .scenario-head {
-    margin-right: 0;
+    grid-row: 1;
   }
 }
 .scenario-body > .panel,
@@ -105,6 +56,25 @@
 .scene-list .editor-section-head {
   margin-bottom: 0.65rem;
 }
+.scene-list .scenario-item {
+  grid-template-columns: minmax(0, 1fr);
+  padding-right: 0.7rem;
+}
+.scene-list .scenario-item + .scenario-item {
+  margin-top: 0.35rem;
+}
+.scene-list .scenario-item:has(.scene-thumb, > .line-icon) {
+  grid-template-columns: 2.7rem minmax(0, 1fr);
+}
+.scenario-item > .line-icon {
+  grid-row: span 2;
+  place-self: center;
+  color: var(--cyan);
+  font-size: 1.6rem;
+}
+.scene-list .scenario-item::before {
+  content: none;
+}
 .ambience-presets {
   display: flex;
   flex-wrap: wrap;
@@ -116,18 +86,28 @@
   padding: 0.25rem 0.65rem;
   font-size: 0.85rem;
 }
+.scenario-editor h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
 .scene-heading {
   display: grid;
   flex: 1 1 12rem;
   min-width: 0;
   gap: 0.2rem;
 }
+.scene-heading h2,
 .scene-name-input {
   width: 100%;
   padding: 0.12rem 0.25rem;
-  border-color: transparent;
+  border: 1px solid transparent;
   background: transparent;
   font: italic 800 clamp(1.35rem, 2.2vw, 2rem)/1.1 var(--display);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.scene-name-input:not(:focus) {
+  box-shadow: none;
 }
 .scene-name-input:hover {
   border-color: var(--red-dim);
@@ -136,13 +116,18 @@
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
 }
+.scene-form-head .scene-preview {
+  padding: 0.7rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.scene-preview .line-icon {
+  fill: currentColor;
+  font-size: 1.2em;
+}
 .save-status.saved::before {
   content: "✓ ";
   color: var(--cyan);
-}
-.scenario-editor h2 {
-  margin: 0;
-  font-size: 1.3rem;
 }
 .scenario-editor h3 {
   margin: 1.5rem 0 0.6rem;
@@ -155,13 +140,51 @@
   font-size: 0.88rem;
 }
 
+/* Sur grand écran, la page ne défile pas : la liste, la scène et la
+   médiathèque ont chacune leur barre de défilement. */
 @media (min-width: 48.01rem) {
+  html:has(.scenario-editor) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+  #app:has(> .scenario-editor) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+  .scenario-editor {
+    box-sizing: border-box;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+  .scenario-editor:has(> .media-library) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .scenario-body {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+  }
   .scene-list,
-  .media-library {
-    position: sticky;
-    top: 4.5rem;
-    max-height: calc(100dvh - 5.5rem);
+  .scene-form,
+  .scenario-editor > .media-library {
+    max-height: 100%;
     overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Le contenu de la scène ne touche pas sa barre de défilement. */
+  .scene-form,
+  .scene-content {
+    padding-right: var(--editor-pad);
+  }
+  .scene-content {
+    margin-right: calc(-1 * var(--editor-pad));
+    overscroll-behavior: contain;
+  }
+  /* Colonne la plus à droite : sa barre de défilement colle au bord, la
+     marge de l’éditeur passe à l’intérieur. */
+  .scenario-editor:not(:has(> .media-library)) .scene-form {
+    margin-right: calc(-1 * var(--editor-pad));
   }
 }
 .scene-list ol {
@@ -188,10 +211,113 @@
 .scene-list li {
   position: relative;
 }
-.scene-list .scene-item {
+/* Chapitres : une section du panneau par chapitre, ses scènes numérotées
+   depuis 01. */
+/* Même filet et même espace entre le scénario, les chapitres et « + Chapitre ». */
+.scene-list {
+  --chapter-space: 1.8rem;
+}
+.scene-list .chapter-list {
+  --drop-offset: calc(var(--chapter-space) / 2);
+  gap: var(--chapter-space);
+}
+.scene-list .chapter-list,
+.scenario-chapter + .scenario-chapter,
+.chapter-add {
+  padding-top: var(--chapter-space);
+  border-top: 1px solid var(--red-dim);
+}
+.scene-list .chapter-list,
+.chapter-add {
+  margin-top: var(--chapter-space);
+}
+.scenario-chapter {
+  display: grid;
+  gap: 0.45rem;
+}
+.chapter-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "fold number delete handle"
+    ". title title title";
+  align-items: center;
+  gap: 0.1rem 0.2rem;
+}
+/* Simple flèche : sans le cadre lumineux des boutons ouverts. */
+.chapter-fold,
+.chapter-fold:is(:hover, [aria-expanded="true"]) {
+  grid-area: fold;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -0.3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--red-soft);
+  cursor: pointer;
+}
+.chapter-fold:hover {
+  color: var(--text);
+}
+.chapter-fold svg {
+  width: 1rem;
+  height: 1rem;
+  transition: rotate 0.15s;
+}
+.chapter-fold[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+.chapter-head h2 {
+  grid-area: number;
+}
+.chapter-head .danger {
+  grid-area: delete;
+}
+.chapter-head .drag-handle {
+  grid-area: handle;
+}
+.chapter-title {
+  grid-area: title;
+  /* Texte aligné sur le titre « Chapitre N ». */
+  width: calc(100% + 0.3rem);
+  min-width: 0;
+  margin-left: -0.3rem;
+  padding: 0.1rem 0.3rem;
+  border-color: transparent;
+  background: transparent;
+  font: italic 800 1.05rem/1.2 var(--display);
+}
+.chapter-title:hover {
+  border-color: var(--red-dim);
+}
+.chapter-scenes:not(:has(li))::before {
+  content: "Aucune scène : ajoutes-en une ou glisses-en une ici.";
+  padding: 0.6rem;
+  border: 1px dashed var(--red-dim);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.chapter-scenes[data-drop-end] {
+  outline: 1px dashed var(--cyan);
+  outline-offset: 3px;
+}
+.chapter-add {
+  width: 100%;
+}
+.chapter-add .button.ghost {
+  width: 100%;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
+}
+.chapter-scenes .scene-item {
   padding-right: 2.2rem;
 }
-.scene-list .drag-handle {
+.chapter-scenes > li > .drag-handle {
   position: absolute;
   top: 50%;
   right: 0.25rem;
@@ -224,7 +350,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.35rem;
-  margin-top: 0.65rem;
 }
 .scene-add-button {
   --accent: currentColor;
@@ -233,6 +358,7 @@
   font: italic 800 0.75rem/1.2 var(--display);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 .scene-item[aria-current="true"] {
   --accent: var(--cyan);
@@ -253,14 +379,33 @@
 .kind-map {
   color: var(--cyan);
 }
-.scene-form {
+.scene-form,
+.scene-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.8rem;
+  gap: 1rem;
+}
+.scene-form {
   container: scene-form / inline-size;
 }
-/* Une tuile par section : informations générales, contenu propre au type,
-   musiques, ambiance. */
+/* Scénario, médiathèque et scènes gardent leur en-tête hors du défilement. */
+.scene-form:has(> .scene-content) {
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: visible;
+}
+.scene-form > .scene-form-head {
+  padding-block: 0.4rem;
+}
+.scene-content {
+  overflow-y: auto;
+}
+/* Sections de la scène sans tuile, séparées par un trait. */
+.scene-content > hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--red-dim);
+}
 .scene-main {
   display: grid;
   gap: 0.8rem;
@@ -313,7 +458,7 @@
   text-transform: uppercase;
 }
 @media (max-width: 68rem) {
-  .scenario-editor .media-library {
+  .scenario-editor > .media-library {
     position: fixed;
     z-index: 15;
     inset: 0.5rem 0.5rem 0.5rem auto;
@@ -340,12 +485,18 @@
   .scenario-body {
     grid-template-columns: minmax(0, 1fr);
   }
-  .scene-list ol {
-    max-height: 9rem;
+  .scene-form:has(> .scene-content) {
+    max-height: calc(100dvh - 1rem);
+  }
+  .chapter-list {
+    max-height: 22rem;
     overflow: auto;
   }
 }
 /* Scène cinématique : aperçu, plans, musique de fond. */
+.cinematic {
+  --insert-height: 1.8rem;
+}
 .cinematic,
 .playlist {
   display: grid;
@@ -434,6 +585,10 @@
   border: 0;
   background: #000;
   color: var(--text);
+}
+/* L’aperçu couvre l’écran : la page de l’éditeur ne défile plus derrière. */
+html:has(.preview[open]) {
+  overflow: hidden;
 }
 .preview[open] {
   display: grid;
@@ -614,6 +769,13 @@
   height: 100%;
   object-fit: contain;
 }
+/* Plan à effets : dessiné par-dessus son média, qui continue de jouer dessous. */
+.stage .shot-effects-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 /* Plans empilés pendant un fondu ; chacun apparaît une fois chargé. */
 .stage .layer {
   position: absolute;
@@ -629,6 +791,174 @@
     rgb(0 0 0 / 0.75)
   );
   pointer-events: none;
+}
+/* Sous-titres de film : bas de l’image, texte blanc sur bandeau sombre,
+   empilés s’ils se chevauchent. Celui du MJ seul, en cyan, porte la marque
+   « MJ » ; la personne qui parle précède le texte. */
+.subtitle-stack {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.3em;
+  width: 80%;
+  pointer-events: none;
+}
+.subtitle {
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.2em 0.6em;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: clamp(0.9rem, 2.2cqw, 1.8rem);
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+  white-space: pre-line;
+  pointer-events: none;
+  animation: subtitle-in 0.4s ease-out both;
+}
+.subtitle.gm-only {
+  color: var(--cyan);
+  font-style: italic;
+}
+.subtitle small {
+  margin-right: 0.6em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  font: 700 0.6em/1.4 var(--display);
+  font-style: normal;
+  vertical-align: middle;
+}
+.subtitle b {
+  margin-right: 0.5em;
+  color: var(--red);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@keyframes subtitle-in {
+  from {
+    opacity: 0;
+  }
+}
+.caption-field {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.caption-field textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.6rem;
+}
+/* Sous-titres d’une cinématique : une ligne chacun, rangés par début. */
+.subtitles {
+  display: grid;
+  gap: 0.5rem;
+}
+.subtitle-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.subtitle-list:empty {
+  display: none;
+}
+.subtitle-row {
+  display: grid;
+  grid-template-columns: auto auto auto 11rem minmax(12rem, 1fr) auto auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid rgb(255 45 79 / 0.15);
+  background: rgb(0 0 0 / 0.25);
+}
+.subtitle-row :is(input:not([type]), textarea) {
+  min-width: 0;
+  padding: 0.3rem 0.6rem;
+}
+/* Une ligne, qui grandit avec le texte. */
+.subtitle-row textarea {
+  field-sizing: content;
+  min-height: 1lh;
+}
+.subtitle-add {
+  justify-self: start;
+}
+.effects {
+  --drop-offset: calc(0.15rem + 1px);
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.effects:empty {
+  display: none;
+}
+/* Sans cadre : un filet cyan, couleur du nom, rattache l’effet au plan. */
+.effect {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.15rem 0 0.15rem 0.7rem;
+  border-left: 2px solid rgb(34 228 240 / 0.45);
+  background: linear-gradient(90deg, rgb(34 228 240 / 0.07), transparent 70%);
+}
+.effect .icon-button {
+  width: 1.55rem;
+  height: 1.55rem;
+  font-size: 0.8rem;
+}
+.effect-name {
+  color: var(--cyan);
+  font: italic 800 0.75rem/1.2 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.effect-params {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+.effect-params input[type="color"] {
+  width: 2.2rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* « + Effet » : petit menu au bout de la ligne des fondus. */
+.effect-add {
+  margin-left: auto;
+}
+.effect-add .select-trigger {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.75rem;
+  gap: 0.6rem;
+  font: italic 800 0.78rem/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.effect-add .select-trigger::after {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+.effect-add .select-options {
+  min-width: 13rem;
+}
+.scene-details .caption-field {
+  grid-column: 1 / -1;
 }
 .stage-title {
   display: grid;
@@ -713,7 +1043,37 @@
   list-style: none;
 }
 .cinematic .shots {
+  --drop-offset: calc(var(--insert-height) / 2 + 1px);
+  gap: var(--insert-height);
   counter-reset: shot;
+}
+.shot > .shot-insert {
+  position: absolute;
+  bottom: calc(100% + 1px);
+  inset-inline: 0;
+}
+.shot-insert {
+  height: var(--insert-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font: 600 0.78rem var(--body);
+}
+.shot-insert:enabled:is(:hover, :focus-visible, [data-drop="ready"]) {
+  color: var(--cyan);
+  background: rgb(55 230 240 / 0.06);
+  box-shadow: none;
+}
+.shot-insert[data-drop="invalid"] {
+  color: var(--red-soft);
+}
+.shot-insert .line-icon {
+  color: var(--cyan);
 }
 .cinematic .shot {
   position: relative;
@@ -731,28 +1091,68 @@
   font: italic 800 0.85rem/1 var(--display);
   pointer-events: none;
 }
-/* Un plan par ligne, comme les musiques : fondus sous le nom. */
-.cinematic .shot-row {
-  grid-template-columns: 8rem minmax(0, 1fr) auto auto;
-  grid-template-areas:
-    "thumb info toggle tools"
-    "thumb fades fades fades";
-  row-gap: 0.35rem;
+.shot-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-self: stretch;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  text-align: left;
 }
-.cinematic .shot-thumb {
-  grid-area: thumb;
+.shot-summary:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  box-shadow: none;
+  color: var(--cyan);
 }
-.cinematic .shot-info {
-  grid-area: info;
+.shot-summary .line-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: rotate 0.15s;
 }
-.shot-toggles {
-  grid-area: toggle;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
+.shot-summary[aria-expanded="true"] .line-icon {
+  rotate: 90deg;
 }
-.cinematic .shot-tools {
-  grid-area: tools;
+.shot-image {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+}
+.replace-image:is(:hover, :focus-visible)::after {
+  content: "Remplacer";
+  position: absolute;
+  inset: 0;
+  z-index: 401;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  background: rgb(0 0 0 / 0.7);
+  font: 600 0.8rem var(--body);
+}
+.shot-image :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.shot-image .frame {
+  border-width: 1px;
+  pointer-events: none;
+  box-shadow: 0 0 2px #000;
+}
+.shot-settings {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0.75rem 0.6rem;
 }
 .shot-tools {
   gap: 0.4rem;
@@ -784,11 +1184,7 @@
 [data-reorder="after"]::after {
   bottom: calc(-1px - var(--drop-offset));
 }
-.cinematic .shots {
-  --drop-offset: calc(0.2rem + 1px);
-}
-.fades {
-  grid-area: fades;
+.shot-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -802,8 +1198,8 @@
   font-size: 0.8rem;
 }
 .duration input {
-  width: 4rem;
-  padding: 0.2rem 0.4rem;
+  width: 4.4rem;
+  padding: 0.2rem 1.7rem 0.2rem 0.45rem;
   font-variant-numeric: tabular-nums;
 }
 .duration:has(input:disabled) {
@@ -825,7 +1221,7 @@
 }
 .shot-row {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) auto auto;
+  grid-template-columns: 8rem minmax(0, 1fr) auto auto;
   gap: 0.9rem;
   align-items: center;
   padding: 0.4rem 0.5rem 0.4rem 0.4rem;
@@ -889,7 +1285,8 @@
 .icon-button:is(:hover, :focus-visible):not(:disabled) {
   color: var(--cyan);
 }
-.icon-button.danger {
+.icon-button.danger,
+.button.danger {
   --accent: var(--red);
 }
 .icon-button.danger:is(:hover, :focus-visible) {
@@ -948,17 +1345,22 @@
 .toggle:has(input:checked) {
   color: var(--text);
 }
+.toggle:has(input:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
 
 /* Cadrage : la fenêtre visible au début et à la fin, posée sur l’image. */
 .camera {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(13rem, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(30rem, 1fr);
   gap: 1rem;
   padding: 0.6rem 0.75rem 0.75rem;
   border-top: 1px solid rgb(255 45 79 / 0.15);
 }
 .framer {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #000;
@@ -1004,6 +1406,7 @@
   left: auto;
 }
 .camera-controls {
+  container: camera-controls / inline-size;
   display: grid;
   gap: 0.7rem;
   align-content: center;
@@ -1011,10 +1414,44 @@
 .camera-step {
   --tone: var(--cyan);
   display: grid;
-  /* Colonnes fixes : la ligne Début, sans durée, garde la même réglette. */
-  grid-template-columns: 4.2rem minmax(0, 1fr) 2.6rem 5.2rem 1.9rem;
-  gap: 0.5rem;
+  /* Début réserve la colonne de durée pour aligner les cadres. */
+  grid-template-columns:
+    3.9rem minmax(3rem, 6rem)
+    4.4rem 4rem 4rem 5.2rem 1.6rem 1.6rem;
+  gap: 0.3rem;
   align-items: center;
+}
+.camera-step .icon-button {
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.85rem;
+}
+.camera-duplicate {
+  grid-column: -3;
+}
+.camera-step label {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  letter-spacing: normal;
+}
+.camera-step input[type="number"] {
+  width: 3.6rem;
+  padding: 0.2rem 1.25rem 0.2rem 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.camera-step .position-field input {
+  width: 3rem;
+}
+.camera-step .duration input {
+  width: 4.25rem;
+  padding-inline: 0.2rem 1.15rem;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.camera-step .stepper-buttons button {
+  width: 0.95rem;
 }
 .camera-step > span {
   color: var(--tone);
@@ -1023,16 +1460,29 @@
   letter-spacing: 0.08em;
 }
 .camera-step input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
   accent-color: var(--tone);
   padding: 0;
   border: 0;
   background: none;
   box-shadow: none;
 }
-.camera-step output {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+@container camera-controls (max-width: 29.9rem) {
+  .camera-step {
+    grid-template-columns: 4rem minmax(3rem, 6rem) 4.9rem 1.6rem 1.6rem;
+    column-gap: 0.2rem;
+  }
+  .camera-step :is(.position-field, .duration) {
+    grid-row: 2;
+  }
+  .camera-step .icon-button {
+    grid-row: 1;
+  }
+  .camera-step .danger {
+    grid-column: -2;
+  }
 }
 .camera-add {
   justify-self: start;
@@ -1151,7 +1601,7 @@
 .media-tile-music {
   --tile-accent: var(--cyan);
 }
-:is(.media-tile-music, .media-tile-plans) .media-tile-upload {
+.media-tile-music .media-tile-upload {
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
@@ -1159,13 +1609,13 @@
   min-height: 2rem;
   padding: 0.25rem 0.5rem;
 }
-:is(.media-tile-music, .media-tile-plans) .media-tile-caption {
+.media-tile-music .media-tile-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.2rem 0.75rem;
 }
-:is(.media-tile-music, .media-tile-plans) .media-tile-caption strong {
+.media-tile-music .media-tile-caption strong {
   font-size: 1.05rem;
 }
 .media-tile-upload > * {
@@ -1300,81 +1750,380 @@
 .music-error:empty {
   display: none;
 }
-/* Médiathèque latérale, avec aperçus et choix limité au champ actif. */
+/* Médiathèque : en grand dans la zone centrale pour ranger et étiqueter ; en
+   panneau latéral pour choisir le média d’un champ (`.picker`). */
 .media-library {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
+  min-width: 0;
   gap: 0.55rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.media-library input[type="search"] {
-  min-width: 0;
-  padding: 0.4rem 0.6rem;
+.library-head,
+.library-content,
+.library-preview,
+.preview-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.6rem;
+}
+.library-title {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+}
+.scene-form-head .library-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto min(12rem, 30%) auto;
+}
+.picker .library-title h2 {
+  margin: 0 auto 0 0;
+  font-size: 1.1rem;
+}
+.picker .library-title h2::before,
+.preview-section h3::before {
+  content: "//";
+  margin-right: 0.35em;
+  color: var(--red);
+  letter-spacing: -0.1em;
+}
+.library-views {
+  display: flex;
+  gap: 0.3rem;
+}
+.library-views .icon-button {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+.library-views [aria-pressed="true"] {
+  color: var(--cyan);
+}
+.library-title .select-trigger {
+  min-height: 2.3rem;
+  font-size: 0.85rem;
 }
 .library-target {
   margin: 0;
   color: var(--cyan);
   font-size: 0.85rem;
 }
-.library-filters {
+.library-search {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  flex: 1 1 18rem;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--red-dim);
+  background: rgb(0 0 0 / 0.5);
+  color: var(--muted);
 }
-.library-filters button {
-  padding: 0.25rem 0.5rem;
-  font: inherit;
-  font-size: 0.8rem;
+.library-search:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgb(55 230 240 / 0.35);
 }
-.library-filters [aria-pressed="true"] {
-  color: var(--cyan);
+.library-search > .line-icon {
+  font-size: 1.15rem;
+  filter: none;
 }
-.library-folder-form {
-  display: flex;
-  gap: 0.3rem;
-}
-.library-folder-form input {
+.library-search input,
+.library-search input:focus {
   flex: 1;
   min-width: 0;
-  padding: 0.25rem 0.5rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
-.library-folder-form button {
-  padding: 0.25rem 0.6rem;
+.library-search kbd {
+  flex: none;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--red-dim);
+  border-radius: 0.25rem;
+  font: 0.75rem var(--body);
+}
+.picker .library-search kbd {
+  display: none;
+}
+/* Fil d’Ariane à gauche, « + Dossier » à droite, seulement dans un rayon. */
+.library-folder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+.library-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+.library-path button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.2rem 0.35rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font: inherit;
+}
+.library-path button:hover,
+.library-path [aria-current="location"] {
+  color: var(--cyan);
+}
+.library-shelves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.library-shelves button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.4rem 0.8rem;
+  font: 0.9rem var(--body);
+}
+.library-shelves [aria-pressed="true"] {
+  color: var(--cyan);
+}
+.picker .library-shelves button {
+  padding: 0.3rem 0.55rem;
   font-size: 0.8rem;
+}
+.library-import {
+  position: relative;
+  min-height: 2.3rem;
+}
+.library-import input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.library-import:focus-within {
+  box-shadow: 0 0 12px rgb(55 230 240 / 0.45);
+}
+@container scene-form (max-width: 32rem) {
+  .scene-form-head .library-title {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .library-views {
+    justify-self: end;
+  }
+  .library-shelves button {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.8rem;
+  }
+  .library-shelves .line-icon {
+    display: none;
+  }
+}
+
+.scene-content.library-body {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+.preview-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.library-content[data-drop="true"] {
+  outline: 1px dashed var(--cyan);
+  outline-offset: -0.4rem;
+}
+/* Toujours entier à l’écran : il défile seul s’il est plus haut. */
+.library-preview {
+  position: sticky;
+  top: 0;
+  flex: 0 0 clamp(17rem, 30%, 23rem);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@container scene-form (max-width: 52rem) {
+  .scene-content.library-body {
+    display: grid;
+  }
+  .library-preview {
+    position: static;
+    max-height: none;
+    grid-row: 1;
+  }
+}
+
+/* Sections : même flèche de pliage, même filet et même espace que les
+   chapitres de la liste des scènes. */
+.library-content {
+  flex: 1;
+  min-width: 0;
+  --chapter-space: 1.8rem;
+}
+/* Sélecteur d’un champ, étroit : sections plus serrées. */
+.picker .library-content {
+  --chapter-space: 1rem;
+}
+.library-section {
+  display: grid;
+  gap: 0.6rem;
+}
+/* Un filet avant chaque dossier, le premier compris (après « + Dossier »). */
+.library-section + .library-section,
+.library-folder-bar ~ .library-section {
+  margin-top: calc(var(--chapter-space) - 0.6rem);
+  padding-top: var(--chapter-space);
+  border-top: 1px solid var(--red-dim);
+}
+.library-shelves button[data-drop="true"],
+.library-section[data-drop="true"] {
+  outline: 1px dashed var(--cyan);
+  outline-offset: 0.3rem;
+}
+.library-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+/* Dépliée, autant d’espace sous l’en-tête qu’au-dessus ; repliée, l’en-tête
+   est seul et rien ne change. */
+.library-section-head:not(:last-child) {
+  margin-bottom: calc(var(--chapter-space) - 0.6rem);
+}
+.library-section-head h3 {
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+  font-size: 1.2rem;
+}
+.picker .library-section-head h3,
+.picker .folder-title {
+  font-size: 0.95rem;
+}
+.library-section-head h3 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font: inherit;
+  text-transform: inherit;
+}
+.library-section-head h3 button:hover {
+  color: var(--cyan);
+}
+.folder-title {
+  field-sizing: content;
+  min-width: 3rem;
+  max-width: 100%;
+  padding: 0.1rem 0.3rem;
+  border-color: transparent;
+  background: transparent;
+  font: italic 800 1.2rem/1.2 var(--display);
+  letter-spacing: 0.04em;
+  /* Affichage seulement : le nom enregistré garde sa casse. */
+  text-transform: uppercase;
+}
+.folder-title:hover {
+  border-color: var(--red-dim);
+}
+.library-section-head small {
+  color: var(--muted);
+  font: italic 800 0.95rem var(--display);
+}
+/* Comme « + Dossier », en cyan. */
+.button.library-folder-import {
+  --accent: var(--cyan);
+  position: relative;
+  margin-left: auto;
+  padding: 0.55rem 1.4rem;
+  color: var(--cyan);
+  font-size: 1.05rem;
+}
+.picker .library-folder-import {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+}
+.library-folder-import input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.button.library-folder-add {
+  --accent: var(--red);
+  padding: 0.55rem 1.4rem;
+  color: var(--red-soft);
+  font-size: 1.05rem;
+}
+.library-section .hint {
+  margin: 0;
 }
 .media-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.picker .media-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 .media-list li {
   position: relative;
   min-width: 0;
 }
-.media-list .select {
-  margin-top: 0.25rem;
-}
-.media-list .select-trigger {
-  min-height: 0;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-}
-.library-item {
+.library-card {
   display: grid;
-  gap: 0.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.3rem;
   width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--red-dim);
+  height: 100%;
+  padding: 0.3rem 0.3rem 0.5rem;
   color: var(--text);
   font: inherit;
   text-align: left;
 }
-div.library-item {
-  cursor: grab;
+.library-card > :not(.library-thumb) {
+  margin-inline: 0.35rem;
+}
+/* Liste : une ligne par média, vignette à gauche. */
+.library-content[data-view="list"] .media-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+}
+.library-content[data-view="list"] .library-card {
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.4rem;
+  padding: 0.3rem 2.8rem 0.3rem 0.3rem;
+}
+.library-content[data-view="list"] .library-thumb {
+  grid-row: span 2;
+}
+.library-content[data-view="list"] :is(.media-name, .media-meta) {
+  grid-column: 2;
+}
+.library-content[data-view="list"] .tag-list {
+  grid-column: 3;
+  grid-row: 1 / span 2;
 }
 .library-thumb {
   position: relative;
@@ -1382,6 +2131,7 @@ div.library-item {
   place-items: center;
   overflow: hidden;
   aspect-ratio: 16 / 9;
+  border-radius: 0.35rem 0.15rem;
   background: var(--bg);
   color: var(--cyan);
   font-size: 1.6rem;
@@ -1391,18 +2141,40 @@ div.library-item {
   height: 100%;
   object-fit: cover;
 }
-.library-playing {
+.library-badge {
   position: absolute;
-  bottom: 0.25rem;
-  left: 0.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  padding: 0.2em 0.45em;
-  border-radius: 0.2rem;
-  background: var(--bg);
-  color: var(--cyan);
-  font: 700 0.7rem/1.2 var(--body);
+  bottom: 0.3rem;
+  left: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  font-size: 0.75rem;
+}
+.library-badge .line-icon {
+  fill: currentColor;
+}
+/* Aperçu au survol : barre néon de gauche à droite, au rythme de la lecture. */
+.library-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--cyan);
+  box-shadow:
+    0 0 6px var(--cyan),
+    0 0 14px color-mix(in srgb, var(--cyan) 60%, transparent);
+  opacity: 0;
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition:
+    transform 0.26s linear,
+    opacity 0.2s;
+  pointer-events: none;
+}
+.library-progress[data-playing="true"] {
+  opacity: 1;
 }
 .library-image-preview {
   position: fixed;
@@ -1418,18 +2190,237 @@ div.library-item {
   background: var(--bg);
   box-shadow: 0 0.4rem 1.5rem #000a;
 }
-.media-name,
-.library-item small {
+.media-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.media-meta,
+.preview-meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.media-meta .line-icon,
+.preview-meta .line-icon {
+  filter: none;
+}
+.picker .media-name {
   font-size: 0.8rem;
 }
-.library-item small {
-  color: var(--muted);
+.picker .media-meta {
   font-size: 0.7rem;
 }
-.library-delete,
+.library-star {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  box-shadow: none;
+  color: var(--text);
+}
+.library-star .line-icon {
+  filter: none;
+}
+.library-star[aria-pressed="true"] {
+  --accent: #ffc53d;
+  color: #ffc53d;
+}
+.library-star[aria-pressed="true"] .line-icon {
+  fill: currentColor;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.library-preview .library-star {
+  position: static;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Onde décorative : l’image par défaut d’un son. */
+.waveform {
+  --wave: #46e8f2;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 50% 50%,
+      color-mix(in srgb, var(--wave) 14%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #0b0f15, #05070b);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--wave) 70%, transparent));
+}
+.waveform[data-hue="1"] {
+  --wave: #ff3d5e;
+}
+.waveform[data-hue="2"] {
+  --wave: #4b9dff;
+}
+.waveform path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.waveform-axis {
+  stroke: color-mix(in srgb, var(--wave) 45%, transparent);
+  stroke-width: 1;
+}
+.waveform-bars {
+  stroke: var(--wave);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Étiquettes : une teinte stable par tag. */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tag {
+  --hue: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--hue) 75%, transparent);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--hue) 12%, #07090d);
+  box-shadow: none;
+  color: color-mix(in srgb, var(--hue) 45%, white);
+  font: 0.75rem/1.4 var(--body);
+  white-space: nowrap;
+}
+.tag[data-hue="1"] {
+  --hue: #ffb02e;
+}
+.tag[data-hue="2"] {
+  --hue: #b583ff;
+}
+.tag[data-hue="3"] {
+  --hue: #ff4d6d;
+}
+.tag[data-hue="4"] {
+  --hue: #3ddc97;
+}
+.library-preview .tag {
+  font-size: 0.85rem;
+  padding: 0.15rem 0.3rem 0.15rem 0.6rem;
+}
+.tag button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.1rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+}
+.tag button .line-icon {
+  font-size: 0.7rem;
+  filter: none;
+}
+.tag-add {
+  padding: 0.2rem 0.7rem;
+  font: 0.85rem var(--body);
+}
+.tag-form input {
+  width: 10rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+}
+.tag-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.tag-suggestions .tag {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.tag-suggestions .tag:hover {
+  opacity: 1;
+}
+
+/* Aperçu du média choisi. */
+.preview-media {
+  display: grid;
+  gap: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--red-dim);
+  border-radius: 0.35rem 0.15rem;
+  background: var(--bg);
+}
+.preview-media > :is(img, video) {
+  width: 100%;
+  max-height: 22rem;
+  object-fit: contain;
+}
+.preview-media .waveform {
+  height: 7.5rem;
+}
+.preview-media .music-player {
+  padding: 0 0.6rem 0.6rem;
+}
+.library-preview .preview-name {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  font-size: 1.3rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.preview-rename {
+  padding: 0.35rem 0.5rem;
+  font-size: 1.05rem;
+}
+.preview-section {
+  gap: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgb(125 24 48 / 0.45);
+}
+.preview-section h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.preview-section textarea {
+  field-sizing: content;
+  min-height: 3lh;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+}
+.preview-shelf,
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.preview-shelf .button,
+.preview-actions .button {
+  flex: 1;
+  padding: 0.45rem 0.7rem;
+}
+.preview-actions .danger {
+  color: var(--red-soft);
+}
 .media-remove {
   position: absolute;
   top: 0.25rem;
@@ -1438,8 +2429,8 @@ div.library-item {
   height: 1.5rem;
 }
 .media-tile-banner {
-  height: 100%;
-  border-width: 0 0 1px;
+  height: auto;
+  aspect-ratio: 4 / 1;
 }
 .media-tile-banner:has(img)::before {
   background:
@@ -1451,23 +2442,16 @@ div.library-item {
   align-items: flex-end;
   justify-content: flex-end;
   gap: 0.5rem;
-  padding: 0.65rem var(--editor-pad);
 }
 .media-tile-banner:has(.media-remove) .media-tile-upload {
-  padding-right: calc(var(--editor-pad) + 2rem);
+  padding-right: 2.4rem;
 }
 .media-tile-banner .media-remove {
   top: auto;
   bottom: 0.55rem;
-  right: var(--editor-pad);
-}
-.media-action-banner .drop-feedback {
-  position: absolute;
-  left: var(--editor-pad);
-  bottom: 0.65rem;
 }
 .media-tile-banner .media-tile-icons svg,
-:is(.media-tile-plans, .media-tile-music) .media-tile-icons svg {
+.media-tile-music .media-tile-icons svg {
   width: 1.1rem;
   height: 1.1rem;
 }
@@ -1475,7 +2459,7 @@ div.library-item {
   display: none;
 }
 .media-tile-banner .media-tile-caption strong,
-:is(.media-tile-plans, .media-tile-music) .media-tile-caption strong {
+.media-tile-music .media-tile-caption strong {
   font-size: 0.9rem;
 }
 .media-tile-cover .media-tile-caption strong {
@@ -1487,19 +2471,31 @@ div.library-item {
   }
 }
 @container scene-form (max-width: 32rem) {
+  .effect {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .effect-params {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+@container scene-form (max-width: 48rem) {
   .camera {
     grid-template-columns: minmax(0, 1fr);
   }
-  .cinematic .shot-row {
+}
+@container scene-form (max-width: 40rem) {
+  .shot-row {
     grid-template-columns: 5rem minmax(0, 1fr) auto;
-    grid-template-areas:
-      "thumb info tools"
-      "thumb toggle toggle"
-      "fades fades fades";
+    gap: 0.4rem;
+  }
+  .shot-summary,
+  .shot-row > .duration {
+    grid-column: span 2;
   }
 }
 
-/* Scène de combat : niveaux, pinceaux, grille, schéma et rendu. */
+/* Scène de combat : niveaux, chacun dans le créateur de cartes. */
 .combat {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1528,38 +2524,28 @@ div.library-item {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
 }
-.level-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0.6rem;
+.level .map-maker {
+  padding: 0;
 }
-:is(.level-head, .level-description) label,
-.level-description {
+/* « Nom » au-dessus ; champ et boutons sur une ligne, de même hauteur. */
+.level-head {
   display: grid;
-  gap: 0.25rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.25rem 0.6rem;
+}
+.level-name {
+  display: contents;
   color: var(--muted);
   font-size: 0.85rem;
 }
-.level-name {
-  flex: 1 1 12rem;
-}
-.level-size input {
-  width: 5rem;
+:is(.level-name input, .level-head .button) {
+  grid-row: 2;
 }
 .tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-}
-.tools-label {
-  margin-left: 0.5rem;
-  color: var(--cyan);
-  font-size: 0.8rem;
-}
-.tools-label:first-child {
-  margin-left: 0;
 }
 :is(.tool, .element-tool) {
   display: inline-flex;
@@ -1623,58 +2609,7 @@ div.library-item {
   color: var(--muted);
   font-size: 0.8rem;
 }
-.level-grid {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border: 1px solid var(--red-dim);
-  cursor: crosshair;
-  touch-action: none;
-}
-.level-images {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 0.9rem;
-}
-.level-images figure {
-  display: grid;
-  align-content: start;
-  gap: 0.5rem;
-  margin: 0;
-}
-.level-images :is(canvas, .map-view),
-.render-empty {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--red-dim);
-  background: #111317;
-}
-.render-empty {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  color: var(--muted);
-}
-.level-images figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-/* Carte d’un niveau : grille des cases praticables par-dessus le rendu. */
-.map-view {
-  position: relative;
-}
-.map-view > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+/* Grille des cases praticables par-dessus le rendu. */
 .map-grid {
   fill: none;
   stroke: rgb(255 255 255 / 0.22);
@@ -1687,7 +2622,15 @@ div.library-item {
 .preview[data-view="players"] .map-blocked {
   display: none;
 }
-.stage .map-view {
-  width: 100%;
-  height: 100%;
+.kind-picker {
+  min-width: 11rem;
+}
+.kind-picker .select-trigger {
+  min-height: 2rem;
+  padding-block: 0.2rem;
+  font-size: 0.85rem;
+}
+.upload[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.6;
 }

@@ -4,11 +4,13 @@ export function Toggle({
   title,
   checked,
   set,
+  disabled,
 }: {
   label: string;
   title: string;
   checked: () => boolean;
   set: (on: boolean) => void;
+  disabled?: () => boolean;
 }) {
   return (
     <label class="toggle" title={title}>
@@ -16,6 +18,7 @@ export function Toggle({
         type="checkbox"
         role="switch"
         checked={checked}
+        disabled={disabled}
         onChange={(event) => set(event.currentTarget.checked)}
       />
       {label}

@@ -1,13 +1,25 @@
 import {
   maxCellHeight,
+  type ElementKind,
   type MapCell,
+  type MapElement,
   type MapLevel,
 } from "../../../../../packages/game/src/scenario";
 
 /**
- * Couleur des cases dans le schéma, par `MapElement.id` ; 0 : sol nu. Le
- * prompt de rendu dit ce que chaque couleur représente.
+ * Élément du créateur de cartes, qui n’est pas enregistré : il choisit sa
+ * couleur et se décrit au rendu. Un niveau de scénario en est un cas
+ * particulier, sans ces deux champs.
  */
+export interface PaintedElement extends MapElement {
+  color?: string;
+  description?: string;
+}
+export type PaintedLevel = Omit<MapLevel, "elements"> & {
+  elements: PaintedElement[];
+};
+
+/** Couleur des éléments dans l’éditeur, par `MapElement.id` ; 0 : sol nu. */
 export const elementColors = [
   "#4a505a",
   "#d9822b",
@@ -29,7 +41,7 @@ const background = "#111317";
 const longEdge = 1536;
 /** Profondeur d’une case et hauteur d’un niveau (2 m), en largeurs de case. */
 const depthRatio = 0.75;
-const riseRatio = 0.6;
+const riseRatio = 0.45;
 
 /**
  * Place du schéma et de son rendu, en pixels de l’image : case `x, y` à la
@@ -100,15 +112,59 @@ function shade(hex: string, factor: number) {
   return `rgb(${channels.join(" ")})`;
 }
 
+const kindOf = (level: MapLevel, element: number) =>
+  element
+    ? (level.elements.find(({ id }) => id === element)?.kind ?? "object")
+    : undefined;
+
+/** Gris de la face supérieure, par type ; sol nu sans type. */
+const kindGrey: Record<ElementKind | "bare", string> = {
+  bare: "#64686f",
+  floor: "#787c83",
+  object: "#8c9097",
+  wall: "#34373c",
+  door: "#64686f",
+  liquid: "#4a4e54",
+  // Un sprite ne se peint pas sur les cases : il se pose par-dessus.
+  sprite: "#64686f",
+};
+
 /**
- * Schéma envoyé au rendu : chaque case est un bloc de la couleur de son
- * élément, face supérieure éclairée, face avant sombre si la case de devant
- * est plus basse. Dessiné du fond vers l’avant : l’avant recouvre.
+ * Sens d’une porte : son battant suit le mur qui l’entoure, à gauche et à
+ * droite (« horizontal ») ou devant et derrière (« vertical »). Mur, porte,
+ * case bloquée et bord de la carte comptent comme mur.
+ */
+export function doorAxis(
+  level: MapLevel,
+  x: number,
+  y: number,
+): "horizontal" | "vertical" | undefined {
+  const solid = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= level.columns || y >= level.rows) return true;
+    const cell = cellAt(level, x, y);
+    const kind = kindOf(level, cell.element);
+    return kind === "wall" || kind === "door" || !cell.walkable;
+  };
+  const across = solid(x - 1, y) && solid(x + 1, y);
+  const along = solid(x, y - 1) && solid(x, y + 1);
+  if (across && !along) return "horizontal";
+  if (along && !across) return "vertical";
+}
+
+/**
+ * Schéma envoyé au rendu : la géométrie seule, en gris, pour que le modèle
+ * n’en reprenne aucune couleur. Le gris dit le type d’élément (mur sombre,
+ * objet clair…) et s’éclaircit avec la hauteur ; face avant sombre si la case
+ * de devant est plus basse ; trait noir entre deux zones. Une porte montre
+ * son battant, un liquide le bord intérieur de son bassin. `colored` :
+ * couleurs de l’éditeur, pour un aperçu sans rendu. Dessiné du fond vers
+ * l’avant : l’avant recouvre.
  */
 export function drawGuide(
   canvas: HTMLCanvasElement,
-  level: MapLevel,
+  level: PaintedLevel,
   layout = mapLayout(level.columns, level.rows),
+  colored = false,
 ) {
   const { width, height, cell, depth, rise, left, top } = layout;
   canvas.width = width;
@@ -116,19 +172,95 @@ export function drawGuide(
   const context = canvas.getContext("2d")!;
   context.fillStyle = background;
   context.fillRect(0, 0, width, height);
+  const line = Math.max(2, Math.round(cell / 20));
+  const inside = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < level.columns && y < level.rows;
+  const differs = (a: MapCell, x: number, y: number) => {
+    if (!inside(x, y)) return false;
+    const b = cellAt(level, x, y);
+    return a.element !== b.element || a.height !== b.height;
+  };
   for (let y = 0; y < level.rows; y++)
     for (let x = 0; x < level.columns; x++) {
-      const { height: h, element } = cellAt(level, x, y);
+      const here = cellAt(level, x, y);
+      const { height: h, element } = here;
+      const kind = kindOf(level, element);
       const front = y + 1 < level.rows ? cellAt(level, x, y + 1).height : 0;
-      const color = elementColors[element] ?? elementColors[0];
+      const color = colored
+        ? colorOf(level, element)
+        : kindGrey[kind ?? "bare"];
       const px = left + x * cell;
       const py = top + y * depth - h * rise;
-      context.fillStyle = shade(color, 1 + 0.12 * h);
+      context.fillStyle = shade(color, 1 + 0.18 * h);
       context.fillRect(px, py, cell, depth);
+      if (kind === "door") {
+        // Battant clair, dans l’axe du mur ; sans mur autour, un cadre.
+        const axis = doorAxis(level, x, y);
+        const leaf = Math.round(cell * 0.22);
+        context.fillStyle = "#c4c8ce";
+        if (axis !== "vertical")
+          context.fillRect(px, py + (depth - leaf) / 2, cell, leaf);
+        if (axis !== "horizontal")
+          context.fillRect(px + (cell - leaf) / 2, py, leaf, depth);
+      }
+      if (
+        kind === "liquid" &&
+        !(inside(x, y - 1) && cellAt(level, x, y - 1).element === element)
+      ) {
+        // Bord intérieur du bassin, vu au fond du creux.
+        context.fillStyle = "#1e2024";
+        context.fillRect(px, py, cell, Math.round(depth * 0.3));
+      }
+      context.fillStyle = "#000";
+      if (differs(here, x - 1, y)) context.fillRect(px, py, line, depth);
+      if (differs(here, x + 1, y))
+        context.fillRect(px + cell - line, py, line, depth);
+      if (differs(here, x, y - 1)) context.fillRect(px, py, cell, line);
+      if (differs(here, x, y + 1))
+        context.fillRect(px, py + depth - line, cell, line);
       if (h <= front) continue;
-      context.fillStyle = shade(color, 0.6);
+      context.fillStyle = shade(color, 0.55);
       context.fillRect(px, py + depth, cell, (h - front) * rise);
     }
+}
+
+/** Couleur d’un élément dans l’éditeur : la sienne, sinon celle de son ID. */
+const colorOf = (level: PaintedLevel, element: number) =>
+  (element && level.elements.find(({ id }) => id === element)?.color) ||
+  (elementColors[element] ?? elementColors[0]);
+
+/** Nom d’un élément pour le rendu ; 0 : sol nu surélevé. */
+const elementName = (level: MapLevel, element: number) =>
+  element
+    ? level.elements.find(({ id }) => id === element)?.name.trim() || "obstacle"
+    : "raised bare floor";
+
+/**
+ * Copie annotée du schéma, deuxième image du rendu : le nom de chaque zone
+ * d’élément, écrit sur l’une de ses cases, près de son centre.
+ */
+export function drawLabels(
+  canvas: HTMLCanvasElement,
+  level: MapLevel,
+  layout = mapLayout(level.columns, level.rows),
+) {
+  drawGuide(canvas, level, layout);
+  const context = canvas.getContext("2d")!;
+  context.font = `700 ${Math.max(12, Math.round(layout.cell * 0.34))}px system-ui, sans-serif`;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.lineJoin = "round";
+  context.lineWidth = 4;
+  context.strokeStyle = "#000";
+  context.fillStyle = "#fff";
+  for (const { element, label } of mapRegions(level)) {
+    if (!element) continue;
+    const { left, top } = cellTop(level, layout, label.x, label.y);
+    const name = elementName(level, element);
+    const [x, y] = [left + layout.cell / 2, top + layout.depth / 2];
+    context.strokeText(name, x, y);
+    context.fillText(name, x, y);
+  }
 }
 
 /** Grille du plateau en chemins SVG : cases praticables, cases bloquées. */
@@ -262,6 +394,8 @@ interface Region {
   x1: number;
   y1: number;
   cells: number;
+  /** Case de la zone la plus proche de son centre, où écrire son nom. */
+  label: { x: number; y: number };
 }
 
 /**
@@ -283,13 +417,16 @@ export function mapRegions(level: MapLevel): Region[] {
       x1: 0,
       y1: 0,
       cells: 0,
+      label: { x: 0, y: 0 },
     };
+    const members: { x: number; y: number }[] = [];
     const stack = [index];
     seen[index] = 1;
     while (stack.length) {
       const current = stack.pop()!;
       const x = current % level.columns;
       const y = (current - x) / level.columns;
+      members.push({ x, y });
       region.cells++;
       region.x0 = Math.min(region.x0, x);
       region.y0 = Math.min(region.y0, y);
@@ -309,63 +446,135 @@ export function mapRegions(level: MapLevel): Region[] {
         stack.push(next);
       }
     }
+    const cx = members.reduce((sum, { x }) => sum + x, 0) / members.length;
+    const cy = members.reduce((sum, { y }) => sum + y, 0) / members.length;
+    const distance = ({ x, y }: { x: number; y: number }) =>
+      (x - cx) ** 2 + (y - cy) ** 2;
+    region.label = members.reduce((best, member) =>
+      distance(member) < distance(best) ? member : best,
+    );
     regions.push(region);
   });
   return regions;
 }
 
+const objectRecipe =
+  "object or furniture standing on the floor, filling most of its footprint (a one-cell object still fills most of its 2 m cell), seen from the high camera: its top and only its front face, never its sides";
+/** Consignes de rendu par type d’élément ; `name` : nom donné par le MJ. */
+const kindRecipes: Record<ElementKind, (name: string) => string> = {
+  object: () => objectRecipe,
+  sprite: () => objectRecipe,
+  wall: () =>
+    "solid wall drawn as a cutaway: a continuous thick wall top (dark cap, hard straight edges) covering exactly its cells; walls join seamlessly into one structure; no floor texture and nothing standing on them",
+  door: () =>
+    "closed door set in the wall line: a narrow door leaf in its frame spanning the gap between the walls (the light bar on image 1), flush and aligned with the walls, seen from above; never a free-standing frame, never seen from the front",
+  liquid: (name) =>
+    `recessed pool filled with ${name}: flat liquid surface about 30 cm below the floor, with a rim along its edges and its far inner edge visible (the dark band on image 1); ripples and depth; not a wet floor, not puddles`,
+  floor: () =>
+    "flat floor covering or marking on the ground: no volume, nothing stands on it",
+};
+
 /** Au-delà, le prompt devient trop long pour aider le modèle. */
 const maxRegions = 80;
+
+/**
+ * Images de référence envoyées au rendu après le schéma et sa copie annotée,
+ * dans cet ordre : lieu, puis éléments posés sur la carte.
+ */
+export function renderReferences(
+  level: MapLevel,
+): { asset: string; element?: string }[] {
+  const used = new Set(level.cells.map(({ element }) => element));
+  return [
+    ...level.references.map((asset) => ({ asset })),
+    ...level.elements.flatMap(({ id, reference }) =>
+      reference && used.has(id)
+        ? [{ asset: reference, element: elementName(level, id) }]
+        : [],
+    ),
+  ];
+}
 
 /**
  * Consignes envoyées avec le schéma, en anglais, la langue la mieux suivie
  * par le modèle d’images. Les noms d’éléments restent ceux du MJ.
  */
 export function renderPrompt(
-  level: MapLevel,
+  level: PaintedLevel,
   layout = mapLayout(level.columns, level.rows),
 ): string {
   const { width, height, cell, depth, rise, left, top } = layout;
-  const used = new Set(level.cells.map(({ element }) => element));
-  const nameOf = (element: number) =>
-    element
-      ? `"${level.elements.find(({ id }) => id === element)?.name.trim() || "obstacle"}"`
-      : "bare ground";
-  const legend = [...used]
-    .sort((a, b) => a - b)
-    .map(
-      (element) =>
-        `- ${elementColors[element]}: ${element ? nameOf(element) : "bare ground or floor matching the place"}`,
-    );
+  const references = renderReferences(level);
   const regions = mapRegions(level);
+  const used = new Set(regions.map(({ element }) => element));
+  const elementLines = level.elements
+    .filter(({ id }) => used.has(id))
+    .map(({ id, kind, description }) => {
+      const name = elementName(level, id);
+      const details = description?.trim();
+      return `- "${name}"${details ? ` (${details})` : ""}: ${kindRecipes[kind](name)}.`;
+    });
   const regionLines = regions.slice(0, maxRegions).map((region) => {
     const x0 = left + region.x0 * cell;
     const x1 = left + region.x1 * cell;
     const y0 = top + region.y0 * depth - region.height * rise;
     const y1 = top + region.y1 * depth - region.height * rise;
     const area = (region.x1 - region.x0) * (region.y1 - region.y0);
+    const axis =
+      kindOf(level, region.element) === "door" &&
+      doorAxis(level, region.label.x, region.label.y);
     return (
-      `- ${nameOf(region.element)}, height ${region.height}: top face x ${x0}-${x1}, y ${y0}-${y1}` +
+      `- "${elementName(level, region.element)}", height ${region.height}: top face x ${x0}-${x1}, y ${y0}-${y1}` +
+      (axis === "horizontal"
+        ? ", door leaf runs left to right (passage from top to bottom)"
+        : axis === "vertical"
+          ? ", door leaf runs top to bottom (passage from left to right)"
+          : "") +
       (region.height
         ? `, front face down to y ${y1 + region.height * rise}`
         : "") +
       (region.cells < area ? ", irregular shape within these bounds" : "")
     );
   });
+  const description = level.description.trim();
+  // Sprites posés : générés à part, ils ne doivent pas apparaître ici.
+  const placed = new Set(level.pieces.map(({ element }) => element));
+  const sprites = level.elements
+    .filter(({ id, kind }) => kind === "sprite" && placed.has(id))
+    .map(({ name }) => `"${name.trim() || "prop"}"`);
   return [
-    `Use case: sketch-to-render. Asset: finished tactical RPG battle map, ${width}x${height} pixels.`,
-    "Input image: a flat colour-coded blockout of the map. It is the edit target and the absolute authority for camera, framing and geometry. Treat it as a locked architectural blockout to texture, not a composition to reinterpret.",
-    "Primary request: repaint the blockout as a richly detailed, gritty, hand-painted battle map for a near-future world of cyberware, hacking and magic.",
-    level.description.trim() && `Place and mood: ${level.description.trim()}`,
-    `Projection: orthographic three-quarter top-down view, no perspective convergence, all edges axis-aligned. Each square cell (2 m) is ${cell} px wide and ${depth} px deep. Each height level (2 m) raises a block's lit top face by ${rise} px and shows a darker vertical front face below it.`,
-    "Colour legend: each flat colour stands for what must be painted there.",
-    ...legend,
+    `Task: turn a grey blockout into a finished tactical RPG battle map, ${width}x${height} pixels, hand-painted and gritty, for a near-future world of cyberware, hacking and magic. Keep the blockout's exact projection and geometry.`,
+    "\nInput images:",
+    "- Image 1: grey blockout, the edit target. Geometry only: position, footprint and height of every block. Its greys, black outlines and flat shading are construction marks, not materials or colours: replace them entirely.",
+    "- Image 2: the same blockout with white labels naming each block. Labels are instructions: never draw text, letters or labels.",
+    ...references.map(({ element }, index) =>
+      element
+        ? `- Image ${index + 3}: reference for "${element}": copy what this object looks like (shape, parts, materials, colours), redrawn from the map's high camera, filling exactly its block.`
+        : `- Image ${index + 3}: reference for the whole place: borrow its materials, palette, lighting, small decorations and mood.`,
+    ),
+    references.length > 0 &&
+      "References are ordinary photos or paintings, usually seen at eye level and in perspective, nothing like the blockout's view. Take only their content: materials, textures, colours, lighting, the shape and parts of the listed objects. The furniture and objects they show are not on this map unless they are listed blocks (see 'What to draw'). Never copy their camera, horizon, vanishing points, framing or composition, and never paste, crop or collage them into the map. Rebuild everything you borrow from scratch in the projection below: an object seen from the front in a photo is drawn from above, top and front face only, at the size of its block, not at its size in the photo.",
+    "\nProjection, identical to image 1 (most important):",
+    "- Orthographic three-quarter view from high above the bottom edge of the image, looking towards the top. No perspective at all: parallel lines stay parallel, nothing converges to a vanishing point, a far cell is exactly as large as a near cell.",
+    `- Each 2 m square cell is a ${cell}x${depth} px rectangle on screen, the same everywhere. Columns run left to right; rows run from the back (top of the image) to the front (bottom).`,
+    `- Only top faces and front faces (facing the bottom of the image) are visible. Each 2 m of height lifts a top face ${rise} px up and shows a front face ${rise} px tall below it. Left, right and back sides are never visible: every vertical edge is perfectly vertical and every horizontal edge perfectly horizontal.`,
+    "- Furniture, machines and props follow the same rule: drawn from that same high camera, top and front face only, never from eye level, never turned at an angle.",
+    "- No horizon, sky, ceiling, back wall seen from inside, or floor receding into the distance.",
+    description && `\nPlace and mood: ${description}`,
+    elementLines.length > 0 && "\nElements, how to draw each one:",
+    ...elementLines,
     regionLines.length > 0 &&
-      "Blocks in image pixels (exact projected silhouettes, do not move or resize them):",
+      "\nBlocks, named on image 2, in image pixels (exact projected silhouettes, do not move or resize them):",
     ...regionLines,
-    "Keep exactly: image size, camera, framing, ground outline, and every block's position, footprint, height and silhouette. Outside the map, keep a near-black background with at most faint shadows.",
-    "Allowed: small flat ground details (cracks, stains, cables, markings, reflections), lighting, ambient occlusion and cast shadows that reveal the volumes. Keep walkable surfaces readable.",
-    "Avoid: grid lines, characters, creatures, vehicles, UI, readable text, logos, watermark, new obstacles, camera changes, cropping or reframing.",
+    "\nWhat to draw, and nothing more (as important as the projection):",
+    "- Draw only the floor of the place and the listed blocks, each exactly on its block. This is the minimum: when in doubt, leave it out.",
+    "- Every unlisted cell is open floor where characters walk and fight. Nothing that would block, slow down or hide a character may stand on it: no furniture, seats, armchairs, tables, counters, shelves, crates, machines, instruments, vehicles, columns, partitions, steps or debris.",
+    "- Allowed on unlisted cells, only as small decorations that never hamper movement: lamps and wall lights, small potted plants against an edge, bottles and glasses on a listed counter, rugs and carpets, cables, flat signs and markings, cracks, stains, reflections. Keep them small and sparse.",
+    sprites.length > 0 &&
+      `- Never draw ${sprites.join(", ")} (French names), nor anything resembling them, anywhere on the map, even if the references show them: they are separate movable pieces placed on top of the map later. Their spots stay clear floor.`,
+    "\nKeep exactly: image size, framing, ground outline, and every block's position, footprint, height and silhouette. Outside the map: flat near-black void, no walls, no scenery.",
+    "Lighting, ambient occlusion and cast shadows reveal the volumes. Keep walkable surfaces readable.",
+    "Avoid: perspective, grid lines, text, labels, characters, creatures, vehicles, UI, logos, watermark, any obstacle that is not a listed block, cropping or reframing, grey untextured surfaces.",
   ]
     .filter(Boolean)
     .join("\n");
@@ -377,6 +586,7 @@ export function newLevel(name: string, columns = 12, rows = 9): MapLevel {
     id: crypto.randomUUID(),
     name,
     description: "",
+    references: [],
     columns,
     rows,
     elements: [],
@@ -386,7 +596,23 @@ export function newLevel(name: string, columns = 12, rows = 9): MapLevel {
       element: 0,
     })),
     tokens: [],
+    doors: [],
+    props: [],
+    pieces: [],
   };
+}
+
+/**
+ * Gomme du schéma : retire la couche la plus haute d’une case, élément (mur,
+ * porte ou autre), puis hauteur, puis blocage. Répétée, elle laisse une case
+ * vide et praticable ; `false` si la case l’était déjà.
+ */
+export function eraseCell(cell: MapCell) {
+  if (cell.element) cell.element = 0;
+  else if (cell.height) cell.height = 0;
+  else if (!cell.walkable) cell.walkable = true;
+  else return false;
+  return true;
 }
 
 /** Redimensionne en gardant les cases restées dans la grille. */
@@ -399,4 +625,112 @@ export function resizeLevel(level: MapLevel, columns: number, rows: number) {
   level.rows = rows;
   level.cells = fresh;
   level.tokens = level.tokens.filter(({ x, y }) => x < columns && y < rows);
+  level.doors = level.doors.filter(({ x, y }) => x < columns && y < rows);
+}
+
+/**
+ * Images de référence d’un sprite généré, dans l’ordre du prompt : lieu, puis
+ * l’objet lui-même.
+ */
+export function spriteReferences(level: MapLevel, element: MapElement) {
+  return [
+    ...level.references,
+    ...(element.reference ? [element.reference] : []),
+  ];
+}
+
+/**
+ * Consignes d’un sprite : un seul objet, en quatre vues sur une planche de
+ * 2 × 2, dans l’ordre de `facings`, sur un magenta uni que `keySprite` rend
+ * transparent. Style et caméra des sprites de décor (docs/art/README.md).
+ */
+export function spritePrompt(
+  level: PaintedLevel,
+  element: PaintedElement,
+): string {
+  const name = element.name.trim() || "prop";
+  const details = element.description?.trim();
+  const { columns, rows } = element.size ?? { columns: 1, rows: 1 };
+  const places = level.references.length;
+  const description = level.description.trim();
+  return [
+    `Sprite sheet of one single prop for a tactical RPG battle map, shown in four orientations. Gritty hand-painted near-future city of cyberware, hacking and magic: worn and weathered materials, small red and cyan neon accents only on real light sources.`,
+    `\nWhat to draw (most important): exactly one object, named "${name}" in French by the game master${details ? ` (${details})` : ""}. First work out which object this French name designates, choosing the meaning that fits the place. The name alone decides what the object is, never the images. Draw that object and nothing else: no other furniture, decor, objects or scenery, even those the images show.`,
+    description && `Place where it stands: ${description}`,
+    places > 0 &&
+      `Images 1${places > 1 ? ` and 2` : ""}: the place, for style only (materials, palette, lighting). They do not show "${name}": never draw anything they show.`,
+    element.reference &&
+      `Image ${places + 1}: "${name}" itself: copy what it looks like (shape, parts, materials, colours), redrawn from the camera below. Never copy the photo's camera, framing or background.`,
+    "\nCamera, most important: orthographic three-quarter view from high above the bottom edge of the image, looking towards the top. Only the top face and the face pointing to the bottom of the image are visible; every vertical edge is perfectly vertical, every horizontal edge perfectly horizontal; no perspective, no vanishing point, never seen from eye level, never turned at an angle.",
+    `\nLayout: an invisible grid of 2 columns × 2 rows of equal square cells, the same object once in each cell, centered, at the same scale everywhere, with a wide empty margin; nothing touches or crosses a cell border. The ground is divided into 2 m squares; the object stands on ${columns} × ${rows} of them.`,
+    `- Top-left cell: its front faces the viewer (the bottom of the image); footprint ${columns} squares wide, ${rows} deep.`,
+    `- Top-right cell: the same object turned a quarter turn, its front facing the right of the image; footprint ${rows} wide, ${columns} deep; the visible face is its side.`,
+    `- Bottom-left cell: turned half a turn, its front facing away towards the top of the image; footprint ${columns} wide, ${rows} deep; the visible face is its back.`,
+    `- Bottom-right cell: turned three quarters, its front facing the left of the image; footprint ${rows} wide, ${columns} deep; the visible face is its other side.`,
+    "\nBackground: one perfectly flat, uniform pure magenta (#FF00FF) everywhere around the object, no gradient, no floor, no ground texture, no cast shadow, no glow spilling onto it. Never use magenta or pink inside the object.",
+    "Each view is complete and uncropped. No text, letters, numbers, logos, labels, grid lines, frames, characters or creatures.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Bornes d’une vue détourée, en pixels de la planche ; `x1`/`y1` exclus. */
+export interface SpriteView {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/**
+ * Détoure une planche de sprite (RGBA, modifiée sur place) : le magenta
+ * devient transparent, comme `-fuzz 30% -transparent #FF00FF` des planches de
+ * décor ; un liseré rose est ramené au neutre. L’API rend parfois déjà un
+ * fond transparent, semé de pixels presque invisibles : ils sont effacés.
+ * Renvoie les bornes de la partie à demi opaque de l’objet dans chaque quart, dans l’ordre de `facings` ; `undefined` si un quart est
+ * vide.
+ * ponytail: seuils fixes ; les régler si les bords gardent du rose.
+ */
+export function keySprite(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+): (SpriteView | undefined)[] {
+  const halfW = Math.floor(width / 2);
+  const halfH = Math.floor(height / 2);
+  const views = Array.from({ length: 4 }, () => ({
+    x0: Infinity,
+    y0: Infinity,
+    x1: -Infinity,
+    y1: -Infinity,
+  }));
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const [r, g, b] = [data[i]!, data[i + 1]!, data[i + 2]!];
+      const distance = Math.hypot(255 - r, g, 255 - b);
+      if (distance < 132) {
+        data[i + 3] = 0;
+        continue;
+      }
+      if (distance < 200) {
+        // Liseré : à demi transparent, sans sa teinte magenta.
+        const spill = Math.min(r, b) - g;
+        if (spill > 0) {
+          data[i] = r - spill;
+          data[i + 2] = b - spill;
+        }
+        data[i + 3] = Math.round((data[i + 3]! * (distance - 132)) / 68);
+      }
+      // Bruit quasi transparent du modèle : effacé, il élargirait la vue.
+      if (data[i + 3]! < 16) data[i + 3] = 0;
+      if (data[i + 3]! < 128) continue;
+      // Quarts dans l’ordre de `facings` : haut-gauche, haut-droite, bas-gauche, bas-droite.
+      const view = views[(y < halfH ? 0 : 2) + (x < halfW ? 0 : 1)]!;
+      view.x0 = Math.min(view.x0, x);
+      view.y0 = Math.min(view.y0, y);
+      view.x1 = Math.max(view.x1, x + 1);
+      view.y1 = Math.max(view.y1, y + 1);
+    }
+  return views.map((view) => (view.x1 > view.x0 ? view : undefined));
 }

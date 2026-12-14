@@ -2,6 +2,8 @@ import { bestiaryCatalogCodec } from "../../../../packages/game/src/catalogs/bes
 import { equipmentCatalogCodec } from "../../../../packages/game/src/catalogs/equipment";
 import { spellsCatalogCodec } from "../../../../packages/game/src/catalogs/spells";
 import { techniquesCatalogCodec } from "../../../../packages/game/src/catalogs/techniques";
+import { hackingCatalogCodec } from "../../../../packages/game/src/catalogs/hacking";
+import { cyberwareCatalogCodec } from "../../../../packages/game/src/catalogs/cyberware";
 import type { Catalogs } from "../../../../packages/game/src/combat";
 
 const codecs = {
@@ -9,6 +11,8 @@ const codecs = {
   equipment: equipmentCatalogCodec,
   spells: spellsCatalogCodec,
   techniques: techniquesCatalogCodec,
+  hacking: hackingCatalogCodec,
+  cyberware: cyberwareCatalogCodec,
 };
 type Family = keyof typeof codecs;
 type Decoded<T extends Family> = ReturnType<(typeof codecs)[T]["decode"]>;
@@ -31,16 +35,24 @@ export function loadCatalog<T extends Family>(type: T): Promise<Decoded<T>> {
   return request as Promise<Decoded<T>>;
 }
 
-/** Les définitions qu’utilise le moteur de combat. */
-export const loadCombatCatalogs = (): Promise<Catalogs> =>
+/** Définitions du moteur et cartes supplémentaires des fiches de test. */
+export interface CombatPreviewCatalogs extends Catalogs {
+  hacking: Decoded<"hacking">["definitions"];
+  cyberware: Decoded<"cyberware">["definitions"];
+}
+export const loadCombatCatalogs = (): Promise<CombatPreviewCatalogs> =>
   Promise.all([
     loadCatalog("bestiary"),
     loadCatalog("equipment"),
     loadCatalog("spells"),
     loadCatalog("techniques"),
-  ]).then(([bestiary, equipment, spells, techniques]) => ({
+    loadCatalog("hacking"),
+    loadCatalog("cyberware"),
+  ]).then(([bestiary, equipment, spells, techniques, hacking, cyberware]) => ({
     bestiary: bestiary.definitions,
     equipment: equipment.definitions,
     spells: spells.definitions,
     techniques: techniques.definitions,
+    hacking: hacking.definitions,
+    cyberware: cyberware.definitions,
   }));

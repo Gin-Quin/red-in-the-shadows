@@ -1,5 +1,11 @@
 .select {
+  --select-accent: var(--cyan);
+  --select-surface: #08141a;
   min-width: 0;
+}
+.select[data-tone="red"] {
+  --select-accent: var(--red);
+  --select-surface: #160c11;
 }
 .select-trigger {
   display: flex;
@@ -9,7 +15,7 @@
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.85rem 0.5rem 1rem;
-  --accent: var(--select-accent, var(--cyan));
+  --accent: var(--select-accent);
   color: var(--select-text, var(--text));
   font: inherit;
   text-align: start;
@@ -46,8 +52,9 @@
   padding: 0.25rem;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--select-border, var(--red-dim));
-  background: var(--select-surface, #160c11);
+  --scroll-thumb: var(--select-accent);
+  border: 1px solid color-mix(in srgb, var(--select-accent) 55%, transparent);
+  background: var(--select-surface);
   color: var(--text);
   font: inherit;
 }
@@ -57,14 +64,10 @@
   cursor: pointer;
 }
 .select-options [role="option"][data-active="true"] {
-  background: color-mix(
-    in srgb,
-    var(--select-accent, var(--red)) 16%,
-    transparent
-  );
-  outline: 1px solid var(--select-border, var(--red-dim));
+  background: color-mix(in srgb, var(--select-accent) 16%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--select-accent) 55%, transparent);
   outline-offset: -1px;
 }
 .select-options [aria-selected="true"] {
-  color: var(--cyan);
+  color: var(--select-accent);
 }

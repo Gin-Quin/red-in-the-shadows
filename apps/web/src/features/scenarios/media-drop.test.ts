@@ -1,10 +1,50 @@
 import { expect, test } from "bun:test";
 import {
   acceptedTypes,
+  catalogDestination,
   catalogDragType,
+  catalogFiles,
   fileIssue,
-  filterMedia,
 } from "./media-drop";
+
+test("un dépôt dans un dossier Images garde le dossier et exclut le son dans les deux vues", () => {
+  const png = new File([], "pluie.png", { type: "image/png" });
+  const jpg = new File([], "nuit.jpg", { type: "image/jpeg" });
+  const invalid = ["audio/mpeg", "image/svg+xml", "video/mp4", ""].map(
+    (type) => new File([], "incompatible", { type }),
+  );
+  for (const slot of [undefined, "shotImage", "plans"] as const) {
+    const target = catalogDestination(slot, "image", "Municipales");
+    expect(target.folder).toBe("Municipales");
+    const lot = catalogFiles([png, ...invalid, jpg], target.types);
+    expect(lot.accepted).toEqual([png, jpg]);
+    expect(lot.rejected).toEqual(invalid);
+  }
+});
+
+test("le dossier respecte les formats du champ et du rayon ciblé", () => {
+  expect(catalogDestination("reference", "image").types).toEqual([
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+  ]);
+  expect(catalogDestination("plans", "video").types).toEqual([
+    "video/mp4",
+    "video/webm",
+  ]);
+  expect(catalogDestination("plans").types).toEqual(acceptedTypes.plans);
+});
+
+test("le rayon choisi distingue sons et musiques même dans le panneau latéral", () => {
+  const sound = catalogDestination("music", "sound", "Pluie");
+  expect(sound.sound).toBe(true);
+  expect(sound.types).toContain("audio/mpeg");
+  expect(sound.types).not.toContain("image/jpeg");
+  expect(catalogDestination("ambience", "music", "Bar").sound).toBe(false);
+  expect(catalogDestination("ambience").sound).toBe(true);
+  expect(catalogDestination("ambience").folder).toBe("Ambiances");
+  expect(catalogDestination().folder).toBe("À ranger");
+});
 
 test("les plans acceptent un lot d’images et de vidéos compatibles", () => {
   expect(
@@ -35,20 +75,4 @@ test("la couverture accepte une seule image et refuse les vidéos", () => {
   expect(fileIssue("cover", [{ type: "video/mp4" }])).toBeTruthy();
   expect(fileIssue("banner", [image])).toBeUndefined();
   expect(fileIssue("banner", [image, image])).toContain("bannière");
-});
-
-test("la recherche et le filtre de la médiathèque respectent le champ actif", () => {
-  const image = { name: "Berlin.webp", type: "image/webp" };
-  const video = { name: "Berlin.mp4", type: "video/mp4" };
-  const audio = { name: "Berlin.mp3", type: "audio/mpeg" };
-  const media = [image, video, audio];
-  expect(filterMedia(media, acceptedTypes.plans, "", " BERLIN ")).toEqual([
-    image,
-    video,
-  ]);
-  expect(filterMedia(media, acceptedTypes.plans, "video", "")).toEqual([video]);
-  expect(filterMedia(media, acceptedTypes.cover, "video", "")).toEqual([]);
-  expect(filterMedia(media, acceptedTypes.music, "", "Berlin")).toEqual([
-    audio,
-  ]);
 });

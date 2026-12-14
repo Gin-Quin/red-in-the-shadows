@@ -128,6 +128,17 @@
   margin-right: 0.45rem;
   color: var(--red);
 }
+.combat-brief button {
+  --accent: var(--amber);
+  max-width: 62%;
+  margin-left: auto;
+  padding: 0 0.8rem;
+  overflow: hidden;
+  color: var(--amber);
+  font: italic 800 1rem/1 var(--display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 :is(.arena, .combat-sidebar) h3 {
   display: flex;
   gap: 0.5rem;
@@ -548,11 +559,54 @@
   --edge: #aa3758;
   --fill: repeating-linear-gradient(135deg, #751c37 0 1px, #2d1721 1px 4px);
 }
+/* La carte défile quand elle est zoomée ; le cadre et ses reflets restent fixes. */
+.board-scroll {
+  display: grid;
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  /* Sans barres : molette, pavé tactile ou clic milieu font défiler. */
+  scrollbar-width: none;
+}
+/* Glissement au clic milieu : la main l’emporte sur les pointeurs des joueurs. */
+.board-scroll[data-panning],
+.board-scroll[data-panning] * {
+  cursor: grabbing !important;
+}
 .board {
   position: relative;
-  width: min(100cqw, 100cqh * var(--ratio));
+  flex: none;
+  width: calc(min(100cqw, 100cqh * var(--ratio)) * var(--zoom, 1));
   margin: auto;
   user-select: none;
+}
+.board-zoom {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 80;
+  display: flex;
+  gap: 0.25rem;
+}
+.board-zoom button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #33515b;
+  border-radius: 0.4rem;
+  background: #0a1118e6;
+  color: #8fffff;
+  font: 700 1.1rem/1 var(--display);
+  cursor: pointer;
+}
+.board-zoom button:is(:hover, :focus-visible) {
+  border-color: #8fffff;
+}
+.board-zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 /* Le vrai pointeur reste visible : celui du personnage dont le HUD est ouvert. */
 .board,

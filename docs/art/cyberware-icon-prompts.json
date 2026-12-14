@@ -98,6 +98,16 @@
   {
     "chapter": "cyberware",
     "file": "cyberware-arms.webp",
+    "redraw": {
+      "file": "cyberware-arms-v2.webp",
+      "tool": "ImageGen intégré",
+      "style": "Use case: stylized-concept. A single square painted ability icon for the HUD of the fictional cyberpunk tabletop RPG Red in the Shadows. Bold etched graphic-novel rendering with hard angular shadows, distressed ivory-silver steel and broad charcoal shapes. Crimson accents and extremely restrained cyan edge lighting. High-contrast silhouette readable at 60 pixels. Flat uniform near-black charcoal #0b0e13 full-bleed background. One isolated object, centered, sized to fill the square with about 10% margin all around. Keep the form intact. No frame, text, letters, labels, logo, watermark, people, anatomy, injury, diagram, cutaway, schematics, or construction details.",
+      "subjects": {
+        "retractable-blade": "Lame rétractable. One detached silver-and-black robotic forearm with a closed mechanical hand, in a three-quarter view. A single sleek triangular silver blade extends from the upper wrist and points to the upper right, in clear silhouette. A small red illuminated strip in the armature and a faint cyan rim define the silhouette.",
+        "forearm-gun": "Pistolet d’avant-bras. One detached cybernetic forearm, mechanical fist closed at the lower left. Above the wrist a squat, clearly imaginary sci-fi energy sidearm is visibly integrated into the intact forearm silhouette. A broad armored shroud, a single circular crimson-lit aperture facing upper right and a small red light strip tell the story at thumbnail size. Smooth external surfaces only.",
+        "ram-fist": "Poing-bélier. One massive cybernetic fist with three prominent rectangular steel knuckle plates, thrust toward the viewer in a bold low three-quarter perspective, with a stubby armored forearm receding toward the upper right. A thick crimson-lit actuator-like detail in the forearm and two small red graphic motion marks reinforce its powerful silhouette."
+      }
+    },
     "columns": 3,
     "rows": 2,
     "kind": "icon",

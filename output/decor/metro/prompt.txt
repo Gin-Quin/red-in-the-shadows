@@ -1,0 +1,40 @@
+Mode: built-in image_gen
+
+Use case: stylized-concept
+Asset type: one square sprite sheet of 16 separate props for a tactical RPG battle map.
+Input images: Image 1 is the finished battle-map reference for painting style, materials, lighting and especially camera. Image 2 is the earlier sheet in this same series: match its rendering, detail level, object scale, flat magenta background and 4-by-4 layout exactly, replacing its subjects with the new Metro objects below.
+
+Primary request: Create a METRO-themed sprite sheet in gritty hand-painted near-future cyberpunk city style, in a world where magic also exists. Worn weathered materials, dark steel, wet concrete, scratched paint. Small red and cyan neon accents only on actual light sources. Preserve the reference series' visual identity while making all 16 new objects.
+
+CAMERA — HIGHEST PRIORITY: Orthographic three-quarter view from high above the bottom edge looking toward the top of the image, exactly like the crates and blue container in Image 1. Only top face and front face visible. Every upright vertical edge is perfectly vertical, and every widthwise horizontal edge is perfectly horizontal. Zero left/right rotation, no visible left or right side faces. No perspective, no vanishing points, never isometric, never diagonal placement, never eye-level. Show broad top surfaces consistent with the high camera of Image 1.
+
+BACKGROUND: perfectly flat uniform pure magenta #FF00FF everywhere around the objects. No gradient, floor, ground texture, cast shadow on background or light/glow spilling on background. No magenta or pink anywhere within objects.
+
+LAYOUT: one square canvas, invisible 4 columns by 4 rows grid of equal square cells. Exactly 16 props/groups, one per cell. Reading order left-to-right top-to-bottom. Each complete object/group centered alone in its cell with generous empty magenta margin on all four sides. Nothing crosses or touches cell borders. Wide props keep their wide silhouette, scaled down to fit. No cropping. Similar object occupancy and spacing to Image 2.
+
+Objects in exact cell order:
+Row 1:
+1. Plastic platform bench seats in a row.
+2. Ticket machine with touch screen, abstract interface without text.
+3. Metro ticket turnstiles with green and red indicator lights, one grouped prop.
+4. Free-standing glowing information panel with abstract line diagram, no text.
+Row 2:
+5. Metro train car with doors open, lengthwise horizontally across cell, entire car including both ends visible, scaled to fit. Show its roof and long door-bearing front-facing flank, no end face.
+6. Metal bin with recycling slots, no text.
+7. Small snack kiosk with shutters half open, unbranded.
+8. Tiled metro support column with a light.
+Row 3:
+9. Small rail maintenance trolley with tools.
+10. Open instrument case, amplifier and stool as one grouped prop, no person.
+11. Red emergency cabinet with extinguisher.
+12. Photo booth with curtain.
+Row 4:
+13. Abandoned suitcases and bags as one grouped prop.
+14. Railway buffer stop with red light.
+15. Track signal box with lights.
+16. Free-standing advertising panel covered in colourful graffiti shapes without letters; no pink or magenta.
+
+Constraints: match the supplied series' painterly rendering, camera, materials, detail, scale and layout. Objects fully isolated on solid #FF00FF. No text, letters, numbers, logos, labels, grid lines, frames around cells, characters or creatures. No magenta or pink inside objects. No cast shadows on background, no background glow, no perspective or angled side faces.
+
+Final targeted correction:
+Use case: precise-object-edit. Make one narrowly targeted correction to this completed 4-by-4 Metro prop sprite sheet: in the bottom-right advertising-panel prop (row 4 column 4), replace every pink, rose, purple-pink or magenta graffiti paint stroke INSIDE the object with warm orange or mustard yellow paint. No pink or magenta may remain within the advertising panel artwork. Preserve its other cyan, dark steel and yellow graffiti shapes, without letters. Keep EVERYTHING ELSE exactly unchanged: all 16 objects, their positions, scale, camera, textures, lighting, outlines, detail, the pure flat #FF00FF magenta background outside objects, canvas dimensions and layout. Do not recolor the background; only recolor the pink/magenta graffiti inside the bottom-right panel.

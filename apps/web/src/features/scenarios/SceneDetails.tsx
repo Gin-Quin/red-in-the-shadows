@@ -1,6 +1,7 @@
 import type { Scene } from "../../../../../packages/game/src/scenario";
 import { mediaUrl, type Media, type OpenMediaPicker } from "./MediaCatalog";
 import { MediaDropTile } from "./MediaDropTile";
+import { CaptionField } from "./CaptionField";
 
 interface DetailsProps {
   scenarioId: string;
@@ -49,6 +50,9 @@ export function SceneDetails({
           }}
         />
       </label>
+      {scene.kind === "free" && (
+        <CaptionField target={scene} changed={changed} />
+      )}
     </section>
   );
 }

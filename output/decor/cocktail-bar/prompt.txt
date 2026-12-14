@@ -1,0 +1,32 @@
+Use case: stylized-concept
+Asset type: single square 4 × 4 sprite sheet for a tactical RPG battle map.
+Input images: Image 1 is the camera, painting style, materials and lighting reference, especially its orange crates and blue container. Image 2 is the existing series reference for rendering, detail level, scale, flat magenta background and equal-cell layout. Produce NEW objects, not a copy of the old props.
+Primary request: exactly 16 separate props themed "Bar à cocktails chic": gritty hand-painted near-future cyberpunk city where magic also exists. Worn and weathered luxurious materials, dark steel, scratched lacquer, marble, brass and velvet, restrained red and cyan neon accents only on real light sources.
+
+CAMERA — HIGHEST PRIORITY: use exactly the axis-aligned orthographic high three-quarter camera of the crates and container in Image 1. Camera above the bottom image edge looking towards the top edge. Clearly visible top surfaces plus front surfaces. Every straight vertical edge remains perfectly vertical; every straight horizontal edge remains perfectly horizontal. Depth recedes straight upwards, with NO visible left or right side faces. No perspective, no vanishing points, no diagonal isometric rotation, no eye-level view. All 16 props share this same camera. Curved objects retain natural curves, while rectilinear furniture is strictly aligned with the sheet.
+
+BACKGROUND AND LAYOUT: square canvas, invisible 4 columns × 4 rows of equal square cells. One complete object or requested furniture grouping per cell, centered, reading order left-to-right top-to-bottom. Match Image 2's sprite size and margins. Each stays wholly inside its own cell with generous empty space on every side; wide objects stay wide but shrink to fit. No cropping, overlaps or connected scenes. Background everywhere around and between objects is perfectly flat uniform pure magenta #FF00FF, also through open gaps; no gradient, texture, floor, ground, cast shadows or light/glow spill on background. No magenta/pink in any object.
+
+CELL CONTENTS, EXACT ORDER:
+Row 1:
+1. elegant marble bar counter with backlit onyx front, lengthwise
+2. two velvet club armchairs around a small brass table
+3. low round marble table with cocktail glasses and a candle
+4. black grand piano with lid open
+Row 2:
+5. large wall aquarium with exotic glowing fish, lengthwise
+6. curved deep-red velvet banquette with small tables, lengthwise
+7. brass trolley with champagne bucket and glasses
+8. tall exotic palm in a gold planter
+Row 3:
+9. black lacquered folding screen with gold patterns
+10. marble statue of an elegant figure on a pedestal
+11. small elegant DJ booth with vinyl decks and brass details
+12. black marble column with gold ring and indirect light
+Row 4:
+13. leather chesterfield and humidor cabinet
+14. glass and gold bar cart with crystal decanters
+15. brass stanchions with red velvet rope
+16. round dining table with white cloth, candles and four chairs
+
+Keep each grouping as a single isolated sprite occupying only its cell. Fish only inside the aquarium; the statue is visibly carved stone, not a living character. No other characters or creatures. No text, letters, numbers, logos, labels, grid lines, frames or watermark. Painterly detailed game art matching Image 2, not vector icons or simplistic cartoon.

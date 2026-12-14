@@ -1,0 +1,33 @@
+Mode: built-in image_gen
+
+Use case: stylized-concept
+Asset type: one square sprite sheet of 16 separate props for a tactical RPG battle map, theme Parking et garage.
+Input images: Image 1 is the master reference for painting style, materials, lighting, and especially camera (the finished battle map). Image 2 is a previous sheet in the same series: match its rendering, detail level, scale, flat magenta background and 4x4 layout, replacing its subjects with the new objects below. The reference images are style/composition references; do not reproduce the map or the old objects.
+
+Primary request: Gritty hand-painted near-future cyberpunk city props in a world where magic also exists. Worn weathered materials, dark steel, wet concrete, scratched paint. Small red and cyan neon accents ONLY on actual light sources. Never use magenta or pink inside objects.
+CAMERA IS THE TOP PRIORITY: copy the crates and blue container in Image 1. Orthographic three-quarter view from high above the bottom edge, looking toward the top of the image. Only the top face and front face of each object are visible, NEVER its left or right side faces. All structural vertical edges perfectly vertical and all structural horizontal edges perfectly horizontal. Depth edges run vertically in image space. No perspective convergence, no vanishing points, no isometric diagonal angles, no objects turned at an angle, no eye-level view. Vehicles are lengthwise aligned top-to-bottom, front end toward bottom edge, straight overhead frontal oblique projection, showing roof, bonnet and front fascia symmetrically, hiding side panels. Show vehicles complete, fitting within their cells.
+
+Background: one perfectly flat uniform pure magenta #FF00FF everywhere around the objects, with no gradient, floor, ground texture, cast shadows on background, or glow spilling onto background. Opaque background.
+Composition: square canvas, invisible 4 columns x 4 rows grid of equal square cells, exactly 16 objects/groups in reading order. Center each group alone in its own cell, generous empty magenta margin on all four sides. No part touches or crosses a cell border. Wide objects stay wide but shrink to fit the cell. All subjects complete and uncropped. Match reference Image 2's sprite spacing and size.
+Subjects in exact cell order:
+Row 1:
+1. Boxy delivery van, lengthwise top-to-bottom, scratched white paint.
+2. Low sleek sports car with red light strip, lengthwise top-to-bottom.
+3. Armoured black SUV with tinted windows, lengthwise top-to-bottom.
+4. Car lift raising a car with no wheels, lengthwise top-to-bottom. Both lift and wheel-less car complete in this one cell.
+Row 2:
+5. Workbench with a vice, tools and a pegboard.
+6. Stacks of old tyres.
+7. Oil drums and jerrycans with a dark oil stain, contained in the group footprint, no floor patch.
+8. Red air compressor on wheels with coiled hose.
+Row 3:
+9. Car engine block mounted on a repair stand.
+10. Square concrete parking pillar with yellow and black striped base.
+11. Small parking toll booth with window and barrier arm, all contained in cell.
+12. Two motorbikes parked side by side, both lengthwise top-to-bottom.
+Row 4:
+13. Paint station with spray guns, cans and a car door on a stand.
+14. Metal shelf with car parts, boxes and headlights.
+15. Fast charging station for vehicles with thick cable.
+16. Pile of dismantled car parts: doors, bumpers and wheels.
+No text, letters, numbers, logos, labels, grid lines, frames, characters or creatures. No magenta/pink object details. Every prop shares the same orthographic high camera as reference 1; match the hand-painted textures and fine details of reference 2.

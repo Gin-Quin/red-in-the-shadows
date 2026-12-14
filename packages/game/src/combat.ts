@@ -1725,10 +1725,20 @@ export function characterCombatant(
       else return false;
       return true;
     });
-    if (!automated) continue;
+    // Un plan vide peut porter une charge ou une attaque de zone : ces
+    // mécaniques ne doivent pas devenir une attaque ordinaire par défaut.
+    if (!automated || !plan.effects.length) continue;
     for (const w of weapons) {
       const p = w.attack.pool;
       if (p.type !== "calculated" || p.skillId !== plan.skillId) continue;
+      if (
+        technique.requirements.some(
+          (r) =>
+            r.type === "specialization" &&
+            r.specializationId !== p.specializationId,
+        )
+      )
+        continue;
       const option = options.find((o) => o.id === w.id) as AttackOption;
       options.push({
         ...option,
@@ -1813,7 +1823,10 @@ export function characterCombatant(
     escape: a.muscle + a.finesse,
     machine: false,
     ...(sheet.weaponSets && {
-      loadout: { sets: sheet.weaponSets, active: 0 as const },
+      loadout: {
+        sets: [[...sheet.weaponSets[0]], [...sheet.weaponSets[1]]],
+        active: 0 as const,
+      },
     }),
     options,
   });

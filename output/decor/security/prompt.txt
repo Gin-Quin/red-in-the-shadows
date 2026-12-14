@@ -1,0 +1,36 @@
+Use case: stylized-concept
+Asset type: one square sprite sheet of 16 separate tactical RPG battle-map props.
+Input images: Image 1 is the primary reference for camera, painting style, materials and lighting. Image 2 is the reference for the same asset series: match its rendering, detail level, apparent object scale, pure magenta background and 4 by 4 layout exactly, replacing its objects with the new security-station objects below. Neither reference is a scene to reproduce.
+Primary request: Theme: Poste de sécurité. Gritty hand-painted near-future cyberpunk city where magic also exists; worn and weathered materials, dark steel, wet concrete, scratched paint. Small red and cyan neon accents only on actual light sources.
+CAMERA — HIGHEST PRIORITY: use exactly the camera of the crates and blue container in Image 1. Orthographic three-quarter view from high above the bottom edge looking towards the top of the image. Only the TOP and FRONT faces of rectilinear objects are visible. All vertical edges remain perfectly vertical. All horizontal width edges remain perfectly horizontal. Depth recedes straight upwards, never diagonally. No left or right side faces; no yaw, no turned objects, no vanishing points, no perspective tapering, never eye-level. Show broad top surfaces and front elevations like the reference crates, not a typical isometric view. Use this same camera consistently for all 16 sprites.
+BACKGROUND: one perfectly flat, uniform pure magenta (#FF00FF) everywhere around and between the objects, including openings and gaps. No gradient, floor, ground texture, cast shadow on background or glow spilling onto background. Never use magenta or pink inside objects.
+LAYOUT: square canvas, invisible 4 columns × 4 rows grid of equal square cells. One complete prop assembly centered alone in each cell, in reading order. Wide empty magenta margins on EVERY side of each object. Nothing touches or crosses a cell border. Wide objects stay wide and shrink to fit the cell, no rotation to fit. Complete uncropped silhouettes. No visible grid or frames.
+EXACT CELL CONTENTS, reading left to right then top to bottom:
+Row 1:
+1. Armoured guard booth with tinted windows.
+2. Boom barrier with a red-and-white arm and a card reader, assembled as a single prop.
+3. Walk-through body scanner arch with a red light.
+4. Baggage x-ray scanner with conveyor, lengthwise horizontally across cell.
+Row 2:
+5. Locked weapon rack with futuristic rifles visible behind bars.
+6. Security desk with a wall of camera monitors, lengthwise horizontally across cell; monitors display tiny abstract surveillance imagery with no text or people.
+7. Dock with exactly two small mechanical security drones charging, a single compact assembly.
+8. Rack of riot shields and helmets, no people.
+Row 3:
+9. Steel bench with handcuff rings.
+10. Deployed spike strip on a small reel.
+11. Heavy concrete anti-ram planter block.
+12. Shelf of sealed evidence boxes and bags.
+Row 4:
+13. Metal table with two chairs and a lamp, one compact furniture assembly in its cell.
+14. Standing access-control terminal with screen.
+15. Large searchlight on a tripod.
+16. Coil of razor wire on posts.
+STYLE: Copy reference 2's painterly game-asset rendering, crisp complete silhouettes, dense chipped-material detail, worn edges, weathered metal, dimensional but hand-painted surfaces, matching reference 1's lighting and materials. Maintain readable forms at sprite scale.
+STRICT AVOID: text, letters, numbers, logos, labels, watermarks, visible cell borders, frames, characters, creatures, extra objects, duplicate cells, colored ground, pink reflections, diagonal/isometric camera, visible side faces of rectangular cabinets. Preserve reference style and layout while supplying all sixteen NEW security props.
+
+Final localized edit:
+undefined
+
+Mode: built-in image_gen.
+
