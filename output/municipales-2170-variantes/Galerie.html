@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Municipales 2170 · Sélection</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      background: #101014;
+      color: #f4f0e9;
+      font: 16px/1.5 system-ui;
+      max-width: 1700px;
+      padding: 3vw;
+    }
+    header {
+      border-bottom: 1px solid #44434b;
+      padding-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 84px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin: 12px 0 16px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 550;
+      margin: 36px 0 14px;
+    }
+    small {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #d0c8c0;
+    }
+    nav,
+    footer {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    a,
+    button {
+      color: inherit;
+      text-decoration: none;
+    }
+    nav a,
+    button,
+    footer a {
+      border: 1px solid #565660;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font: inherit;
+      cursor: pointer;
+      background: #202027;
+    }
+    p {
+      color: #c3bfc1;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(var(--n), 1fr);
+      gap: 16px;
+    }
+    article a {
+      display: block;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    article img {
+      aspect-ratio: 16/9;
+      object-fit: contain;
+      background: #090909;
+    }
+    a:hover img,
+    button:hover,
+    nav a:hover,
+    footer a:hover {
+      outline: 2px solid var(--tone, #dfdce5);
+    }
+    article span {
+      display: block;
+      padding: 9px 0;
+    }
+    b {
+      color: var(--tone);
+      font-variant-numeric: tabular-nums;
+      margin-right: 10px;
+    }
+    dialog {
+      border: none;
+      background: #09090b;
+      color: inherit;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 0;
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    dialog img {
+      object-fit: contain;
+      min-height: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    footer {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+    strong {
+      margin-right: auto;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    @media (max-width: 850px) {
+      section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 580px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      strong {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <small>RED IN THE SHADOWS　 /　 34 PLANS</small>
+    <h1>Municipales 2170</h1>
+    <p>
+      Ouvre une image et passe d’un plan à l’autre avec les flèches ← et →.
+      Échap ferme l’aperçu.
+    </p>
+    <nav>
+      <a href="#s0">Tanaka</a><a href="#sourires">Sourires</a
+      ><a href="#rue">Rue</a><a href="#kensei">Kensei</a><a href="#s3">Maëlle</a
+      ><a href="#s6">ÉLIA</a><a href="#public-elia">Public d’ÉLIA</a
+      ><a href="Planche-contact.jpg">Planche de contact</a
+      ><a href="Prompts.txt">Prompts</a>
+    </nav>
+  </header>
+  <h2 id="s0">Tanaka au pupitre</h2>
+  <section style="--n: 3; --tone: #edb974">
+    <article>
+      <a href="01-Tanaka-discours/01-tanaka-profil.png"
+        ><img
+          alt="Tanaka de profil"
+          src="01-Tanaka-discours/01-tanaka-profil.png"
+        /><span><b>01</b> Tanaka de profil</span></a
+      >
+    </article>
+    <article>
+      <a href="01-Tanaka-discours/02-tanaka-premier-rang.png"
+        ><img
+          alt="Depuis le premier rang"
+          src="01-Tanaka-discours/02-tanaka-premier-rang.png"
+        /><span><b>02</b> Depuis le premier rang</span></a
+      >
+    </article>
+    <article>
+      <a href="01-Tanaka-discours/03-tanaka-plongee.png"
+        ><img
+          alt="La place en plongée"
+          src="01-Tanaka-discours/03-tanaka-plongee.png"
+        /><span><b>03</b> La place en plongée</span></a
+      >
+    </article>
+  </section>
+  <h2 id="s1">Le public de Tanaka</h2>
+  <section style="--n: 3; --tone: #edb974">
+    <article>
+      <a href="02-Tanaka-public/04-tanaka-sous-le-parapluie.png"
+        ><img
+          alt="Sous le parapluie"
+          src="02-Tanaka-public/04-tanaka-sous-le-parapluie.png"
+        /><span><b>04</b> Sous le parapluie</span></a
+      >
+    </article>
+    <article>
+      <a href="02-Tanaka-public/05-tanaka-profils.png"
+        ><img
+          alt="Regards de profil"
+          src="02-Tanaka-public/05-tanaka-profils.png"
+        /><span><b>05</b> Regards de profil</span></a
+      >
+    </article>
+    <article>
+      <a href="02-Tanaka-public/06-tanaka-vue-du-pupitre.png"
+        ><img
+          alt="Depuis le pupitre"
+          src="02-Tanaka-public/06-tanaka-vue-du-pupitre.png"
+        /><span><b>06</b> Depuis le pupitre</span></a
+      >
+    </article>
+  </section>
+  <h2 id="s2">L’émotion retenue</h2>
+  <section style="--n: 2; --tone: #edb974">
+    <article>
+      <a href="03-Tanaka-emotion/07-tanaka-larme-retenue.png"
+        ><img
+          alt="Une larme retenue"
+          src="03-Tanaka-emotion/07-tanaka-larme-retenue.png"
+        /><span><b>07</b> Une larme retenue</span></a
+      >
+    </article>
+    <article>
+      <a href="03-Tanaka-emotion/08-tanaka-geste-discret.png"
+        ><img
+          alt="Un geste discret"
+          src="03-Tanaka-emotion/08-tanaka-geste-discret.png"
+        /><span><b>08</b> Un geste discret</span></a
+      >
+    </article>
+  </section>
+  <h2 id="sourires">Sourires et regards mêlés</h2>
+  <section style="--n: 3; --tone: #edb974">
+    <article>
+      <a href="03-Tanaka-emotion/08a-tanaka-sourire-emu.png"
+        ><img
+          alt="Un sourire ému"
+          src="03-Tanaka-emotion/08a-tanaka-sourire-emu.png"
+        /><span><b>08a</b> Un sourire ému</span></a
+      >
+    </article>
+    <article>
+      <a href="03-Tanaka-emotion/08b-tanaka-regards-complices.png"
+        ><img
+          alt="Regards complices"
+          src="03-Tanaka-emotion/08b-tanaka-regards-complices.png"
+        /><span><b>08b</b> Regards complices</span></a
+      >
+    </article>
+    <article>
+      <a href="03-Tanaka-emotion/08c-tanaka-premiers-rangs.png"
+        ><img
+          alt="Les premiers rangs"
+          src="03-Tanaka-emotion/08c-tanaka-premiers-rangs.png"
+        /><span><b>08c</b> Les premiers rangs</span></a
+      >
+    </article>
+  </section>
+  <h2 id="rue">Sous surveillance</h2>
+  <section style="--n: 2; --tone: #edb974">
+    <article>
+      <a href="03b-Tanaka-rue/08d-rue-ork-et-capuche.png"
+        ><img
+          alt="L’ork et l’homme encapuchonné"
+          src="03b-Tanaka-rue/08d-rue-ork-et-capuche.png"
+        /><span><b>08d</b> L’ork et l’homme encapuchonné</span></a
+      >
+    </article>
+  </section>
+  <h2 id="kensei">Kensei Dynamics · Paris d’en bas</h2>
+  <section style="--n: 4; --tone: #ff7569">
+    <article>
+      <a href="03c-Kensei-Dynamics/21-2-kensei-paris-den-bas.png"
+        ><img
+          alt="Deux lignes"
+          src="03c-Kensei-Dynamics/21-2-kensei-paris-den-bas.png"
+        /><span><b>K1</b> Deux lignes</span></a
+      >
+    </article>
+    <article>
+      <a href="03c-Kensei-Dynamics/21-3-kensei-paris-den-bas.png"
+        ><img
+          alt="Trois lignes"
+          src="03c-Kensei-Dynamics/21-3-kensei-paris-den-bas.png"
+        /><span><b>K2</b> Trois lignes</span></a
+      >
+    </article>
+    <article>
+      <a href="03c-Kensei-Dynamics/21-1-kensei-paris-den-bas.png"
+        ><img
+          alt="En diagonale"
+          src="03c-Kensei-Dynamics/21-1-kensei-paris-den-bas.png"
+        /><span><b>K3</b> En diagonale</span></a
+      >
+    </article>
+    <article>
+      <a href="03c-Kensei-Dynamics/21-4-kensei-paris-den-bas.png"
+        ><img
+          alt="Avant la coupure"
+          src="03c-Kensei-Dynamics/21-4-kensei-paris-den-bas.png"
+        /><span><b>K4</b> Avant la coupure</span></a
+      >
+    </article>
+  </section>
+  <h2 id="s3">Maëlle et son compagnon</h2>
+  <section style="--n: 3; --tone: #f57267">
+    <article>
+      <a href="04-Maelle-et-Ork/09-duo-bord-de-scene.png"
+        ><img
+          alt="Depuis les coulisses"
+          src="04-Maelle-et-Ork/09-duo-bord-de-scene.png"
+        /><span><b>09</b> Depuis les coulisses</span></a
+      >
+    </article>
+    <article>
+      <a href="04-Maelle-et-Ork/10-duo-contrechamp.png"
+        ><img
+          alt="Face au public"
+          src="04-Maelle-et-Ork/10-duo-contrechamp.png"
+        /><span><b>10</b> Face au public</span></a
+      >
+    </article>
+    <article>
+      <a href="04-Maelle-et-Ork/11-duo-relais.png"
+        ><img alt="Le relais" src="04-Maelle-et-Ork/11-duo-relais.png" /><span
+          ><b>11</b> Le relais</span
+        ></a
+      >
+    </article>
+  </section>
+  <h2 id="s4">Le public de Maëlle</h2>
+  <section style="--n: 3; --tone: #f57267">
+    <article>
+      <a href="05-Maelle-public/12-maelle-premiers-rangs.png"
+        ><img
+          alt="Au premier rang"
+          src="05-Maelle-public/12-maelle-premiers-rangs.png"
+        /><span><b>12</b> Au premier rang</span></a
+      >
+    </article>
+    <article>
+      <a href="05-Maelle-public/13-maelle-sous-le-peripherique.png"
+        ><img
+          alt="Sous le périphérique"
+          src="05-Maelle-public/13-maelle-sous-le-peripherique.png"
+        /><span><b>13</b> Sous le périphérique</span></a
+      >
+    </article>
+    <article>
+      <a href="05-Maelle-public/14-maelle-bras-mecanique.png"
+        ><img
+          alt="Le bras mécanique"
+          src="05-Maelle-public/14-maelle-bras-mecanique.png"
+        /><span><b>14</b> Le bras mécanique</span></a
+      >
+    </article>
+  </section>
+  <h2 id="s5">Gros plans</h2>
+  <section style="--n: 2; --tone: #f57267">
+    <article>
+      <a href="06-Gros-plans/15-maelle-gros-plan.png"
+        ><img alt="Maëlle" src="06-Gros-plans/15-maelle-gros-plan.png" /><span
+          ><b>15</b> Maëlle</span
+        ></a
+      >
+    </article>
+    <article>
+      <a href="06-Gros-plans/16-ork-gros-plan.png"
+        ><img
+          alt="Son compagnon ork"
+          src="06-Gros-plans/16-ork-gros-plan.png"
+        /><span><b>16</b> Son compagnon ork</span></a
+      >
+    </article>
+  </section>
+  <h2 id="s6">La révélation d’ÉLIA</h2>
+  <section style="--n: 4; --tone: #cfa0f7">
+    <article>
+      <a href="07-ELIA/17-elia-frontale.png"
+        ><img
+          alt="Le voile à mi-hauteur"
+          src="07-ELIA/17-elia-frontale.png"
+        /><span><b>17</b> Le voile à mi-hauteur</span></a
+      >
+    </article>
+    <article>
+      <a href="07-ELIA/18-elia-diagonale.png"
+        ><img
+          alt="Le voile tiré à gauche"
+          src="07-ELIA/18-elia-diagonale.png"
+        /><span><b>18</b> Le voile tiré à gauche</span></a
+      >
+    </article>
+    <article>
+      <a href="07-ELIA/19-elia-trois-quarts.png"
+        ><img
+          alt="Le voile tiré à droite"
+          src="07-ELIA/19-elia-trois-quarts.png"
+        /><span><b>19</b> Le voile tiré à droite</span></a
+      >
+    </article>
+    <article>
+      <a href="07-ELIA/20-elia-detail.png"
+        ><img alt="Le pli du voile" src="07-ELIA/20-elia-detail.png" /><span
+          ><b>20</b> Le pli du voile</span
+        ></a
+      >
+    </article>
+  </section>
+  <h2 id="public-elia">Le public d’ÉLIA</h2>
+  <section style="--n: 3; --tone: #cfa0f7">
+    <article>
+      <a href="08-ELIA-public/21-elia-premier-rang.png"
+        ><img
+          alt="Au premier rang"
+          src="08-ELIA-public/21-elia-premier-rang.png"
+        /><span><b>21</b> Au premier rang</span></a
+      >
+    </article>
+    <article>
+      <a href="08-ELIA-public/22-elia-profils.png"
+        ><img alt="Les profils" src="08-ELIA-public/22-elia-profils.png" /><span
+          ><b>22</b> Les profils</span
+        ></a
+      >
+    </article>
+    <article>
+      <a href="08-ELIA-public/23-elia-sous-la-pluie.png"
+        ><img
+          alt="Sous la pluie"
+          src="08-ELIA-public/23-elia-sous-la-pluie.png"
+        /><span><b>23</b> Sous la pluie</span></a
+      >
+    </article>
+    <article>
+      <a href="08-ELIA-public/24-elia-regard.png"
+        ><img
+          alt="Sous la capuche"
+          src="08-ELIA-public/24-elia-regard.png"
+        /><span><b>24</b> Sous la capuche</span></a
+      >
+    </article>
+    <article>
+      <a href="08-ELIA-public/25-elia-vers-la-droite.png"
+        ><img
+          alt="Regards vers la droite"
+          src="08-ELIA-public/25-elia-vers-la-droite.png"
+        /><span><b>25</b> Regards vers la droite</span></a
+      >
+    </article>
+    <article>
+      <a href="08-ELIA-public/26-elia-vers-la-gauche.png"
+        ><img
+          alt="Regards vers la gauche"
+          src="08-ELIA-public/26-elia-vers-la-gauche.png"
+        /><span><b>26</b> Regards vers la gauche</span></a
+      >
+    </article>
+  </section>
+  <dialog>
+    <img alt="" />
+    <footer>
+      <strong></strong><a target="_blank" rel="noopener">Ouvrir le PNG</a
+      ><button aria-label="Précédent">←</button
+      ><button aria-label="Suivant">→</button><button>Fermer</button>
+    </footer>
+  </dialog>
+  <script>
+    const frames = [...document.querySelectorAll("article a")],
+      dialog = document.querySelector("dialog"),
+      img = dialog.querySelector("img"),
+      actions = dialog.querySelectorAll("button");
+    let index = 0;
+    function show(i) {
+      index = (i + frames.length) % frames.length;
+      const frame = frames[index];
+      img.src = frame.href;
+      img.alt = frame.textContent;
+      dialog.querySelector("a").href = frame.href;
+      dialog.querySelector("strong").textContent = frame.textContent;
+      if (!dialog.open) dialog.showModal();
+    }
+    frames.forEach(
+      (f, i) =>
+        (f.onclick = (e) => {
+          if (!e.metaKey && !e.ctrlKey) {
+            e.preventDefault();
+            show(i);
+          }
+        }),
+    );
+    actions[0].onclick = () => show(index - 1);
+    img.onclick = actions[1].onclick = () => show(index + 1);
+    actions[2].onclick = () => dialog.close();
+    dialog.onkeydown = (e) => {
+      if (e.key === "ArrowRight") show(index + 1);
+      if (e.key === "ArrowLeft") show(index - 1);
+    };
+  </script>
+</html>
